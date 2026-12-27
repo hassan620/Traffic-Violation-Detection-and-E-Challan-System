@@ -1,0 +1,62 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite,booktabs,graphicx,amsmath,array,balance}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\IEEEoverridecommandlockouts
+\setlength{\textfloatsep}{3pt plus 1pt minus 1pt}
+\setlength{\intextsep}{3pt}
+\setlength{\abovecaptionskip}{1pt}
+\setlength{\belowcaptionskip}{0pt}
+\renewcommand{\arraystretch}{0.95}
+\newcommand{\tb}{\fontsize{7}{8}\selectfont}
+\usepackage{array}\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\title{\vspace{-4mm}\Large Vehicle-Type-Based Wrong-Lane Detection with YOLOv8 and a Per-Lane Grace Timer\vspace{-1mm}}
+\author{\IEEEauthorblockN{Hassan Akhtar}\vspace{-3mm}}
+\maketitle
+\begin{abstract}
+\fontsize{8}{8.8}\selectfont
+Cameras rarely check \emph{which kind} of vehicle uses which lane. We detect Bikes, light vehicles (LTV) and heavy vehicles (HTV) with a fine-tuned YOLOv8s, assign each to a lane polygon, apply class-specific lane rules, and raise an alert only if a restricted vehicle stays longer than a grace period (tracking-free, one timer per lane). On 1,400 validation images the detector reaches mAP@0.5 = 0.949 (COCO baseline 0.471) at 26.7 ms/image. The validation split is not a held-out test set, so results are optimistic.
+\end{abstract}
+\begin{IEEEkeywords}\fontsize{7}{8}\selectfont wrong-lane detection, YOLOv8, vehicle classification, grace period\end{IEEEkeywords}
+\fontsize{9}{10.2}\selectfont
+\vspace{-1mm}
+\section{Introduction and Method}
+Speeding and red-light cameras are common, but lane discipline is still checked by people. Heavy vehicles and bikes in the fast lane are a known safety risk \cite{omidi,sulun}. Our system (fixed camera, daytime, one carriageway) has five steps: (1) YOLOv8s \cite{jocher} labels every vehicle Bike/LTV/HTV; (2) each box goes to the lane polygon covering most of its lower half (a bus whose roof leans over the next lane is not mis-assigned); (3) a JSON rule table lists the classes allowed per lane (lanes 1--2 open, 3+ LTV only); (4) a timer per lane runs while a not-allowed vehicle is inside, tolerating 5 missed frames; (5) an alarm, snapshot and CSV row are written when the dwell time reaches the \emph{grace period} (10 s in the proposal; 0.7--3.2 s on our short clips), so overtaking is not punished. Optional exempt zones (bus stops) allow chosen classes. Lanes can be marked by hand or found automatically.
+
+\textbf{Training.} YOLOv8s (11.1 M parameters) was fine-tuned from COCO weights on UA-DETRAC \cite{wen} (6,000 frames) and MIO-TCD \cite{luo} (8,000 images), mapped to 3 classes: 12,600 training / 1,400 validation images (train boxes: LTV 62,211, HTV 9,688, Bike 393). 100 epochs, 640 px, batch 16, cosine LR, early stopping, RTX 5060 8 GB.
+
+\section{Results and Comparison}
+\begin{table}[h]\centering\caption{Detector, 1,400 validation images, conf.\ 0.5}\tb
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccccc|ccc@{}}\toprule
+Model&mAP$_{50}$&mAP$_{50\text{-}95}$&P&R&F1&AP Bike&LTV&HTV\\\midrule
+COCO YOLOv8s&0.471&0.328&0.572&0.399&0.462&0.012&0.762&0.638\\
+\textbf{Fine-tuned}&\textbf{0.949}&\textbf{0.721}&\textbf{0.930}&\textbf{0.914}&\textbf{0.921}&0.951&0.937&0.960\\\bottomrule
+\end{tabular}}\end{table}
+The proposal target (mAP$_{50}\ge0.80$) is met. LTV/HTV confusions, the costly error for rule checking, are 30 of 9,186 LTV and HTV boxes (0.3\%); 939 small, far LTVs are missed. Bike has only 48 validation boxes. With the saved lanes on eight UA-DETRAC clips the system raised 3 alarms: a truck in lane 3 (MVI\_40191), an HTV on one auto-lane clip, and a bus at a bus stop (MVI\_63525, a false alarm for a bus stop, now handled by exempt zones). No violation ground truth exists, so violation precision/recall are \emph{not} reported. The ONNX model runs on a cloud CPU at about 116 ms/frame (web demo).
+\begin{table}[h]\centering\caption{Related work (numbers as reported; different data and metrics, not directly comparable)}\tb
+\begin{tabular}{@{}L{0.85cm}L{2.75cm}L{3.0cm}@{}}\toprule
+Work&Task / data&Reported result\\\midrule
+\cite{omidi} 2021&HGV in overtaking lane; YOLO cascade, Persian highways&each stage $>$85\%; whole pipeline 70\%\\
+\cite{sulun} 2025&Heavy vehicle in left lane; YOLOv11/12, in-vehicle camera&YOLOv12 mAP$_{50}$ 85.6\%, P 89\%\\
+\cite{rahman}&Wrong-way; YOLOv3 + centroid tracking, 3 videos&``almost 100\%'', 2.5 FPS (CPU)\\
+\cite{song} 2024&Vehicle detection, UA-DETRAC (own split)&mAP$_{50}$ 0.588 (YOLOv8-tiny 0.556)\\
+\cite{lee}&MIO-TCD classification, CNN ensemble&97.92\% accuracy\\
+\textbf{Ours}&3-class detection + lane rules; UA-DETRAC+MIO-TCD&mAP$_{50}$ 0.949 (val.), 0.3\% LTV/HTV confusion\\\bottomrule
+\end{tabular}\end{table}
+Our detector score is higher than \cite{song,sulun} but it uses only three coarse classes, and a random split of neighbouring frames, so it should not be ranked against them. Unlike \cite{omidi,sulun}, our rules cover all three classes and any number of lanes; unlike \cite{rahman}, no tracker is needed.
+
+\section{Challenges, Limits and Future Work}
+\textbf{Challenges:} no five-lane public footage (public clips have 3--4 lanes; the rules adapt); few Bike samples; buses stopping at a bus stop in lane 1; perspective makes far lanes narrow; without tracking, two restricted vehicles in a row in one lane merge into one alarm. \textbf{Limits:} the 90/10 random image split is not a test set and shares sequences with training; we have no own-road data yet (stage-2 fine-tuning is skipped); daytime only; no plates. \textbf{Future work:} a sequence-level train/val/test split and own footbridge data; a tracker (e.g.\ ByteTrack) to split events; \textbf{wrong-way detection} (a vehicle moving against its lane's flow, using lane direction from tracked centroids as in \cite{rahman}); number-plate reading; night and rain data; speed checks.
+
+\begin{thebibliography}{9}\fontsize{6.4}{7.2}\selectfont\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{jocher}G.~Jocher \emph{et al.}, ``Ultralytics YOLOv8,'' 2023.
+\bibitem{wen}L.~Wen \emph{et al.}, ``UA-DETRAC,'' \emph{CVIU}, vol.~193, 2020.
+\bibitem{luo}Z.~Luo \emph{et al.}, ``MIO-TCD,'' \emph{IEEE TIP}, 2018.
+\bibitem{omidi}A.~Omidi \emph{et al.}, ``An embedded deep learning-based package for traffic law enforcement,'' ICCV Workshops, 2021.
+\bibitem{sulun}S.~S\"ul\"un \emph{et al.}, ``Real-time detection of heavy-duty vehicle lane violations: YOLOv11 vs YOLOv12,'' \emph{Proc.\ Automotive Sci.\ Technol.}, 2025.
+\bibitem{rahman}Z.~Rahman \emph{et al.}, ``A real-time wrong-way vehicle detection based on YOLO and centroid tracking,'' arXiv:2210.10226.
+\bibitem{song}Z.~Song \emph{et al.}, ``Lightweight vehicle detection based on Mamba\_ViT,'' \emph{Sensors}, 2024.
+\bibitem{lee}J.~T.~Lee, Y.~Chung, ``Deep learning-based vehicle classification using an ensemble of local expert and global networks,'' CVPR Workshops, 2017.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,19 @@
+# For a plain Python virtual environment (setup_venv.bat does all of this on Windows).
+# Install PyTorch FIRST for your hardware, e.g. NVIDIA GPU (RTX 50xx needs CUDA 12.8):
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+# then:
+#   pip install -r requirements.txt
+ultralytics>=8.4,<8.5
+opencv-python>=4.8
+numpy>=1.24
+pandas>=2.0
+pyyaml>=6.0
+tqdm>=4.65
+matplotlib>=3.7
+pillow>=10.0
+psutil>=5.9
+streamlit==1.68.0                    # GUI (lane_gui.py)
+streamlit-image-coordinates==0.4.1   # clicking lane corners in the GUI
+imageio-ffmpeg>=0.5                  # makes result videos playable in the browser (no separate ffmpeg needed)
+pygame>=2.5                          # alarm sound (optional)
+gdown>=5.1                           # download UA-DETRAC from Google Drive (optional, only for retraining)

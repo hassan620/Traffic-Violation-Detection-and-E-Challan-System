@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+# outputs of runs
+outputs/
+outputs_gui/
+# big datasets, own videos and test videos stay on your PC (only data/samples is in Git)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/
+data/dataset/
+# weights that are downloaded or only kept for comparison
+yolov8s.pt
+models/best_stage1.pt
+*.zip

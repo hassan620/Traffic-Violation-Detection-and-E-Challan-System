@@ -1,0 +1,40 @@
+{
+  "stage1": {
+    "best": "D:\\wrong_lane_detection\\runs\\wld_20261221_0157_stage1\\weights\\best.pt",
+    "metrics": {
+      "metrics/precision(B)": 0.9406,
+      "metrics/recall(B)": 0.8974,
+      "metrics/mAP50(B)": 0.9428,
+      "metrics/mAP50-95(B)": 0.7054
+    }
+  },
+  "hardware": {
+    "os": "Windows 10",
+    "python": "3.13.7",
+    "cpu_cores": 16,
+    "ram_gb": 17.0,
+    "device": "0",
+    "gpu": "NVIDIA GeForce RTX 5060",
+    "vram_gb": 8.5,
+    "torch": "2.11.0+cu128"
+  },
+  "args": {
+    "data": "D:\\wrong_lane_detection\\data\\dataset\\data.yaml",
+    "own_data": "D:\\wrong_lane_detection\\data\\dataset\\own_only.yaml",
+    "model": "yolov8s.pt",
+    "epochs": "100",
+    "finetune_epochs": "30",
+    "freeze": "10",
+    "imgsz": "640",
+    "batch": "16",
+    "device": "0",
+    "workers": "4",
+    "cache": "False",
+    "patience": "25",
+    "name": "wld_20261221_0157",
+    "seed": "42",
+    "resume": "None",
+    "dry_run": "False"
+  },
+  "final_weights": "D:\\wrong_lane_detection\\models\\best.pt"
+}

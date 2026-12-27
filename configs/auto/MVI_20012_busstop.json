@@ -1,0 +1,152 @@
+{
+  "name": "MVI_20012_busstop",
+  "frame_size": [
+    960,
+    540
+  ],
+  "grace_seconds": 3.0,
+  "max_missed_frames": 5,
+  "lanes": [
+    {
+      "id": 1,
+      "name": "L1",
+      "polygon": [
+        [
+          442,
+          100
+        ],
+        [
+          516,
+          108
+        ],
+        [
+          516,
+          432
+        ],
+        [
+          322,
+          417
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "L2",
+      "polygon": [
+        [
+          525,
+          108
+        ],
+        [
+          593,
+          108
+        ],
+        [
+          726,
+          420
+        ],
+        [
+          523,
+          423
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "L3",
+      "polygon": [
+        [
+          600,
+          106
+        ],
+        [
+          669,
+          101
+        ],
+        [
+          927,
+          395
+        ],
+        [
+          730,
+          416
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    }
+  ],
+  "auto": {
+    "typical_lane_time_s": {
+      "median": 4.88,
+      "p90": 16.32
+    },
+    "suggested_grace_s": 2.0,
+    "video": "MVI_20012.mp4",
+    "fps": 25.0,
+    "weights": "models/best.pt",
+    "lanes_from": "manual lane marking (4 corners per lane)",
+    "confidence": "user",
+    "driving_side": "right",
+    "open_lanes": 2,
+    "lanes": [
+      {
+        "id": 1,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L1",
+        "rule": "all"
+      },
+      {
+        "id": 2,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L2",
+        "rule": "Bike+LTV only"
+      },
+      {
+        "id": 3,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L3",
+        "rule": "LTV only"
+      }
+    ],
+    "rules_edited": true
+  },
+  "exempt_zones": [
+    {
+      "name": "bus stop",
+      "polygon": [
+        [
+          300,
+          60
+        ],
+        [
+          530,
+          60
+        ],
+        [
+          530,
+          540
+        ],
+        [
+          300,
+          540
+        ]
+      ],
+      "allowed": [
+        "HTV"
+      ]
+    }
+  ]
+}

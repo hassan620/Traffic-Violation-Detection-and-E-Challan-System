@@ -1,0 +1,10 @@
+# Light dependencies for the free online version (Streamlit Community Cloud). No PyTorch: the model runs with ONNX Runtime.
+streamlit==1.68.0
+streamlit-image-coordinates==0.4.1
+opencv-python-headless>=4.8
+onnxruntime>=1.18
+numpy>=1.24
+pandas>=2.0
+pyyaml>=6.0
+pillow>=10.0
+imageio-ffmpeg>=0.5

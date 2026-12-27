@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,array,hyperref,caption,float,enumitem,times}
+\usepackage[T1]{fontenc}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\setlist{nosep,leftmargin=1.3em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\title{\textbf{Vehicle-Type-Based Wrong-Lane Detection}\\[2pt]\large Project Report}
+\author{Hassan Akhtar}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+This report describes a computer-vision system that flags vehicles driving in lanes that are not allowed for their class. A fine-tuned YOLOv8s detector labels each vehicle as Bike, light transport vehicle (LTV) or heavy transport vehicle (HTV). Each vehicle is assigned to a lane polygon, checked against a per-lane rule table, and a per-lane timer with a grace period separates short stays (overtaking) from real violations. The detector reaches mAP@0.5 = 0.949 on 1,400 validation images against 0.471 for the COCO baseline. We also report what is \emph{not} established: the validation split is not a held-out test set, no violation ground truth exists, and the model has not been tested on our own road footage.
+\end{abstract}
+{\small\tableofcontents}
+
+\section{Introduction}
+Speed cameras and red-light cameras are common; lane discipline is checked by people. Heavy vehicles and bikes in fast or overtaking lanes are a safety risk. The project proposal sets the scope: a fixed camera, daytime and clear weather, one direction of a five-lane road. The system must (a) classify vehicles, (b) place them in lanes, (c) apply class-specific rules, and (d) raise an alert only after a grace period.
+
+\section{Objectives and rules}
+\begin{enumerate}
+\item \textbf{Vehicle classification}: Bike (motorcycles, scooters), LTV (cars, jeeps, vans, pickups), HTV (buses, trucks, trailers, tankers).
+\item \textbf{Lane mapping}: lane polygons are marked once per camera (by hand, or automatically from traffic).
+\item \textbf{Lane rules}: a table lists which classes may use each lane. Proposal rule: lanes 1--2 open to all, lanes 3--5 LTV only. Lane 1 is the outer, slowest lane; higher numbers are faster lanes. The team's lane table (slow lane on the left, fast overtaking lane on the right, LTV only) uses the same order; we could not verify it against an official NHMP document.
+\item \textbf{Violations}: when a not-allowed vehicle stays in a lane for the grace period, the system raises an alarm, saves a snapshot and writes a CSV row.
+\end{enumerate}
+Box colours in the output video: green = allowed, yellow = restricted vehicle inside the grace period, red = violation.
+
+\section{Grace period}
+The proposal uses a 10 s grace period: ``more than 10 s'' triggers an alert (the code uses $\ge$). Our test clips show only a few seconds of road, so the GUI suggests a grace of 40\% of the typical time a vehicle spends in one lane area (0.7--3.2 s for the eight clips). The grace period is a parameter of each lane configuration and can be set for each road. A shorter grace gives more alarms including normal overtaking; a longer grace gives fewer alarms and can miss real violations. On MVI\_20012 with lane 1 restricted, grace values of 3, 10 and 15 s gave two events, and 20 s gave none (Section~\ref{sec:bus}).
+
+\section{System design}
+\subsection{Pipeline}
+(1) read a video frame; (2) YOLOv8s detects vehicles (confidence 0.4 in the GUI/scripts, 0.5 when evaluating); (3) each box is assigned to a lane; (4) the lane's rule table says allowed or not; (5) one timer per lane runs while a not-allowed vehicle is in the lane; (6) when the dwell time reaches the grace period, an event is raised.
+
+\subsection{Lane assignment}
+The proposal places a vehicle by the bottom-centre point of its box. The final code uses the lane that covers the largest share of the \emph{lower half} of the box (an integral image of each lane mask gives the share in constant time). A tall bus seen from a bridge leans into the neighbouring lane; the lower half is the part standing on the road. A vehicle with less than half of that area on any marked lane is ``in no lane'' (other carriageway, pavement) and is never flagged. The older point rule is still available (\texttt{lane\_method="point"}).
+
+\subsection{Tracking-free lane timer}
+A timer per lane starts when a not-allowed vehicle appears in the lane. Gaps of up to 5 missed frames are tolerated. When the dwell time reaches the grace period, one event is raised and stays open until the lane is clear for longer than the gap. No vehicle tracker is needed, which keeps the system simple and fast. The trade-off: two restricted vehicles following each other in the same lane without a gap count as one event, and a vehicle that stays beside another can hide its departure.
+
+\subsection{Exempt zones (new)}
+A JSON key \texttt{exempt\_zones} lists polygons with classes that are always allowed inside (for example a bus stop where HTV is allowed). A detection is exempt if its bottom-centre lies in a zone that allows its class. Other classes are still checked. Zones are drawn as blue outlines.
+
+\subsection{Configuration and tools}
+Lanes, rules, grace and missed-frame limits are stored in JSON (\texttt{configs/}). A Streamlit GUI (\texttt{lane\_gui.py}) uploads a video, marks lanes (four corners per lane) or finds them automatically, sets rules, runs detection and shows the results. Command-line scripts \texttt{00}--\texttt{17} cover data preparation, training, evaluation, lane drawing, detection and ONNX export.
+
+\section{Datasets and training}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}L{2cm}L{3.6cm}L{2.8cm}L{5.4cm}@{}}\toprule Source & Images & Content & Mapping to classes\\\midrule
+UA-DETRAC & 6,000 (every 10th frame, 100 sequences) & fixed traffic cameras & car, van $\to$ LTV; bus, others $\to$ HTV\\
+MIO-TCD & 8,000 & traffic cameras, many scenes & pickup, van, car $\to$ LTV; bus, trucks $\to$ HTV; motorcycle $\to$ Bike\\\bottomrule\end{tabular}
+\caption{Public datasets. 12,600 images train, 1,400 validate.}\end{table}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lccc@{}}\toprule & LTV & HTV & Bike\\\midrule Training boxes & 62,211 & 9,688 & 393\\ Validation boxes & 7,997 & 1,189 & 48\\\bottomrule\end{tabular}
+\caption{Boxes per class. Bike is rare.}\end{table}
+\paragraph{Training setup.} YOLOv8s (11.1 M parameters), initialised from COCO weights; 100 epochs maximum, early stopping with patience 25 (training stopped at epoch 82, best epoch 58); image size 640, batch 16, cosine learning rate, seed 42; mosaic, flip, colour and scale augmentation, no rotation. Hardware: RTX 5060 8 GB, Windows 10, Python 3.13.7, PyTorch 2.11 (CUDA 12.8), about 2.4 h (82 epochs). A stage-2 fine-tune on our own road frames (frozen backbone) is implemented but skipped, because no own footage exists yet.
+
+\section{Detector evaluation}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lcccccccc@{}}\toprule Model & mAP$_{50}$ & mAP$_{50-95}$ & P & R & F1 & AP Bike & AP LTV & AP HTV\\\midrule
+COCO YOLOv8s & 0.471 & 0.328 & 0.572 & 0.399 & 0.462 & 0.012 & 0.762 & 0.638\\
+Fine-tuned & \textbf{0.949} & \textbf{0.721} & \textbf{0.930} & \textbf{0.914} & \textbf{0.921} & 0.951 & 0.937 & 0.960\\\bottomrule\end{tabular}
+\caption{Same scorer, 1,400 validation images, confidence 0.5. Speed: 26.7 ms/image (fine-tuned), 12.8 ms (baseline).}\end{table}
+Ultralytics' own validation gives mAP$_{50}$ 0.943 and mAP$_{50-95}$ 0.705 (Bike 0.949, LTV 0.927, HTV 0.953) and a best F1 of 91.7\% at confidence 0.549; the small difference comes from different scoring code. The proposal target (mAP$_{50}\ge 0.80$) is met.
+\begin{figure}[H]\centering\includegraphics[width=0.48\linewidth]{cm.png}\hfill\includegraphics[width=0.48\linewidth]{valpred.jpg}\caption{Left: confusion matrix of the fine-tuned model (46 of 48 Bikes found; LTV/HTV mix-ups 30 of 9,186). Right: validation predictions.}\end{figure}
+Most errors are missed small, far LTVs (939). The COCO baseline found only 3 of 48 Bikes and missed 3,301 LTVs, so fine-tuning clearly helped.
+
+\subsection{What the numbers do \emph{not} show}
+\begin{itemize}
+\item \textbf{No held-out test set.} The public data were split 90/10 at image level from the same 100 sequences (every 10th frame), so neighbouring frames can fall in training and validation, and the validation set also picked the best epoch. The scores are therefore optimistic. Section~\ref{sec:split} gives the fix.
+\item Bike results rest on 48 validation boxes.
+\item Public data only; no own-road footage. Results on a footbridge camera may differ.
+\end{itemize}
+
+\section{Results on test videos}
+Eight UA-DETRAC clips were converted to videos and run with saved lanes (confidence 0.4, size 960; speed on an RTX 4070 laptop GPU, not on the project PC).
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{@{}lL{5.8cm}ccc@{}}\toprule Video & Lanes & Grace & Violations & FPS\\\midrule
+MVI\_20011 & 3 by hand: L1 all, L2/L3 LTV only & 1.1 s & 0 & 123\\
+MVI\_20012 & 3 by hand: L1 all, L2 Bike+LTV, L3 LTV & 2.0 s & 0 & 133\\
+MVI\_20032 & 3 by hand: L1/L2 LTV only, L3 all & 0.7 s & 0 & 111\\
+MVI\_20034 & 3 by hand: L1 all, L2/L3 LTV only & 3.0 s & 0 & 128\\
+MVI\_39501 & automatic lanes, low confidence & 1.9 s & 1 (HTV) & 120\\
+MVI\_40191 & automatic, one way L1--L4 & 3.2 s & 1 (truck, lane 3) & 154\\
+MVI\_40241 & 4 by hand: L1 all, L2--L4 LTV only & 1.8 s & 0 & 160\\
+MVI\_63525 & 3 by hand: L1/L2 LTV only, L3 all & 3.0 s & 1 (bus at bus stop) & 158\\\bottomrule\end{tabular}
+\caption{Test-video results. There is no ground truth for violations, so precision/recall are not reported.}\end{table}
+\textbf{Correction.} An earlier note said MVI\_20012, 20034, 39501 and 63525 were ``never trained on''. This is wrong: frames from all 100 UA-DETRAC sequences (every 10th frame) were in the training data, so none of the clips is fully unseen. Only the frames in between were not trained on.
+
+\section{Bus stop in lane 1 (MVI\_20012)}\label{sec:bus}
+In MVI\_20012 buses stop at a bus stop in lane 1. Running our model gave an HTV in lane 1 for 0.2--18.6 s (route 79) and again for 20.8--37.4 s (route 319); in the saved configuration lane 1 allows all classes, so there is no alarm. If lane 1 is restricted (for example LTV only), the buses are flagged: two events at grace 3, 10 and 15 s, none at 20 s.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{bus.jpg}\caption{MVI\_20012: detections at 1, 6, 12, 18, 20, 22, 26, 32, 36 s. Red = HTV. Two different buses stop in lane 1.}\end{figure}
+\textbf{How we deal with it.} (1) Keep stopping lanes open to HTV, as the proposal does for lanes 1--2. (2) If the lane must stay restricted, add an \texttt{exempt\_zones} entry covering the bus-stop area with \texttt{"allowed": ["HTV"]}; \texttt{configs/auto/MVI\_20012\_busstop.json} is an example (0 events with the zone, 2 without). The zone exempts only the listed classes.
+
+\subsection*{Two violations, one detected}
+If a run on this video reports one event where two buses stopped, the likely cause is the grace period. The first bus stays 18.4 s and the second 16.6 s, so a grace between 16.6 s and 18.4 s flags only the first. A different cause is merging: the timer has no tracker, so two restricted vehicles that follow each other without a gap in one lane form one event. We replayed the cached detections and found two separate events at grace 3, 10 and 15 s (a 2.2 s gap separates the buses). The user's own configuration was not available to us, so we cannot say which cause applied; the files \texttt{summary.json} (field \texttt{longest\_restricted\_stay}) and \texttt{violations.csv} show the dwell times and settle it.
+
+\section{The missing test split}\label{sec:split}
+Training used a train and a validation split only. The test split in the dataset file was empty, so the evaluation script fell back to the validation images (\texttt{data.yaml} points ``test'' at the validation list). We changed \texttt{scripts/07\_build\_dataset.py}: public data are now split 80/10/10 into train/val/test \emph{by sequence}, so frames from one UA-DETRAC sequence never appear in two splits (MIO-TCD images are independent). The old random split is available with \texttt{--public-split image}. A self-test checks that no sequence is shared.
+\textbf{Do we have to retrain?} For a clean held-out score, yes: all 100 sequences contributed frames to the current model, so no existing image is clean. Retraining takes about 2.5 h on the RTX 5060 (the first run took 2.4 h). If retraining is not possible before the deadline, report the current scores as \emph{validation} scores and state this limitation, as this report does. The best honest test needs our own footage from other videos, as planned in the proposal (70/20/10 split by video).
+
+\section{Deployment}
+\paragraph{Git.} The repository holds code, the trained model, lane configurations, sample videos and documentation. Datasets, training runs and large videos stay out (\texttt{.gitignore}).
+\paragraph{Web.} The GUI can run (a) on the laptop and be shared with an ngrok link (GPU, fast; the laptop must stay on; the free plan gives one dev domain, 1 GB/month and 20,000 requests/month, with a click-through warning page), or (b) on Streamlit Community Cloud (free, permanent link, CPU, sleeps after 12 h idle) using \texttt{models/best.onnx} and ONNX Runtime without PyTorch. The ONNX model gave the same detections as the PyTorch model on 10 test frames (267 of 267 boxes matched) and ran at about 116 ms/frame on a cloud CPU. Free web hosting cannot train the model or hold the datasets (tens of GB); training stays on the laptop or free Colab/Kaggle GPUs.
+
+\section{Challenges}
+\begin{itemize}
+\item No public five-lane footage; the available clips have 3--4 lanes in one direction, so the rule is adapted (e.g.\ lanes 3--4 LTV only).
+\item Two-way traffic: lanes are drawn on one carriageway only; vehicles outside every lane polygon are ignored.
+\item Few Bike examples (393 training boxes).
+\item Perspective: far lanes are narrow and vehicles small; 939 LTVs were missed, mostly far away.
+\item Tall vehicles lean into neighbouring lanes (handled by the lower-half rule).
+\item Stopping vehicles at bus stops (exempt zones).
+\item No tracker: events can merge.
+\item Validation leakage and the lack of a test set (Section~\ref{sec:split}).
+\item Short clips: only a few seconds of road per camera, so a 10 s grace rarely triggers.
+\item Hardware and environment: new GPU (RTX 5060) needs PyTorch with CUDA 12.8; the web version needs a light ONNX build.
+\end{itemize}
+
+\section{Comparison with related work}
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{@{}L{2.3cm}L{4.4cm}L{4.7cm}@{}}\toprule Work & Task and data & Reported result\\\midrule
+Omidi et al., ICCVW 2021 & Heavy goods vehicles in the overtaking lane; YOLO cascade (lane, vehicle, plate, characters); Persian highways & each stage above 85\%, whole pipeline 70\%\\
+S\"ul\"un et al., 2025 & Heavy-duty vehicle in the left lane; YOLOv11/12; vehicle-mounted camera; day/night/rain & YOLOv12 mAP$_{50}$ 85.6\%, precision 89\%; truck 86.0\% (YOLOv11)\\
+Rahman et al. (arXiv 2210.10226) & Wrong-way detection; YOLOv3 and centroid tracking; 3 videos, Bangladesh & ``almost 100\%'' accuracy; 2.5 FPS on a CPU\\
+Mutlukaya et al., 2024 & Lane violations of heavy vehicles with detection and tracking & (numbers not read for this report)\\
+Song et al., Sensors 2024 & Vehicle detection on UA-DETRAC, 8,639 train / 2,231 test images & mAP$_{50}$ 0.588; YOLOv8-tiny 0.556\\
+Lee and Chung, CVPRW 2017 & MIO-TCD classification (11 classes) & 97.92\% accuracy\\
+\textbf{This work} & Bike/LTV/HTV detection and lane rules; UA-DETRAC and MIO-TCD & mAP$_{50}$ 0.949 (validation); 0.3\% LTV/HTV confusion\\\bottomrule\end{tabular}
+\caption{Numbers as reported by the authors.}\end{table}
+These numbers are \emph{not directly comparable}: tasks, datasets, class sets and splits differ. Our detector score is higher than the two detection scores above, but ours has three coarse classes and a random frame split. What this work adds over \cite{omidi,sulun} is a rule table for all three classes and arbitrary lanes with a grace period, and no tracker; it adds nothing to wrong-way detection, which is future work.
+
+\section{Limitations}
+Daytime, clear weather, fixed camera; lane polygons must be redrawn when the camera moves; no plates; no tracker; no own-road data; no violation ground truth; FPS in the README was measured on another GPU.
+
+\section{Future work and add-ons}
+\begin{itemize}
+\item \textbf{Wrong-way detection (planned add-on).} Detect a vehicle moving \emph{against} the flow of its lane. Direction would come from the centroid track of a vehicle (ByteTrack or centroid tracking as in Rahman et al.) compared with the lane's learned direction; the automatic-lane module already estimates ``toward/away from camera'' per lane. An alarm would follow after a short confirmation time, using the same JSON rule table with a ``direction'' key.
+\item Own footbridge footage and the stage-2 fine-tune; a true test set split by video.
+\item A tracker to split merged events and count vehicles.
+\item Number-plate reading (ANPR) to name the offender.
+\item Night and rain data; speed estimation; a live dashboard on an edge device.
+\end{itemize}
+
+\section{Conclusion}
+A fine-tuned YOLOv8s classifies Bike/LTV/HTV with mAP@0.5 0.949 on validation images, 2$\times$ the COCO baseline, and the lane-rule engine with grace period runs at over 100 FPS on a laptop GPU and at about 8 inference frames per second on a cloud CPU via ONNX. The weak points are honesty about evaluation (no test set yet), few Bike examples, and no own-road data. The code now includes a sequence-level split, exempt zones for bus stops, and a web/ngrok route for the presentation.
+
+\begin{thebibliography}{9}\small
+\bibitem{jocher} G.~Jocher \emph{et al.}, ``Ultralytics YOLOv8,'' 2023.
+\bibitem{wen} L.~Wen \emph{et al.}, ``UA-DETRAC: A new benchmark and protocol for multi-object detection and tracking,'' \emph{Computer Vision and Image Understanding}, vol.~193, 2020 (arXiv:1511.04136).
+\bibitem{luo} Z.~Luo \emph{et al.}, ``MIO-TCD: A new benchmark dataset for vehicle classification and localization,'' \emph{IEEE Trans.\ Image Processing}, 2018.
+\bibitem{omidi} A.~Omidi, A.~Heydarian, A.~Mohammadshahi, B.~A.~Beirami, F.~Haddadi, ``An embedded deep learning-based package for traffic law enforcement,'' ICCV Workshops, 2021, pp.~262--271.
+\bibitem{sulun} S.~S\"ul\"un, R.~Tok, F.~\c{C}eken, \"O.~F.~Boyraz, ``Real-time detection of heavy-duty vehicle lane violations: a comparative analysis of YOLOv11 and YOLOv12,'' \emph{Proc.\ Automotive Science and Technology}, vol.~1, no.~1, 2025.
+\bibitem{rahman} Z.~Rahman, A.~M.~Ami, M.~A.~Ullah, ``A real-time wrong-way vehicle detection based on YOLO and centroid tracking,'' arXiv:2210.10226.
+\bibitem{mut} I.~Mutlukaya, R.~C.~Karakurt, S.~Cetinkaya, E.~Bayraktar, ``Visual detection and tracking of lane violations for heavy vehicles,'' \emph{Neural Computing and Applications}, vol.~36, pp.~22633--22652, 2024.
+\bibitem{song} Z.~Song \emph{et al.}, ``Lightweight vehicle detection based on Mamba\_ViT,'' \emph{Sensors}, vol.~24, 2024.
+\bibitem{lee} J.~T.~Lee, Y.~Chung, ``Deep learning-based vehicle classification using an ensemble of local expert and global networks,'' CVPR Workshops, 2017.
+\bibitem{coco} T.-Y.~Lin \emph{et al.}, ``Microsoft COCO: Common objects in context,'' ECCV, 2014.
+\end{thebibliography}
+
+\appendix
+\section{Commands used}
+\begin{verbatim}
+python scripts/11_detect_violations.py ^
+  --source data/raw/test_videos/MVI_20012.mp4 ^
+  --lanes configs/auto/MVI_20012_busstop.json --save-detections
+python scripts/07_build_dataset.py            (80/10/10 split by sequence)
+python scripts/08_train.py --model yolov8s.pt --batch 16 ^
+  --workers 4 --device 0 --imgsz 640
+python scripts/09_evaluate_detector.py --split test --official
+python scripts/17_export_onnx.py              (best.onnx, prints PASS/FAIL)
+python tests/test_pipeline.py                 (self-test)
+\end{verbatim}
+\end{document}

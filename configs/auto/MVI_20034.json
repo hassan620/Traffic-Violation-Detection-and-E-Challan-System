@@ -1,0 +1,126 @@
+{
+  "name": "MVI_20034_manual",
+  "frame_size": [
+    960,
+    540
+  ],
+  "grace_seconds": 10.0,
+  "max_missed_frames": 5,
+  "lanes": [
+    {
+      "id": 1,
+      "name": "L1",
+      "polygon": [
+        [
+          267,
+          185
+        ],
+        [
+          337,
+          215
+        ],
+        [
+          86,
+          539
+        ],
+        [
+          4,
+          422
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "L2",
+      "polygon": [
+        [
+          342,
+          217
+        ],
+        [
+          431,
+          222
+        ],
+        [
+          310,
+          539
+        ],
+        [
+          102,
+          539
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "L3",
+      "polygon": [
+        [
+          437,
+          224
+        ],
+        [
+          534,
+          221
+        ],
+        [
+          542,
+          539
+        ],
+        [
+          318,
+          539
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    }
+  ],
+  "auto": {
+    "typical_lane_time_s": {
+      "median": 7.48,
+      "p90": 11.23
+    },
+    "suggested_grace_s": 3.0,
+    "video": "MVI_20034.mp4",
+    "fps": 25.0,
+    "weights": "models/best.pt",
+    "lanes_from": "manual lane marking (4 corners per lane)",
+    "confidence": "user",
+    "driving_side": "right",
+    "open_lanes": 2,
+    "lanes": [
+      {
+        "id": 1,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L1",
+        "rule": "all"
+      },
+      {
+        "id": 2,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L2",
+        "rule": "LTV only"
+      },
+      {
+        "id": 3,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L3",
+        "rule": "LTV only"
+      }
+    ],
+    "rules_edited": true
+  }
+}

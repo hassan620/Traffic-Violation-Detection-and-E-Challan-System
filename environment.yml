@@ -1,0 +1,29 @@
+# Conda environment "Lane_voilation" for the GUI and all scripts - Windows and Linux.
+#   Windows: double-click setup_env.bat   (or, in an Anaconda Prompt:  conda env create -f environment.yml)
+#   Linux:   conda env create -f environment.yml
+#   then:    conda activate Lane_voilation
+# PyTorch comes from the CUDA 12.8 index (needed for RTX 50xx cards, also works on older NVIDIA GPUs).
+# No NVIDIA GPU? Replace "cu128" below with "cpu".
+# Versions = the ones this project was tested with.
+name: Lane_voilation
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.11.0
+      - torchvision==0.26.0
+      - ultralytics>=8.4,<8.5
+      - opencv-python>=4.8
+      - numpy>=1.24
+      - streamlit==1.68.0
+      - streamlit-image-coordinates==0.4.1
+      - imageio-ffmpeg>=0.5
+      - pandas>=2.0
+      - pyyaml>=6.0
+      - tqdm>=4.65
+      - matplotlib>=3.7
+      - pillow>=10.0
+      - psutil>=5.9

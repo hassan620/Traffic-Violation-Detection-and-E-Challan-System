@@ -1,0 +1,158 @@
+{
+  "name": "MVI_40241_manual",
+  "frame_size": [
+    960,
+    540
+  ],
+  "grace_seconds": 10.0,
+  "max_missed_frames": 5,
+  "lanes": [
+    {
+      "id": 1,
+      "name": "L1",
+      "polygon": [
+        [
+          670,
+          132
+        ],
+        [
+          730,
+          148
+        ],
+        [
+          359,
+          539
+        ],
+        [
+          123,
+          539
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "L2",
+      "polygon": [
+        [
+          738,
+          149
+        ],
+        [
+          813,
+          159
+        ],
+        [
+          619,
+          539
+        ],
+        [
+          378,
+          539
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "L3",
+      "polygon": [
+        [
+          819,
+          159
+        ],
+        [
+          915,
+          161
+        ],
+        [
+          860,
+          539
+        ],
+        [
+          629,
+          539
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "L4",
+      "polygon": [
+        [
+          920,
+          162
+        ],
+        [
+          959,
+          159
+        ],
+        [
+          959,
+          539
+        ],
+        [
+          877,
+          539
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    }
+  ],
+  "auto": {
+    "typical_lane_time_s": {
+      "median": 4.4,
+      "p90": 6.38
+    },
+    "suggested_grace_s": 1.8,
+    "video": "MVI_40241.mp4",
+    "fps": 25.0,
+    "weights": "models/best.pt",
+    "lanes_from": "manual lane marking (4 corners per lane)",
+    "confidence": "user",
+    "driving_side": "right",
+    "open_lanes": 2,
+    "lanes": [
+      {
+        "id": 1,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L1",
+        "rule": "all"
+      },
+      {
+        "id": 2,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L2",
+        "rule": "LTV only"
+      },
+      {
+        "id": 3,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L3",
+        "rule": "LTV only"
+      },
+      {
+        "id": 4,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L4",
+        "rule": "LTV only"
+      }
+    ],
+    "rules_edited": true
+  }
+}

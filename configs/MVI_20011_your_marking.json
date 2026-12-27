@@ -1,0 +1,126 @@
+{
+  "name": "MVI_20011_manual",
+  "frame_size": [
+    960,
+    540
+  ],
+  "grace_seconds": 10.0,
+  "max_missed_frames": 5,
+  "lanes": [
+    {
+      "id": 1,
+      "name": "L1",
+      "polygon": [
+        [
+          627,
+          178
+        ],
+        [
+          714,
+          171
+        ],
+        [
+          935,
+          477
+        ],
+        [
+          780,
+          526
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "L2",
+      "polygon": [
+        [
+          538,
+          196
+        ],
+        [
+          624,
+          184
+        ],
+        [
+          768,
+          527
+        ],
+        [
+          566,
+          527
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "L3",
+      "polygon": [
+        [
+          430,
+          216
+        ],
+        [
+          532,
+          211
+        ],
+        [
+          556,
+          524
+        ],
+        [
+          354,
+          513
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    }
+  ],
+  "auto": {
+    "typical_lane_time_s": {
+      "median": 4.08,
+      "p90": 11.28
+    },
+    "suggested_grace_s": 1.6,
+    "video": "MVI_20011.mp4",
+    "fps": 25.0,
+    "weights": "models/best.pt",
+    "lanes_from": "manual lane marking (4 corners per lane)",
+    "confidence": "user",
+    "driving_side": "right",
+    "open_lanes": 2,
+    "lanes": [
+      {
+        "id": 1,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L1",
+        "rule": "LTV only"
+      },
+      {
+        "id": 2,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L2",
+        "rule": "LTV only"
+      },
+      {
+        "id": 3,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L3",
+        "rule": "all"
+      }
+    ],
+    "rules_edited": true
+  }
+}

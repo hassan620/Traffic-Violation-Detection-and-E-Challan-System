@@ -1,0 +1,122 @@
+{
+  "name": "MVI_63525_manual",
+  "frame_size": [
+    960,
+    540
+  ],
+  "grace_seconds": 10.0,
+  "max_missed_frames": 5,
+  "lanes": [
+    {
+      "id": 1,
+      "name": "L1",
+      "polygon": [
+        [
+          242,
+          26
+        ],
+        [
+          337,
+          26
+        ],
+        [
+          2,
+          473
+        ],
+        [
+          6,
+          214
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "L2",
+      "polygon": [
+        [
+          344,
+          29
+        ],
+        [
+          417,
+          26
+        ],
+        [
+          195,
+          539
+        ],
+        [
+          6,
+          539
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "L3",
+      "polygon": [
+        [
+          425,
+          24
+        ],
+        [
+          507,
+          20
+        ],
+        [
+          481,
+          539
+        ],
+        [
+          215,
+          539
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    }
+  ],
+  "auto": {
+    "typical_lane_time_s": null,
+    "video": "MVI_63525.mp4",
+    "fps": 25.0,
+    "weights": "models/best.pt",
+    "lanes_from": "manual lane marking (4 corners per lane)",
+    "confidence": "user",
+    "driving_side": "right",
+    "open_lanes": 2,
+    "lanes": [
+      {
+        "id": 1,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L1",
+        "rule": "LTV only"
+      },
+      {
+        "id": 2,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L2",
+        "rule": "LTV only"
+      },
+      {
+        "id": 3,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L3",
+        "rule": "all"
+      }
+    ],
+    "rules_edited": true
+  }
+}

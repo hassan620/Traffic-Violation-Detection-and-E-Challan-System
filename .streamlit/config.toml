@@ -1,0 +1,16 @@
+[server]
+# videos can be large
+maxUploadSize = 4096
+# no "enter your email" prompt on first run; open http://localhost:8501 yourself
+headless = true
+port = 8501
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# hide the "Deploy" button and developer menu
+toolbarMode = "minimal"
+
+[theme]
+primaryColor = "#2563EB"

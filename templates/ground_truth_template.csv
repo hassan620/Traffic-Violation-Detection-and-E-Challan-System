@@ -1,0 +1,4 @@
+video,lane,start_s,end_s,vehicle_class,notes
+clip1.mp4,3,12.0,31.5,HTV,truck stayed in lane 3 (real violation: 19.5 s)
+clip1.mp4,4,40.2,43.0,Bike,overtook and returned (allowed: 2.8 s)
+clip2.mp4,5,5.0,22.0,HTV,bus in lane 5
