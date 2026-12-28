@@ -1,0 +1,7 @@
+# Number-plate reading (optional feature). Install WITHOUT their dependencies, because they would pull in
+# opencv-python-headless next to opencv-python (two OpenCV copies break each other):
+#   pip install --no-deps -r requirements-plates.txt
+# Their real dependencies (onnxruntime, rich, ...) are in requirements.txt / environment.yml.
+# setup_env.bat and setup_venv.bat do this automatically. The two model files are in models/plates/ (no download).
+fast-plate-ocr==1.1.0
+open-image-models==0.6.0

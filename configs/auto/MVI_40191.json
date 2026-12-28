@@ -1,5 +1,5 @@
 {
-  "name": "MVI_40191_auto",
+  "name": "MVI_40191_manual",
   "frame_size": [
     960,
     540
@@ -12,26 +12,24 @@
       "name": "L1",
       "polygon": [
         [
-          428,
-          56
+          466,
+          123
         ],
         [
-          455,
-          56
+          516,
+          123
         ],
         [
-          -190,
+          403,
           539
         ],
         [
-          -387,
+          218,
           539
         ]
       ],
       "allowed": [
-        "Bike",
-        "LTV",
-        "HTV"
+        "LTV"
       ]
     },
     {
@@ -39,20 +37,20 @@
       "name": "L2",
       "polygon": [
         [
-          455,
-          56
+          413,
+          126
         ],
         [
-          482,
-          56
+          459,
+          125
         ],
         [
-          14,
+          213,
           539
         ],
         [
-          -190,
-          539
+          27,
+          500
         ]
       ],
       "allowed": [
@@ -64,20 +62,20 @@
       "name": "L3",
       "polygon": [
         [
-          482,
-          56
+          333,
+          139
         ],
         [
-          509,
-          56
+          401,
+          121
         ],
         [
-          218,
-          539
+          27,
+          477
         ],
         [
-          14,
-          539
+          7,
+          378
         ]
       ],
       "allowed": [
@@ -89,118 +87,72 @@
       "name": "L4",
       "polygon": [
         [
-          509,
-          56
+          271,
+          148
         ],
         [
-          536,
-          56
+          304,
+          150
         ],
         [
-          413,
-          539
+          29,
+          349
         ],
         [
-          218,
-          539
+          10,
+          307
         ]
       ],
       "allowed": [
-        "LTV"
+        "Bike",
+        "LTV",
+        "HTV"
       ]
     }
   ],
   "auto": {
-    "lanes_from": "traffic",
-    "confidence": "high",
-    "geometry": "vanishing-point",
-    "vanishing_point": [
-      554.8,
-      -18.8
-    ],
-    "driving_side": "right",
-    "open_lanes": 1,
-    "directions": {
-      "coming": {
-        "vehicles_followed": 155,
-        "lanes": 4,
-        "lane_width_px_bottom_row": 196.9
-      }
-    },
-    "direction_mode": "coming",
-    "moving_vehicles_used": 351,
     "typical_lane_time_s": {
       "median": 8.0,
       "p90": 9.55
     },
-    "geom": {
-      "vp": [
-        554.7700978629586,
-        -18.80313123709321
-      ],
-      "road_dir": [
-        0.40176314273496777,
-        0.9157436197646815
-      ],
-      "y_top": 54.493037414550784,
-      "frame_size": [
-        960,
-        540
-      ],
-      "dirs": {
-        "coming": {
-          "tdir": [
-            -0.6404993478051942,
-            0.7679587133831617
-          ],
-          "u_median": 97.17358594619748
-        },
-        "going": {
-          "tdir": [
-            -0.5929303128159297,
-            -0.8052537762370344
-          ],
-          "u_median": 1001.0230981029827
-        }
-      }
-    },
-    "lanes": [
-      {
-        "id": 1,
-        "name": "L1",
-        "direction": "coming",
-        "rule": "all",
-        "vehicles_seen": 27
-      },
-      {
-        "id": 2,
-        "name": "L2",
-        "direction": "coming",
-        "rule": "LTV only",
-        "vehicles_seen": 40
-      },
-      {
-        "id": 3,
-        "name": "L3",
-        "direction": "coming",
-        "rule": "LTV only",
-        "vehicles_seen": 48
-      },
-      {
-        "id": 4,
-        "name": "L4",
-        "direction": "coming",
-        "rule": "LTV only",
-        "vehicles_seen": 40
-      }
-    ],
     "suggested_grace_s": 3.2,
     "video": "MVI_40191.mp4",
     "fps": 25.0,
-    "frames_used_up_to_s": 120.0,
-    "stride": 2,
-    "tracks_total": 388,
     "weights": "models/best.pt",
+    "lanes_from": "manual lane marking (4 corners per lane)",
+    "confidence": "user",
+    "driving_side": "right",
+    "open_lanes": 2,
+    "lanes": [
+      {
+        "id": 1,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L1",
+        "rule": "LTV only"
+      },
+      {
+        "id": 2,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L2",
+        "rule": "LTV only"
+      },
+      {
+        "id": 3,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L3",
+        "rule": "LTV only"
+      },
+      {
+        "id": 4,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L4",
+        "rule": "all"
+      }
+    ],
     "rules_edited": true
   }
 }

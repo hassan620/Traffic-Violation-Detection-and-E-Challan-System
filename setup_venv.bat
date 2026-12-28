@@ -2,7 +2,7 @@
 setlocal
 REM ============================================================================
 REM  Alternative one-time setup on Windows WITHOUT conda: a plain Python
-REM  virtual environment in the .venv folder (Python 3.10 - 3.13 from python.org).
+REM  virtual environment in the .venv folder (Python 3.11 - 3.13 from python.org).
 REM  Double-click this file.
 REM ============================================================================
 cd /d "%~dp0"
@@ -31,6 +31,8 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+echo Installing the number-plate reader ...
+python -m pip install --no-deps -r requirements-plates.txt
 python tests\test_pipeline.py
 python scripts\00_check_setup.py
 echo.

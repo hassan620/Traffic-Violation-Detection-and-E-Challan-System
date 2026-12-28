@@ -1,0 +1,127 @@
+scenario,variant,group,alarms,true_violations,TP,FP,FN,precision,recall,f1,false_alarms_per_10min,mean_delay_s
+configured,gt_boxes_no_tracking,all,16,18,16,0,2,1.0,0.8888888888888888,0.9411764705882353,0.0,-0.02
+configured,gt_boxes_no_tracking,seen,2,2,2,0,0,1.0,1.0,1.0,0.0,0.03
+configured,gt_boxes_no_tracking,held-out,14,16,14,0,2,1.0,0.875,0.9333333333333333,0.0,-0.03
+configured,gt_boxes_no_tracking,held-out cloudy,8,9,8,0,1,1.0,0.8888888888888888,0.9411764705882353,0.0,-0.02
+configured,gt_boxes_no_tracking,held-out night,1,1,1,0,0,1.0,1.0,1.0,0.0,0.02
+configured,gt_boxes_no_tracking,held-out rainy,4,5,4,0,1,1.0,0.8,0.888888888888889,0.0,-0.08
+configured,gt_boxes_no_tracking,held-out sunny,1,1,1,0,0,1.0,1.0,1.0,0.0,0.04
+configured,yolo_no_tracking,all,20,18,14,6,4,0.7,0.7777777777777778,0.7368421052631577,4.79,-0.08
+configured,yolo_no_tracking,seen,1,2,1,0,1,1.0,0.5,0.6666666666666666,0.0,0.0
+configured,yolo_no_tracking,held-out,19,16,13,6,3,0.6842105263157895,0.8125,0.742857142857143,6.98,-0.08
+configured,yolo_no_tracking,held-out cloudy,10,9,7,3,2,0.7,0.7777777777777778,0.7368421052631577,21.95,0.56
+configured,yolo_no_tracking,held-out night,3,1,1,2,0,0.3333333333333333,1.0,0.5,11.93,0.02
+configured,yolo_no_tracking,held-out rainy,5,5,4,1,1,0.8,0.8,0.8000000000000002,6.61,-0.05
+configured,yolo_no_tracking,held-out sunny,1,1,1,0,0,1.0,1.0,1.0,0.0,-4.76
+configured,yolo_bytetrack,all,22,18,16,6,2,0.7272727272727273,0.8888888888888888,0.7999999999999999,4.79,-0.03
+configured,yolo_bytetrack,seen,2,2,2,0,0,1.0,1.0,1.0,0.0,-0.01
+configured,yolo_bytetrack,held-out,20,16,14,6,2,0.7,0.875,0.7777777777777777,6.98,-0.03
+configured,yolo_bytetrack,held-out cloudy,11,9,7,4,2,0.6363636363636364,0.7777777777777778,0.7000000000000001,29.27,0.63
+configured,yolo_bytetrack,held-out night,3,1,1,2,0,0.3333333333333333,1.0,0.5,11.93,0.02
+configured,yolo_bytetrack,held-out rainy,5,5,5,0,0,1.0,1.0,1.0,0.0,-0.02
+configured,yolo_bytetrack,held-out sunny,1,1,1,0,0,1.0,1.0,1.0,0.0,-4.76
+configured,yolo_bytetrack_novote,all,22,18,15,7,3,0.6818181818181818,0.8333333333333334,0.7499999999999999,5.58,-0.02
+configured,yolo_bytetrack_novote,seen,1,2,1,0,1,1.0,0.5,0.6666666666666666,0.0,0.0
+configured,yolo_bytetrack_novote,held-out,21,16,14,7,2,0.6666666666666666,0.875,0.7567567567567567,8.15,-0.02
+configured,yolo_bytetrack_novote,held-out cloudy,11,9,7,4,2,0.6363636363636364,0.7777777777777778,0.7000000000000001,29.27,0.63
+configured,yolo_bytetrack_novote,held-out night,3,1,1,2,0,0.3333333333333333,1.0,0.5,11.93,0.02
+configured,yolo_bytetrack_novote,held-out rainy,6,5,5,1,0,0.8333333333333334,1.0,0.9090909090909091,6.61,0.02
+configured,yolo_bytetrack_novote,held-out sunny,1,1,1,0,0,1.0,1.0,1.0,0.0,-4.76
+configured,yolo_botsort,all,22,18,16,6,2,0.7272727272727273,0.8888888888888888,0.7999999999999999,4.79,-0.03
+configured,yolo_botsort,seen,2,2,2,0,0,1.0,1.0,1.0,0.0,-0.01
+configured,yolo_botsort,held-out,20,16,14,6,2,0.7,0.875,0.7777777777777777,6.98,-0.03
+configured,yolo_botsort,held-out cloudy,11,9,7,4,2,0.6363636363636364,0.7777777777777778,0.7000000000000001,29.27,0.63
+configured,yolo_botsort,held-out night,3,1,1,2,0,0.3333333333333333,1.0,0.5,11.93,0.02
+configured,yolo_botsort,held-out rainy,5,5,5,0,0,1.0,1.0,1.0,0.0,-0.02
+configured,yolo_botsort,held-out sunny,1,1,1,0,0,1.0,1.0,1.0,0.0,-4.76
+configured,yolo_ocsort,all,22,18,16,6,2,0.7272727272727273,0.8888888888888888,0.7999999999999999,4.79,-0.03
+configured,yolo_ocsort,seen,2,2,2,0,0,1.0,1.0,1.0,0.0,-0.01
+configured,yolo_ocsort,held-out,20,16,14,6,2,0.7,0.875,0.7777777777777777,6.98,-0.03
+configured,yolo_ocsort,held-out cloudy,11,9,7,4,2,0.6363636363636364,0.7777777777777778,0.7000000000000001,29.27,0.63
+configured,yolo_ocsort,held-out night,3,1,1,2,0,0.3333333333333333,1.0,0.5,11.93,0.02
+configured,yolo_ocsort,held-out rainy,5,5,5,0,0,1.0,1.0,1.0,0.0,-0.02
+configured,yolo_ocsort,held-out sunny,1,1,1,0,0,1.0,1.0,1.0,0.0,-4.76
+htv_banned,gt_boxes_no_tracking,all,27,34,27,0,7,1.0,0.7941176470588235,0.8852459016393442,0.0,-0.27
+htv_banned,gt_boxes_no_tracking,seen,2,2,2,0,0,1.0,1.0,1.0,0.0,0.03
+htv_banned,gt_boxes_no_tracking,held-out,25,32,25,0,7,1.0,0.78125,0.8771929824561403,0.0,-0.3
+htv_banned,gt_boxes_no_tracking,held-out cloudy,14,19,14,0,5,1.0,0.7368421052631579,0.8484848484848484,0.0,-0.52
+htv_banned,gt_boxes_no_tracking,held-out night,1,1,1,0,0,1.0,1.0,1.0,0.0,0.02
+htv_banned,gt_boxes_no_tracking,held-out rainy,4,5,4,0,1,1.0,0.8,0.888888888888889,0.0,-0.08
+htv_banned,gt_boxes_no_tracking,held-out sunny,6,7,6,0,1,1.0,0.8571428571428571,0.923076923076923,0.0,0.02
+htv_banned,yolo_no_tracking,all,34,34,25,9,9,0.7352941176470589,0.7352941176470589,0.735294117647059,7.18,-0.29
+htv_banned,yolo_no_tracking,seen,1,2,1,0,1,1.0,0.5,0.6666666666666666,0.0,0.0
+htv_banned,yolo_no_tracking,held-out,33,32,24,9,8,0.7272727272727273,0.75,0.7384615384615384,10.47,-0.3
+htv_banned,yolo_no_tracking,held-out cloudy,16,19,13,3,6,0.8125,0.6842105263157895,0.742857142857143,21.95,-0.24
+htv_banned,yolo_no_tracking,held-out night,3,1,1,2,0,0.3333333333333333,1.0,0.5,11.93,0.02
+htv_banned,yolo_no_tracking,held-out rainy,6,5,4,2,1,0.6666666666666666,0.8,0.7272727272727272,13.22,-0.05
+htv_banned,yolo_no_tracking,held-out sunny,8,7,6,2,1,0.75,0.8571428571428571,0.7999999999999999,4.95,-0.65
+htv_banned,yolo_bytetrack,all,41,34,31,10,3,0.7560975609756098,0.9117647058823529,0.8266666666666665,7.98,-0.02
+htv_banned,yolo_bytetrack,seen,2,2,2,0,0,1.0,1.0,1.0,0.0,-0.01
+htv_banned,yolo_bytetrack,held-out,39,32,29,10,3,0.7435897435897436,0.90625,0.8169014084507042,11.64,-0.02
+htv_banned,yolo_bytetrack,held-out cloudy,22,19,17,5,2,0.7727272727272727,0.8947368421052632,0.8292682926829269,36.59,0.19
+htv_banned,yolo_bytetrack,held-out night,3,1,1,2,0,0.3333333333333333,1.0,0.5,11.93,0.02
+htv_banned,yolo_bytetrack,held-out rainy,6,5,5,1,0,0.8333333333333334,1.0,0.9090909090909091,6.61,-0.02
+htv_banned,yolo_bytetrack,held-out sunny,8,7,6,2,1,0.75,0.8571428571428571,0.7999999999999999,4.95,-0.65
+htv_banned,yolo_bytetrack_novote,all,40,34,30,10,4,0.75,0.8823529411764706,0.8108108108108107,7.98,0.22
+htv_banned,yolo_bytetrack_novote,seen,1,2,1,0,1,1.0,0.5,0.6666666666666666,0.0,0.0
+htv_banned,yolo_bytetrack_novote,held-out,39,32,29,10,3,0.7435897435897436,0.90625,0.8169014084507042,11.64,0.22
+htv_banned,yolo_bytetrack_novote,held-out cloudy,21,19,17,4,2,0.8095238095238095,0.8947368421052632,0.8500000000000001,29.27,0.61
+htv_banned,yolo_bytetrack_novote,held-out night,3,1,1,2,0,0.3333333333333333,1.0,0.5,11.93,0.02
+htv_banned,yolo_bytetrack_novote,held-out rainy,7,5,5,2,0,0.7142857142857143,1.0,0.8333333333333333,13.22,0.02
+htv_banned,yolo_bytetrack_novote,held-out sunny,8,7,6,2,1,0.75,0.8571428571428571,0.7999999999999999,4.95,-0.65
+htv_banned,yolo_botsort,all,41,34,31,10,3,0.7560975609756098,0.9117647058823529,0.8266666666666665,7.98,-0.02
+htv_banned,yolo_botsort,seen,2,2,2,0,0,1.0,1.0,1.0,0.0,-0.01
+htv_banned,yolo_botsort,held-out,39,32,29,10,3,0.7435897435897436,0.90625,0.8169014084507042,11.64,-0.02
+htv_banned,yolo_botsort,held-out cloudy,22,19,17,5,2,0.7727272727272727,0.8947368421052632,0.8292682926829269,36.59,0.19
+htv_banned,yolo_botsort,held-out night,3,1,1,2,0,0.3333333333333333,1.0,0.5,11.93,0.02
+htv_banned,yolo_botsort,held-out rainy,6,5,5,1,0,0.8333333333333334,1.0,0.9090909090909091,6.61,-0.02
+htv_banned,yolo_botsort,held-out sunny,8,7,6,2,1,0.75,0.8571428571428571,0.7999999999999999,4.95,-0.65
+htv_banned,yolo_ocsort,all,41,34,31,10,3,0.7560975609756098,0.9117647058823529,0.8266666666666665,7.98,-0.02
+htv_banned,yolo_ocsort,seen,2,2,2,0,0,1.0,1.0,1.0,0.0,-0.01
+htv_banned,yolo_ocsort,held-out,39,32,29,10,3,0.7435897435897436,0.90625,0.8169014084507042,11.64,-0.02
+htv_banned,yolo_ocsort,held-out cloudy,22,19,17,5,2,0.7727272727272727,0.8947368421052632,0.8292682926829269,36.59,0.19
+htv_banned,yolo_ocsort,held-out night,3,1,1,2,0,0.3333333333333333,1.0,0.5,11.93,0.02
+htv_banned,yolo_ocsort,held-out rainy,6,5,5,1,0,0.8333333333333334,1.0,0.9090909090909091,6.61,-0.02
+htv_banned,yolo_ocsort,held-out sunny,8,7,6,2,1,0.75,0.8571428571428571,0.7999999999999999,4.95,-0.65
+bus_lane,gt_boxes_no_tracking,all,74,129,65,9,64,0.8783783783783784,0.5038759689922481,0.6403940886699506,7.18,-0.87
+bus_lane,gt_boxes_no_tracking,seen,29,50,22,7,28,0.7586206896551724,0.44,0.5569620253164557,17.75,-1.38
+bus_lane,gt_boxes_no_tracking,held-out,45,79,43,2,36,0.9555555555555556,0.5443037974683544,0.6935483870967742,2.33,-0.62
+bus_lane,gt_boxes_no_tracking,held-out cloudy,3,9,3,0,6,1.0,0.3333333333333333,0.5,0.0,-1.08
+bus_lane,gt_boxes_no_tracking,held-out night,3,5,3,0,2,1.0,0.6,0.7499999999999999,0.0,0.02
+bus_lane,gt_boxes_no_tracking,held-out rainy,22,26,20,2,6,0.9090909090909091,0.7692307692307693,0.8333333333333333,13.22,-0.16
+bus_lane,gt_boxes_no_tracking,held-out sunny,17,39,17,0,22,1.0,0.4358974358974359,0.6071428571428571,0.0,-1.18
+bus_lane,yolo_no_tracking,all,73,129,57,16,72,0.7808219178082192,0.4418604651162791,0.5643564356435644,12.76,-1.02
+bus_lane,yolo_no_tracking,seen,27,50,19,8,31,0.7037037037037037,0.38,0.49350649350649356,20.28,-1.61
+bus_lane,yolo_no_tracking,held-out,46,79,38,8,41,0.8260869565217391,0.4810126582278481,0.608,9.31,-0.72
+bus_lane,yolo_no_tracking,held-out cloudy,4,9,2,2,7,0.5,0.2222222222222222,0.30769230769230765,14.63,-2.6
+bus_lane,yolo_no_tracking,held-out night,3,5,3,0,2,1.0,0.6,0.7499999999999999,0.0,-0.11
+bus_lane,yolo_no_tracking,held-out rainy,19,26,18,1,8,0.9473684210526315,0.6923076923076923,0.7999999999999999,6.61,-0.3
+bus_lane,yolo_no_tracking,held-out sunny,20,39,15,5,24,0.75,0.38461538461538464,0.5084745762711865,12.38,-1.1
+bus_lane,yolo_bytetrack,all,141,129,122,19,7,0.8652482269503546,0.9457364341085271,0.9037037037037037,15.15,-0.01
+bus_lane,yolo_bytetrack,seen,56,50,47,9,3,0.8392857142857143,0.94,0.8867924528301886,22.82,0.04
+bus_lane,yolo_bytetrack,held-out,85,79,75,10,4,0.8823529411764706,0.9493670886075949,0.9146341463414634,11.64,-0.05
+bus_lane,yolo_bytetrack,held-out cloudy,12,9,9,3,0,0.75,1.0,0.8571428571428571,21.95,0.05
+bus_lane,yolo_bytetrack,held-out night,4,5,4,0,1,1.0,0.8,0.888888888888889,0.0,-0.01
+bus_lane,yolo_bytetrack,held-out rainy,25,26,24,1,2,0.96,0.9230769230769231,0.9411764705882353,6.61,0.01
+bus_lane,yolo_bytetrack,held-out sunny,44,39,38,6,1,0.8636363636363636,0.9743589743589743,0.9156626506024097,14.86,-0.11
+bus_lane,yolo_bytetrack_novote,all,140,129,122,18,7,0.8714285714285714,0.9457364341085271,0.9070631970260224,14.36,-0.01
+bus_lane,yolo_bytetrack_novote,seen,56,50,47,9,3,0.8392857142857143,0.94,0.8867924528301886,22.82,0.04
+bus_lane,yolo_bytetrack_novote,held-out,84,79,75,9,4,0.8928571428571429,0.9493670886075949,0.920245398773006,10.47,-0.05
+bus_lane,yolo_bytetrack_novote,held-out cloudy,11,9,9,2,0,0.8181818181818182,1.0,0.9,14.63,0.05
+bus_lane,yolo_bytetrack_novote,held-out night,4,5,4,0,1,1.0,0.8,0.888888888888889,0.0,-0.01
+bus_lane,yolo_bytetrack_novote,held-out rainy,25,26,24,1,2,0.96,0.9230769230769231,0.9411764705882353,6.61,0.01
+bus_lane,yolo_bytetrack_novote,held-out sunny,44,39,38,6,1,0.8636363636363636,0.9743589743589743,0.9156626506024097,14.86,-0.11
+bus_lane,yolo_botsort,all,143,129,124,19,5,0.8671328671328671,0.9612403100775194,0.911764705882353,15.15,-0.02
+bus_lane,yolo_botsort,seen,57,50,48,9,2,0.8421052631578947,0.96,0.8971962616822429,22.82,0.04
+bus_lane,yolo_botsort,held-out,86,79,76,10,3,0.8837209302325582,0.9620253164556962,0.9212121212121213,11.64,-0.06
+bus_lane,yolo_botsort,held-out cloudy,12,9,9,3,0,0.75,1.0,0.8571428571428571,21.95,0.05
+bus_lane,yolo_botsort,held-out night,4,5,4,0,1,1.0,0.8,0.888888888888889,0.0,-0.14
+bus_lane,yolo_botsort,held-out rainy,26,26,25,1,1,0.9615384615384616,0.9615384615384616,0.9615384615384616,6.61,-0.01
+bus_lane,yolo_botsort,held-out sunny,44,39,38,6,1,0.8636363636363636,0.9743589743589743,0.9156626506024097,14.86,-0.11
+bus_lane,yolo_ocsort,all,143,129,124,19,5,0.8671328671328671,0.9612403100775194,0.911764705882353,15.15,-0.02
+bus_lane,yolo_ocsort,seen,57,50,48,9,2,0.8421052631578947,0.96,0.8971962616822429,22.82,0.04
+bus_lane,yolo_ocsort,held-out,86,79,76,10,3,0.8837209302325582,0.9620253164556962,0.9212121212121213,11.64,-0.05
+bus_lane,yolo_ocsort,held-out cloudy,12,9,9,3,0,0.75,1.0,0.8571428571428571,21.95,0.05
+bus_lane,yolo_ocsort,held-out night,4,5,4,0,1,1.0,0.8,0.888888888888889,0.0,-0.01
+bus_lane,yolo_ocsort,held-out rainy,26,26,25,1,1,0.9615384615384616,0.9615384615384616,0.9615384615384616,6.61,-0.01
+bus_lane,yolo_ocsort,held-out sunny,44,39,38,6,1,0.8636363636363636,0.9743589743589743,0.9156626506024097,14.86,-0.11

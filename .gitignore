@@ -2,9 +2,17 @@ __pycache__/
 *.pyc
 .venv/
 .env
+# private: SMS gateway login, registered vehicles with phone numbers
+configs/sms.json
+data/echallan*.db
+.claude/
 # outputs of runs
 outputs/
 outputs_gui/
+outputs_check/
+outputs_demo/
+reports/cache/
+runs/*/weights/
 # big datasets, own videos and test videos stay on your PC (only data/samples is in Git)
 data/raw/*
 !data/raw/.gitkeep

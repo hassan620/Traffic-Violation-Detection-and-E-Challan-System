@@ -1,0 +1,109 @@
+video,group,lane,lanes,annotated_direction,annotated_agreement,config_direction,learned_direction,learned_after_s,learn_status
+MVI_20011,seen,L1,manual,coming,3/3,,,,not learned
+MVI_20011,seen,L2,manual,coming,11/11,,coming,9.16,learned
+MVI_20011,seen,L3,manual,coming,7/7,,coming,14.92,learned
+MVI_20012,held-out,L1,manual,,,,,,not learned
+MVI_20012,held-out,L2,manual,coming,12/12,,coming,15.36,learned
+MVI_20012,held-out,L3,manual,coming,11/11,,coming,12.72,learned
+MVI_20032,seen,L1,manual,coming,1/1,,,,not learned
+MVI_20032,seen,L2,manual,,,,,,not learned
+MVI_20032,seen,L3,manual,,,,,,not learned
+MVI_20034,held-out,L1,manual,coming,2/2,,,,not learned
+MVI_20034,held-out,L2,manual,coming,6/6,,coming,28.32,learned
+MVI_20034,held-out,L3,manual,coming,6/6,,coming,27.16,learned
+MVI_39501,held-out,C1,automatic,,,coming,,,not learned
+MVI_39501,held-out,C2,automatic,coming,8/8,coming,coming,15.32,learned
+MVI_39501,held-out,C3,automatic,coming,7/7,coming,coming,16.6,learned
+MVI_39501,held-out,C4,automatic,coming,10/10,coming,coming,10.6,learned
+MVI_39501,held-out,G2,automatic,,,going,,,not learned
+MVI_39501,held-out,G1,automatic,,,going,,,not learned
+MVI_40191,seen,L1,manual,coming,38/38,,coming,16.6,learned
+MVI_40191,seen,L2,manual,coming,48/48,,coming,9.56,learned
+MVI_40191,seen,L3,manual,coming,40/40,,coming,17.24,learned
+MVI_40191,seen,L4,manual,coming,24/24,,coming,22.16,learned
+MVI_40241,seen,L1,manual,going,38/38,,going,11.96,learned
+MVI_40241,seen,L2,manual,going,42/42,,going,15.0,learned
+MVI_40241,seen,L3,manual,going,37/37,,going,7.52,learned
+MVI_40241,seen,L4,manual,,,,,,not learned
+MVI_63525,held-out,L1,manual,coming,1/1,,,,not learned
+MVI_63525,held-out,L2,manual,coming,2/2,,,,not learned
+MVI_63525,held-out,L3,manual,coming,3/3,,,,not learned
+MVI_20035,held-out,C1,automatic,,,coming,,,not learned
+MVI_20035,held-out,C2,automatic,,,coming,,,not learned
+MVI_20035,held-out,C3,automatic,coming,1/1,coming,,,not learned
+MVI_20035,held-out,C4,automatic,coming,10/10,coming,coming,12.28,learned
+MVI_20035,held-out,C5,automatic,coming,14/14,coming,coming,4.16,learned
+MVI_20035,held-out,C6,automatic,coming,12/12,coming,coming,13.2,learned
+MVI_20035,held-out,G8,automatic,going,7/7,going,going,22.56,learned
+MVI_20035,held-out,G7,automatic,going,14/14,going,going,8.44,learned
+MVI_20035,held-out,G6,automatic,going,5/5,going,going,22.32,learned
+MVI_20035,held-out,G5,automatic,,,going,,,not learned
+MVI_20035,held-out,G4,automatic,,,going,,,not learned
+MVI_20035,held-out,G3,automatic,,,going,,,not learned
+MVI_20035,held-out,G2,automatic,,,going,,,not learned
+MVI_20035,held-out,G1,automatic,,,going,,,not learned
+MVI_20061,held-out,C1,automatic,coming,3/3,coming,,,not learned
+MVI_20061,held-out,C2,automatic,coming,15/15,coming,coming,8.6,learned
+MVI_20061,held-out,C3,automatic,coming,10/10,coming,coming,15.56,learned
+MVI_20061,held-out,G2,automatic,going,3/3,going,,,not learned
+MVI_20061,held-out,G1,automatic,going,6/6,going,going,11.12,learned
+MVI_20062,held-out,C1,automatic,,,coming,,,not learned
+MVI_20062,held-out,C2,automatic,,,coming,,,not learned
+MVI_20062,held-out,C3,automatic,coming,1/1,coming,,,not learned
+MVI_20062,held-out,C4,automatic,coming,9/9,coming,coming,6.8,learned
+MVI_20062,held-out,C5,automatic,coming,5/5,coming,coming,14.28,learned
+MVI_20062,held-out,G2,automatic,going,4/4,going,,,not learned
+MVI_20062,held-out,G1,automatic,going,2/2,going,,,not learned
+MVI_20063,held-out,C1,automatic,,,coming,,,not learned
+MVI_20063,held-out,G2,automatic,going,16/16,going,going,14.32,learned
+MVI_20063,held-out,G1,automatic,going,4/4,going,going,30.2,learned
+MVI_39051,held-out,C1,automatic,coming,14/14,coming,coming,10.28,learned
+MVI_39051,held-out,C2,automatic,coming,12/12,coming,coming,22.2,learned
+MVI_39511,held-out,C1,automatic,,,coming,,,not learned
+MVI_39511,held-out,C2,automatic,coming,1/1,coming,,,not learned
+MVI_39511,held-out,C3,automatic,coming,6/6,coming,coming,7.6,learned
+MVI_39511,held-out,C4,automatic,coming,3/3,coming,,,not learned
+MVI_39511,held-out,C5,automatic,,,coming,,,not learned
+MVI_39511,held-out,G4,automatic,,,going,,,not learned
+MVI_39511,held-out,C6,automatic,,,coming,,,not learned
+MVI_39511,held-out,G3,automatic,,,going,,,not learned
+MVI_39511,held-out,G2,automatic,,,going,,,not learned
+MVI_39511,held-out,G1,automatic,,,going,,,not learned
+MVI_39771,held-out,C1,automatic,,,coming,,,not learned
+MVI_39771,held-out,C2,automatic,,,coming,,,not learned
+MVI_39771,held-out,C3,automatic,coming,1/1,coming,,,not learned
+MVI_39771,held-out,C4,automatic,coming,7/7,coming,coming,12.28,learned
+MVI_39771,held-out,C5,automatic,coming,10/10,coming,coming,11.36,learned
+MVI_39771,held-out,C6,automatic,coming,3/3,coming,,,not learned
+MVI_39861,held-out,C1,automatic,coming,4/4,coming,,,not learned
+MVI_40701,held-out,G3,automatic,going,22/22,going,going,16.88,learned
+MVI_40701,held-out,G2,automatic,going,19/19,going,going,12.24,learned
+MVI_40701,held-out,G1,automatic,going,11/11,going,going,15.6,learned
+MVI_40701,held-out,C1,automatic,,,coming,,,not learned
+MVI_40701,held-out,C2,automatic,going,1/1,coming,,,not learned
+MVI_40701,held-out,C3,automatic,going,3/3,coming,,,not learned
+MVI_40701,held-out,C4,automatic,coming,2/4,coming,,,not learned
+MVI_40701,held-out,C5,automatic,coming,3/4,coming,,,not learned
+MVI_40701,held-out,C6,automatic,coming,14/14,coming,coming,35.48,learned
+MVI_40701,held-out,C7,automatic,coming,13/13,coming,coming,15.28,learned
+MVI_40772,held-out,C1,automatic,,,coming,,,not learned
+MVI_40772,held-out,C2,automatic,coming,4/4,coming,,,not learned
+MVI_40772,held-out,C3,automatic,coming,3/3,coming,,,not learned
+MVI_40772,held-out,C4,automatic,coming,6/6,coming,coming,43.12,learned
+MVI_40772,held-out,C5,automatic,coming,6/6,coming,coming,42.8,learned
+MVI_40772,held-out,C6,automatic,coming,6/6,coming,coming,47.72,learned
+MVI_40772,held-out,C7,automatic,,,coming,,,not learned
+MVI_40772,held-out,C8,automatic,,,coming,,,not learned
+MVI_40772,held-out,G5,automatic,going,8/8,going,going,38.2,learned
+MVI_40772,held-out,G4,automatic,going,8/8,going,going,40.64,learned
+MVI_40772,held-out,G3,automatic,going,4/4,going,,,not learned
+MVI_40772,held-out,G2,automatic,,,going,,,not learned
+MVI_40772,held-out,G1,automatic,,,going,,,not learned
+MVI_63561,held-out,C1,automatic,coming,12/12,coming,coming,7.56,learned
+MVI_63561,held-out,C2,automatic,coming,34/34,coming,coming,5.12,learned
+MVI_63561,held-out,C3,automatic,coming,41/41,coming,coming,4.84,learned
+MVI_63561,held-out,C4,automatic,coming,40/40,coming,coming,15.84,learned
+MVI_63561,held-out,C5,automatic,coming,28/30,coming,coming,24.84,learned
+MVI_63561,held-out,G3,automatic,going,28/28,going,going,10.76,learned
+MVI_63561,held-out,G2,automatic,going,24/24,going,going,21.04,learned
+MVI_63561,held-out,G1,automatic,going,18/18,going,going,44.72,learned

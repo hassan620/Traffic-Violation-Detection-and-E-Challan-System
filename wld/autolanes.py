@@ -519,7 +519,7 @@ def _build_layout(lanes_out, geo, w, h, open_lanes, grace_seconds, name, one_way
         poly = np.array([[geo.x_at(ua, yt), yt], [geo.x_at(ub, yt), yt], [geo.x_at(ub, h - 1), h - 1], [geo.x_at(ua, h - 1), h - 1]])
         allowed = set(CLASSES) if item["rank"] <= open_lanes else {"LTV"}
         lname = f"L{item['rank']}" if one_way else f"{DIRECTIONS[item['dir']]}{item['rank']}"
-        lanes.append(Lane(lid, poly.round().astype(np.int32), allowed, lname))
+        lanes.append(Lane(lid, poly.round().astype(np.int32), allowed, lname, item["dir"]))
         lane_meta.append({"id": lid, "name": lname, "direction": item["dir"],
                           "rule": rule_text(allowed), "vehicles_seen": item["tracks"]})
     return LaneLayout(lanes, (w, h), grace_seconds=grace_seconds, max_missed_frames=5, name=name), lane_meta
@@ -646,6 +646,10 @@ def draw_preview(res: AutoLaneResult) -> np.ndarray:
     for lane in layout.lanes:
         cv2.polylines(img, [lane.polygon], True, (255, 255, 255), 2, cv2.LINE_AA)
     s = max(0.45, w / 1600)
+    for z in layout.zones:  # exempt zones (e.g. bus stop): blue outline, as in the result video
+        cv2.polylines(img, [z.polygon], True, (255, 160, 0), 2, cv2.LINE_AA)
+        cv2.putText(img, z.name, (int(z.polygon[:, 0].min()) + 4, int(z.polygon[:, 1].min()) + int(34 * s)),
+                    cv2.FONT_HERSHEY_SIMPLEX, s, (255, 160, 0), 2, cv2.LINE_AA)
     for lane in layout.lanes:
         x, y = layout.label_points()[lane.id]
         text = f"{lane.label} {rule_text(lane.allowed)}"

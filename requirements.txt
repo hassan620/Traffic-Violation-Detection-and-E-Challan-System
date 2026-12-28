@@ -3,6 +3,7 @@
 #   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
 # then:
 #   pip install -r requirements.txt
+#   pip install --no-deps -r requirements-plates.txt     (number-plate reading, see that file)
 ultralytics>=8.4,<8.5
 opencv-python>=4.8
 numpy>=1.24
@@ -15,5 +16,9 @@ psutil>=5.9
 streamlit==1.68.0                    # GUI (lane_gui.py)
 streamlit-image-coordinates==0.4.1   # clicking lane corners in the GUI
 imageio-ffmpeg>=0.5                  # makes result videos playable in the browser (no separate ffmpeg needed)
+lap==0.5.12                          # vehicle tracking (ByteTrack / BoT-SORT / OC-SORT assignment)
+onnxruntime==1.32.0                  # number-plate models (CPU)
+rich>=13                             # needed by the plate-reading packages (requirements-plates.txt)
+flatbuffers>=24                      # needed by onnxruntime
 pygame>=2.5                          # alarm sound (optional)
 gdown>=5.1                           # download UA-DETRAC from Google Drive (optional, only for retraining)

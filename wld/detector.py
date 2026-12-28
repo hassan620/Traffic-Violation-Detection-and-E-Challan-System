@@ -2,6 +2,7 @@
 
 Works with the fine-tuned model (predicts Bike/LTV/HTV directly) and with a
 COCO-pretrained model (baseline: motorcycle/car/bus/truck mapped).
+Weights ending in .onnx run with ONNX Runtime on the CPU, without PyTorch (light web version).
 """
 from __future__ import annotations
 
@@ -26,7 +27,7 @@ class OnnxYolo:
         self.sess = ort.InferenceSession(str(path), opts, providers=["CPUExecutionProvider"])
         self.input_name = self.sess.get_inputs()[0].name
         meta = self.sess.get_modelmeta().custom_metadata_map
-        names = ast.literal_eval(meta["names"]) if "names" in meta else {0: "Bike", 1: "HTV", 2: "LTV"}
+        names = ast.literal_eval(meta["names"]) if "names" in meta else dict(enumerate(CLASSES))
         self.names = dict(names)
         shape = self.sess.get_inputs()[0].shape  # [1, 3, H, W]; H/W are numbers for a fixed size, text if dynamic
         self.fixed = shape[2] if isinstance(shape[2], int) else None
@@ -79,6 +80,7 @@ class VehicleDetector:
             from ultralytics import YOLO
 
             self.model = YOLO(str(weights))
+        self.weights = str(weights)
         self.lookup = model_class_lookup(self.model.names)
         if not self.lookup:
             raise ValueError(f"{weights}: model classes {self.model.names} map to none of {CLASSES}")
@@ -88,13 +90,25 @@ class VehicleDetector:
         self.agnostic_nms = agnostic_nms
         self._classes = sorted(self.lookup)
 
+    cpu_fallback = False  # True once the GPU ran out of memory and detection moved to the CPU
+
     def predict_raw(self, frame, conf=None):
         if self.onnx:
             raise NotImplementedError("predict_raw is only for .pt models (used by the training/evaluation scripts)")
-        return self.model.predict(
-            frame, conf=self.conf if conf is None else conf, iou=self.iou, imgsz=self.imgsz,
-            device=self.device, classes=self._classes, agnostic_nms=self.agnostic_nms, verbose=False,
-        )[0]
+        kw = dict(conf=self.conf if conf is None else conf, iou=self.iou, imgsz=self.imgsz, classes=self._classes,
+                  agnostic_nms=self.agnostic_nms, verbose=False)
+        try:
+            return self.model.predict(frame, device=self.device, **kw)[0]
+        except RuntimeError as e:  # torch.OutOfMemoryError is a RuntimeError
+            if "out of memory" not in str(e).lower() or str(self.device) == "cpu":
+                raise
+            # another program holds the GPU memory (e.g. a local LLM server): keep working on the CPU, slower
+            import torch
+
+            torch.cuda.empty_cache()
+            print("WARNING: the GPU is out of memory (another program is using it) - detection continues on the CPU.")
+            self.device, self.cpu_fallback = "cpu", True
+            return self.model.predict(frame, device="cpu", **kw)[0]
 
     def __call__(self, frame, conf=None) -> list:
         if self.onnx:

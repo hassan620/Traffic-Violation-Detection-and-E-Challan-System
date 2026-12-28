@@ -9,7 +9,9 @@ Split policy
     measure performance on YOUR roads. Without own data yet, public data is
     split 80/10/10 train/val/test BY SEQUENCE (--public-split group, default) so
     the pipeline can still be tried with a clean, held-out test set.
-    (Before this change it was a random 90/10 image split with no test set.)
+    (Before this change it was 90/10 train/val, also by sequence, with no test set.
+    models/best.pt was trained with that split: its lists are the train.txt / val.txt
+    made by --public-test 0, so keep a copy of data/dataset before building a new one.)
 
 Outputs in data/dataset/: train.txt val.txt test.txt, data.yaml (all sources),
 own_only.yaml (own data only: used for stage-2 fine-tuning and evaluation),
@@ -82,7 +84,7 @@ def main():
                     help="test share of public data when there is no own data (0 = no test split)")
     ap.add_argument("--public-split", choices=["group", "image"], default="group",
                     help="group (default): whole UA-DETRAC sequences go to ONE split, so val/test frames never come from a "
-                         "sequence seen in training. image: old random image split (leaky: neighbouring frames of the "
+                         "sequence seen in training. image: random image split, only for comparison (leaky: neighbouring frames of the "
                          "same sequence land in train and val, results look too good)")
     ap.add_argument("--previews", type=int, default=16)
     ap.add_argument("--seed", type=int, default=42)
@@ -120,7 +122,7 @@ def main():
             fr = [1 - a.public_val - a.public_test, a.public_val, a.public_test]
             if a.public_split == "group":
                 parts = split_by_group(rows_by_src[s], fr, rng)
-            else:  # old behaviour: random images (leaky for video frames)
+            else:  # random images (leaky for video frames)
                 rows = list(rows_by_src[s])
                 rng.shuffle(rows)
                 n_val, n_test = round(len(rows) * fr[1]), round(len(rows) * fr[2])

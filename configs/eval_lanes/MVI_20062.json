@@ -1,0 +1,312 @@
+{
+  "name": "MVI_20062_auto",
+  "frame_size": [
+    960,
+    540
+  ],
+  "grace_seconds": 10.0,
+  "max_missed_frames": 5,
+  "lanes": [
+    {
+      "id": 1,
+      "name": "C1",
+      "polygon": [
+        [
+          412,
+          24
+        ],
+        [
+          448,
+          24
+        ],
+        [
+          -102,
+          539
+        ],
+        [
+          -408,
+          539
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "C2",
+      "polygon": [
+        [
+          448,
+          24
+        ],
+        [
+          486,
+          24
+        ],
+        [
+          226,
+          539
+        ],
+        [
+          -102,
+          539
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "C3",
+      "polygon": [
+        [
+          486,
+          24
+        ],
+        [
+          522,
+          24
+        ],
+        [
+          532,
+          539
+        ],
+        [
+          226,
+          539
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "C4",
+      "polygon": [
+        [
+          522,
+          24
+        ],
+        [
+          552,
+          24
+        ],
+        [
+          792,
+          539
+        ],
+        [
+          532,
+          539
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "C5",
+      "polygon": [
+        [
+          552,
+          24
+        ],
+        [
+          583,
+          24
+        ],
+        [
+          1052,
+          539
+        ],
+        [
+          792,
+          539
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "G2",
+      "polygon": [
+        [
+          607,
+          16
+        ],
+        [
+          630,
+          16
+        ],
+        [
+          1576,
+          539
+        ],
+        [
+          1353,
+          539
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "G1",
+      "polygon": [
+        [
+          630,
+          16
+        ],
+        [
+          653,
+          16
+        ],
+        [
+          1800,
+          539
+        ],
+        [
+          1576,
+          539
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    }
+  ],
+  "auto": {
+    "lanes_from": "traffic",
+    "confidence": "low",
+    "geometry": "vanishing-point",
+    "vanishing_point": [
+      520.7,
+      -44.2
+    ],
+    "driving_side": "right",
+    "open_lanes": 2,
+    "directions": {
+      "coming": {
+        "vehicles_followed": 24,
+        "lanes": 5,
+        "lane_width_px_bottom_row": 283.1
+      },
+      "going": {
+        "vehicles_followed": 19,
+        "lanes": 2,
+        "lane_width_px_bottom_row": 221.9
+      }
+    },
+    "direction_mode": "both",
+    "moving_vehicles_used": 47,
+    "typical_lane_time_s": {
+      "median": 4.0,
+      "p90": 12.5
+    },
+    "geom": {
+      "vp": [
+        520.6912660206898,
+        -44.157605751039796
+      ],
+      "road_dir": [
+        0.2194604654664101,
+        0.9756213938292182
+      ],
+      "y_top": 22.266361083984375,
+      "frame_size": [
+        960,
+        540
+      ],
+      "dirs": {
+        "coming": {
+          "tdir": [
+            0.2595923128734563,
+            0.965718298002585
+          ],
+          "u_median": 637.9704759348009
+        },
+        "going": {
+          "tdir": [
+            -0.11919973850022196,
+            -0.9928702948227823
+          ],
+          "u_median": -257.62578574832
+        }
+      }
+    },
+    "lanes": [
+      {
+        "id": 1,
+        "name": "C1",
+        "direction": "coming",
+        "rule": "all",
+        "vehicles_seen": 4
+      },
+      {
+        "id": 2,
+        "name": "C2",
+        "direction": "coming",
+        "rule": "all",
+        "vehicles_seen": 0
+      },
+      {
+        "id": 3,
+        "name": "C3",
+        "direction": "coming",
+        "rule": "LTV only",
+        "vehicles_seen": 4
+      },
+      {
+        "id": 4,
+        "name": "C4",
+        "direction": "coming",
+        "rule": "LTV only",
+        "vehicles_seen": 11
+      },
+      {
+        "id": 5,
+        "name": "C5",
+        "direction": "coming",
+        "rule": "LTV only",
+        "vehicles_seen": 5
+      },
+      {
+        "id": 12,
+        "name": "G2",
+        "direction": "going",
+        "rule": "all",
+        "vehicles_seen": 3
+      },
+      {
+        "id": 11,
+        "name": "G1",
+        "direction": "going",
+        "rule": "all",
+        "vehicles_seen": 1
+      }
+    ],
+    "suggested_grace_s": 1.6,
+    "video": "MVI_20062.mp4",
+    "fps": 25.0,
+    "frames_used_up_to_s": 120,
+    "stride": 2,
+    "tracks_total": 92,
+    "weights": "models/best.pt"
+  }
+}

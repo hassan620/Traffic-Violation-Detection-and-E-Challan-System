@@ -1,0 +1,248 @@
+{
+  "name": "MVI_20061_auto",
+  "frame_size": [
+    960,
+    540
+  ],
+  "grace_seconds": 10.0,
+  "max_missed_frames": 5,
+  "lanes": [
+    {
+      "id": 1,
+      "name": "C1",
+      "polygon": [
+        [
+          511,
+          36
+        ],
+        [
+          533,
+          36
+        ],
+        [
+          539,
+          539
+        ],
+        [
+          322,
+          539
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "C2",
+      "polygon": [
+        [
+          533,
+          36
+        ],
+        [
+          555,
+          36
+        ],
+        [
+          756,
+          539
+        ],
+        [
+          539,
+          539
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "C3",
+      "polygon": [
+        [
+          555,
+          36
+        ],
+        [
+          580,
+          36
+        ],
+        [
+          991,
+          539
+        ],
+        [
+          756,
+          539
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "G2",
+      "polygon": [
+        [
+          608,
+          41
+        ],
+        [
+          639,
+          41
+        ],
+        [
+          1477,
+          539
+        ],
+        [
+          1201,
+          539
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "G1",
+      "polygon": [
+        [
+          639,
+          41
+        ],
+        [
+          670,
+          41
+        ],
+        [
+          1754,
+          539
+        ],
+        [
+          1477,
+          539
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    }
+  ],
+  "auto": {
+    "lanes_from": "traffic",
+    "confidence": "low",
+    "geometry": "vanishing-point",
+    "vanishing_point": [
+      532.3,
+      -22.3
+    ],
+    "driving_side": "right",
+    "open_lanes": 2,
+    "directions": {
+      "coming": {
+        "vehicles_followed": 36,
+        "lanes": 3,
+        "lane_width_px_bottom_row": 235.8
+      },
+      "going": {
+        "vehicles_followed": 30,
+        "lanes": 2,
+        "lane_width_px_bottom_row": 280.5
+      }
+    },
+    "direction_mode": "both",
+    "moving_vehicles_used": 83,
+    "typical_lane_time_s": {
+      "median": 4.8,
+      "p90": 13.09
+    },
+    "geom": {
+      "vp": [
+        532.2867689200267,
+        -22.287515248119643
+      ],
+      "road_dir": [
+        0.44511782520935905,
+        0.8954720105513576
+      ],
+      "y_top": 34.48155059814453,
+      "frame_size": [
+        960,
+        540
+      ],
+      "dirs": {
+        "coming": {
+          "tdir": [
+            0.18719445412538024,
+            0.9823228778485722
+          ],
+          "u_median": 631.2691028918426
+        },
+        "going": {
+          "tdir": [
+            -0.7420738664591096,
+            -0.6703181160601491
+          ],
+          "u_median": 1311.1911967419303
+        }
+      }
+    },
+    "lanes": [
+      {
+        "id": 1,
+        "name": "C1",
+        "direction": "coming",
+        "rule": "all",
+        "vehicles_seen": 3
+      },
+      {
+        "id": 2,
+        "name": "C2",
+        "direction": "coming",
+        "rule": "all",
+        "vehicles_seen": 15
+      },
+      {
+        "id": 3,
+        "name": "C3",
+        "direction": "coming",
+        "rule": "LTV only",
+        "vehicles_seen": 9
+      },
+      {
+        "id": 12,
+        "name": "G2",
+        "direction": "going",
+        "rule": "all",
+        "vehicles_seen": 5
+      },
+      {
+        "id": 11,
+        "name": "G1",
+        "direction": "going",
+        "rule": "all",
+        "vehicles_seen": 8
+      }
+    ],
+    "suggested_grace_s": 1.9,
+    "video": "MVI_20061.mp4",
+    "fps": 25.0,
+    "frames_used_up_to_s": 120,
+    "stride": 2,
+    "tracks_total": 160,
+    "weights": "models/best.pt"
+  }
+}

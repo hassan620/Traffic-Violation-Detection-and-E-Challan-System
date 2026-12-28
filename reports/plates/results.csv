@@ -1,0 +1,961 @@
+char_height_px,header,truth,read,found,exact,char_accuracy,confidence,status
+6,False,MNH3147,,False,False,0.0,0.0,manual review
+6,False,KHS4242,WMS4149,True,False,0.429,0.307,manual review
+6,False,KHP7704,KMF1794,True,False,0.429,0.377,manual review
+6,False,GAP4953,DAP4963,True,False,0.714,0.364,manual review
+6,False,BKB9735,BKB9735,True,True,1.0,0.932,read
+6,False,PSM1025,PSM1025,True,True,1.0,0.996,read
+6,False,LEW1055,LMM100,True,False,0.429,0.177,manual review
+6,False,FDH5238,DM0210,True,False,0.0,0.371,manual review
+6,False,AKN5418,AKN5418,True,True,1.0,0.699,manual review
+6,False,ICM6480,VCM6400,True,False,0.714,0.482,manual review
+6,False,FE3719,FL3719,True,False,0.833,0.814,read
+6,False,BKU9922,WU9911,True,False,0.143,0.232,manual review
+6,False,YM8404,VMB404,True,False,0.667,0.669,manual review
+6,False,OO4668,D0446B,True,False,0.333,0.509,manual review
+6,False,PSE1775,PSE1775,True,True,1.0,0.992,read
+6,False,EP8794,KP0794,True,False,0.667,0.121,manual review
+6,False,GAC2238,OAC2130,True,False,0.571,0.567,manual review
+6,False,ICO8272,VCO8272,True,False,0.857,0.241,manual review
+6,False,LEE4193,LEE4293,True,False,0.857,0.624,manual review
+6,False,ZZ6822,444014,True,False,0.0,0.315,manual review
+6,False,YI1727,VW1721,True,False,0.5,0.566,manual review
+6,False,ICD7065,NCO7040,True,False,0.429,0.313,manual review
+6,False,GAU9518,BAU9510,True,False,0.714,0.461,manual review
+6,False,PSK960,PDW960,True,False,0.667,0.458,manual review
+6,False,IL8822,IL8822,True,True,1.0,0.894,read
+6,False,KHV7126,KHV7126,True,True,1.0,0.895,read
+6,False,PSE7066,PSE7068,True,False,0.857,0.498,manual review
+6,False,BW6105,BW100,True,False,0.5,0.208,manual review
+6,False,NF5771,NP4111,True,False,0.333,0.286,manual review
+6,False,MNO5859,MNO5859,True,True,1.0,0.789,read
+6,False,LHK6567,LHK6667,True,False,0.857,0.884,read
+6,False,XH4299,XH4299,True,True,1.0,0.998,read
+6,False,GAY498,DAW410,True,False,0.333,0.27,manual review
+6,False,KHR2209,KHR2209,True,True,1.0,0.998,read
+6,False,EY1497,W1401,True,False,0.0,0.346,manual review
+6,False,SKA3568,XWA3640,True,False,0.286,0.173,manual review
+6,False,BKK8235,DKM8236,True,False,0.571,0.51,manual review
+6,False,JQ9110,9Q9110,True,False,0.833,0.229,manual review
+6,False,QY8018,QV8018,True,False,0.833,0.828,read
+6,False,GAH8695,DAM8895,True,False,0.571,0.301,manual review
+6,False,PX2091,W382,True,False,0.0,0.252,manual review
+6,False,AKY4079,AKY4079,True,True,1.0,0.913,read
+6,False,XM7406,XM7406,True,True,1.0,0.99,read
+6,False,PSC6978,PSC6970,True,False,0.857,0.73,read
+6,False,GC4163,DC4141,True,False,0.5,0.196,manual review
+6,False,AKX8323,AKM8323,True,False,0.857,0.948,read
+6,False,GAY5235,GAY5233,True,False,0.857,0.708,read
+6,False,LR9794,LM9794,True,False,0.833,0.583,manual review
+6,False,JQ4146,JQ4146,True,True,1.0,0.58,manual review
+6,False,BKD5788,BKD5708,True,False,0.857,0.804,read
+6,False,RI5430,W14,True,False,0.0,0.113,manual review
+6,False,RIP3629,WFP9499,True,False,0.286,0.165,manual review
+6,False,IG5421,TG5421,True,False,0.833,0.284,manual review
+6,False,RIW177,RIW177,True,True,1.0,0.403,manual review
+6,False,ICB2168,VCB2168,True,False,0.857,0.507,manual review
+6,False,LEH5278,LEH5278,True,True,1.0,0.866,read
+6,False,AKV8122,AWV0124,True,False,0.571,0.293,manual review
+6,False,LEW8645,LTW8645,True,False,0.857,0.353,manual review
+6,False,BKD7588,WD7900,True,False,0.0,0.226,manual review
+6,False,RIZ7170,RIZ7170,True,True,1.0,0.923,read
+6,True,LHE4831,LML4031,True,False,0.571,0.243,manual review
+6,True,LHX7750,LNX7750,True,False,0.857,0.491,manual review
+6,True,AKT1425,AKY1421,True,False,0.714,0.498,manual review
+6,True,LEL9972,UKL9972,True,False,0.714,0.438,manual review
+6,True,JC1023,7C1023,True,False,0.833,0.949,manual review
+6,True,FDK5362,FDN6362,True,False,0.714,0.445,manual review
+6,True,TR4337,TR4337,True,True,1.0,0.977,read
+6,True,AKS5104,AWS0104,True,False,0.714,0.346,manual review
+6,True,KHQ6197,KHQ6197,True,True,1.0,0.95,read
+6,True,YB3775,YB3775,True,True,1.0,0.873,read
+6,True,FG7529,FG7529,True,True,1.0,0.996,read
+6,True,LEP8600,LEP8600,True,True,1.0,0.307,manual review
+6,True,AKU5465,ANU0400,True,False,0.429,0.54,manual review
+6,True,LHS6555,LNO660,True,False,0.286,0.229,manual review
+6,True,ICI2506,LCI2586,True,False,0.714,0.309,manual review
+6,True,TP8107,TP8107,True,True,1.0,0.654,manual review
+6,True,IF8853,1,True,False,0.0,0.313,manual review
+6,True,OQ7549,DQ7549,True,False,0.833,0.896,read
+6,True,FDW4282,FDW4282,True,True,1.0,0.992,read
+6,True,MNH6707,MNH6707,True,True,1.0,0.999,read
+6,True,XE3969,XE3969,True,True,1.0,0.539,manual review
+6,True,BKY8670,DKV8670,True,False,0.714,0.787,read
+6,True,SKX2677,SWM1011,True,False,0.143,0.17,manual review
+6,True,VH3725,VH3725,True,True,1.0,0.996,read
+6,True,GAT1645,OAT1640,True,False,0.714,0.585,manual review
+6,True,YS1111,VS1111,True,False,0.833,0.463,manual review
+6,True,XF3655,XF3655,True,True,1.0,0.926,read
+6,True,FDC9196,FDC9196,True,True,1.0,0.994,read
+6,True,XQ3913,KQ3913,True,False,0.833,0.568,manual review
+6,True,KHR7815,MM1110,True,False,0.0,0.36,manual review
+6,True,KHV6954,KHV6954,True,True,1.0,0.649,manual review
+6,True,SO4091,SO4091,True,True,1.0,0.775,read
+6,True,KR2784,KR2784,True,True,1.0,0.919,read
+6,True,BKR5746,BKM6746,True,False,0.714,0.238,manual review
+6,True,DJ9320,03R199,True,False,0.0,0.243,manual review
+6,True,BKO6558,BWO400,True,False,0.286,0.184,manual review
+6,True,SM9899,SM9099,True,False,0.833,0.427,manual review
+6,True,BKZ3388,DKZ3388,True,False,0.857,0.586,manual review
+6,True,KHC9692,KWC9892,True,False,0.714,0.716,read
+6,True,SKK5751,SKM6751,True,False,0.714,0.276,manual review
+6,True,PSJ3990,PSJJ990,True,False,0.857,0.7,read
+6,True,AKU2569,AMU2569,True,False,0.857,0.506,manual review
+6,True,ZO1465,ZO1485,True,False,0.833,0.564,manual review
+6,True,FDA7017,DA7011,True,False,0.143,0.334,manual review
+6,True,VT4554,WT4344,True,False,0.5,0.293,manual review
+6,True,SF2706,SF2706,True,True,1.0,0.969,read
+6,True,BN1587,BNA567,True,False,0.667,0.214,manual review
+6,True,BKJ1868,BWJ1860,True,False,0.714,0.56,manual review
+6,True,BKG3434,BKG3434,True,True,1.0,0.999,read
+6,True,GAA8794,GAA8794,True,True,1.0,0.372,manual review
+6,True,SKW4613,WW4410,True,False,0.143,0.279,manual review
+6,True,SKU6632,SKU6632,True,True,1.0,1.0,read
+6,True,QX5711,QM5711,True,False,0.833,0.859,read
+6,True,GAH3570,OAM3170,True,False,0.571,0.254,manual review
+6,True,GF3046,00044,True,False,0.167,0.201,manual review
+6,True,LEC7195,LEC7195,True,True,1.0,0.998,read
+6,True,SKE4251,AWN4101,True,False,0.286,0.217,manual review
+6,True,PSF7284,PBP7204,True,False,0.571,0.43,manual review
+6,True,MNI3771,MNI3771,True,True,1.0,0.973,read
+6,True,AKV4680,AWV4600,True,False,0.714,0.424,manual review
+8,False,CS2779,CS2779,True,True,1.0,0.998,read
+8,False,PSO3563,PSO3563,True,True,1.0,0.966,read
+8,False,KS5695,KS5695,True,True,1.0,0.999,read
+8,False,FDA7492,FDA7492,True,True,1.0,0.999,read
+8,False,LEH8161,LEH8161,True,True,1.0,0.999,read
+8,False,MNS4617,MNS4617,True,True,1.0,1.0,read
+8,False,KHP6638,KHP6638,True,True,1.0,1.0,read
+8,False,KHI3481,KHI3481,True,True,1.0,0.985,read
+8,False,ICD2798,VCD2798,True,False,0.857,0.417,manual review
+8,False,RS6100,RS6100,True,True,1.0,0.614,manual review
+8,False,KHC2944,KHC2944,True,True,1.0,0.999,read
+8,False,LHU8161,LHU8161,True,True,1.0,0.747,read
+8,False,GAI3389,GAI3389,True,True,1.0,0.994,read
+8,False,LHD3486,LHD3486,True,True,1.0,0.978,read
+8,False,KHU6987,KHU6987,True,True,1.0,0.998,read
+8,False,FDR4941,FDR4941,True,True,1.0,0.97,read
+8,False,GAB7166,GAB7166,True,True,1.0,0.724,read
+8,False,BKF1162,BKF1162,True,True,1.0,0.999,read
+8,False,AKF7611,AKF7611,True,True,1.0,0.998,read
+8,False,AKV3537,AKV3537,True,True,1.0,0.967,read
+8,False,PSP2576,PSP2676,True,False,0.857,0.317,manual review
+8,False,KN9771,KN9771,True,True,1.0,0.998,read
+8,False,RIN9864,RIN9864,True,True,1.0,0.991,read
+8,False,KHQ1219,KHQ1219,True,True,1.0,0.97,read
+8,False,LEP833,LEP833,True,True,1.0,1.0,read
+8,False,IA4656,IA4656,True,True,1.0,0.317,manual review
+8,False,PSU7298,PSU7298,True,True,1.0,0.91,read
+8,False,PSI7811,PSI7811,True,True,1.0,0.627,manual review
+8,False,SKC5080,SKC5080,True,True,1.0,0.999,read
+8,False,AW4401,AW4401,True,True,1.0,0.998,read
+8,False,FK6212,FK6212,True,True,1.0,0.999,read
+8,False,KHV4331,KHV4331,True,True,1.0,0.997,read
+8,False,MNS2359,MNS2359,True,True,1.0,1.0,read
+8,False,BKH1958,BKM1958,True,False,0.857,0.77,read
+8,False,SKT4220,SKT4220,True,True,1.0,0.998,read
+8,False,FDZ106,FDZ106,True,True,1.0,0.98,read
+8,False,KHU825,KHU825,True,True,1.0,0.984,read
+8,False,PSA9288,PSA9288,True,True,1.0,0.998,read
+8,False,MNJ730,MNJ730,True,True,1.0,0.999,read
+8,False,MNC2691,MNC2691,True,True,1.0,1.0,read
+8,False,GAU7118,GAU7118,True,True,1.0,0.665,manual review
+8,False,SKI4530,SKI4530,True,True,1.0,0.725,read
+8,False,KT7535,KT7535,True,True,1.0,0.997,read
+8,False,MNY9735,MNY9735,True,True,1.0,0.668,manual review
+8,False,AR8373,AR8373,True,True,1.0,0.915,read
+8,False,FS7730,FS7730,True,True,1.0,0.998,read
+8,False,LHM8806,LMM8806,True,False,0.857,0.362,manual review
+8,False,LHU7688,LHU7688,True,True,1.0,0.911,read
+8,False,AKR2103,AKR2103,True,True,1.0,1.0,read
+8,False,RIF7565,RIF7663,True,False,0.714,0.412,manual review
+8,False,AKF9958,AKF9958,True,True,1.0,0.957,read
+8,False,GAC1256,GAC1256,True,True,1.0,0.999,read
+8,False,QA4194,QA4194,True,True,1.0,0.951,read
+8,False,KHZ4935,KHZ4935,True,True,1.0,0.999,read
+8,False,LES8844,LES8844,True,True,1.0,0.356,manual review
+8,False,JZ9442,JZ9442,True,True,1.0,0.999,read
+8,False,RIR8931,RIR8931,True,True,1.0,1.0,read
+8,False,BKW3452,BKW3452,True,True,1.0,1.0,read
+8,False,LX1699,LX1699,True,True,1.0,0.991,read
+8,False,GAS4438,GAS4438,True,True,1.0,0.994,read
+8,True,LEI1881,LEI1881,True,True,1.0,0.863,read
+8,True,SKI259,SKN259,True,False,0.833,0.606,manual review
+8,True,SKJ4834,SKJ4834,True,True,1.0,0.999,read
+8,True,WX7209,WX7209,True,True,1.0,0.998,read
+8,True,BKN7813,BKN7813,True,True,1.0,0.975,read
+8,True,BKO3217,BKO3217,True,True,1.0,0.988,read
+8,True,GAN2956,OAN2956,True,False,0.857,0.677,manual review
+8,True,GAQ6382,GAQ6382,True,True,1.0,0.756,read
+8,True,RIF6514,RIF6514,True,True,1.0,0.986,read
+8,True,KHM3763,KHM3763,True,True,1.0,0.962,read
+8,True,PSV4321,PSV4321,True,True,1.0,0.999,read
+8,True,KHB1657,KHB1657,True,True,1.0,1.0,read
+8,True,ICW7443,NCW7443,True,False,0.857,0.398,manual review
+8,True,VU8241,VU8241,True,True,1.0,0.999,read
+8,True,ICF442,JCF442,True,False,0.833,0.42,manual review
+8,True,KHR9143,KHR9143,True,True,1.0,1.0,read
+8,True,WG7782,WO7782,True,False,0.833,0.908,read
+8,True,LHL2416,LHL2416,True,True,1.0,0.999,read
+8,True,MO5030,MO5030,True,True,1.0,0.627,manual review
+8,True,JD6575,JD6575,True,True,1.0,0.676,manual review
+8,True,MNJ3860,MNJ3860,True,True,1.0,0.955,read
+8,True,RIU5050,RUU5050,True,False,0.857,0.769,read
+8,True,ICN8254,ACN8254,True,False,0.857,0.314,manual review
+8,True,FDW5790,FDW3790,True,False,0.857,0.875,read
+8,True,RIF121,RIF121,True,True,1.0,0.301,manual review
+8,True,GAA4541,GAA4541,True,True,1.0,1.0,read
+8,True,TV2047,TV2047,True,True,1.0,0.993,read
+8,True,KHH4359,KHH4359,True,True,1.0,0.999,read
+8,True,KHV9949,KHV9949,True,True,1.0,0.999,read
+8,True,AKL8628,AKL8628,True,True,1.0,0.984,read
+8,True,BKD6440,BKD6440,True,True,1.0,0.996,read
+8,True,FDO5554,FDO5554,True,True,1.0,0.926,read
+8,True,DI3121,DI3121,True,True,1.0,0.993,read
+8,True,LEU8949,LEU8949,True,True,1.0,0.999,read
+8,True,LEY8926,LEY8926,True,True,1.0,0.971,read
+8,True,ICO5948,VCO5948,True,False,0.857,0.375,manual review
+8,True,PSN1918,PSN1918,True,True,1.0,0.847,read
+8,True,MNJ8196,MNJ8196,True,True,1.0,1.0,read
+8,True,SKJ7624,SKJ7624,True,True,1.0,0.844,read
+8,True,PSW7729,PSW7729,True,True,1.0,1.0,read
+8,True,PSD6466,PSD6466,True,True,1.0,1.0,read
+8,True,OD2125,OD2125,True,True,1.0,0.814,read
+8,True,AKX4455,AKX4455,True,True,1.0,0.382,manual review
+8,True,RIV3122,RIV3122,True,True,1.0,0.863,read
+8,True,LHA8154,LMA8154,True,False,0.857,0.37,manual review
+8,True,UL4517,UL4517,True,True,1.0,0.997,read
+8,True,SKU3691,SKU3691,True,True,1.0,0.999,read
+8,True,RIR9524,RIR9524,True,True,1.0,0.999,read
+8,True,GAC1130,OAC1130,True,False,0.857,0.957,read
+8,True,FDV9739,FDV9739,True,True,1.0,0.999,read
+8,True,LER3584,LER3584,True,True,1.0,0.893,read
+8,True,RID943,RID943,True,True,1.0,0.777,read
+8,True,GAN7308,OAN7308,True,False,0.857,0.763,read
+8,True,LHS9429,LNS9429,True,False,0.857,0.534,manual review
+8,True,MNG8202,MNG8202,True,True,1.0,0.999,read
+8,True,LHE5532,LHE5532,True,True,1.0,0.804,read
+8,True,GAC4960,OAC4960,True,False,0.857,0.977,read
+8,True,XF6251,XF6251,True,True,1.0,0.995,read
+8,True,LET7341,LET7341,True,True,1.0,0.979,read
+8,True,LEP3355,LEP3355,True,True,1.0,0.73,read
+10,False,WE9079,WE9079,True,True,1.0,1.0,read
+10,False,KHQ5191,KHQ5191,True,True,1.0,1.0,read
+10,False,SKO4092,SKO4092,True,True,1.0,0.999,read
+10,False,TT5062,TT5062,True,True,1.0,0.989,read
+10,False,ICL3239,KCL3239,True,False,0.857,0.282,manual review
+10,False,KE8994,KE8994,True,True,1.0,0.94,read
+10,False,MV3156,MV3156,True,True,1.0,0.998,read
+10,False,KHB4739,KHB4739,True,True,1.0,0.999,read
+10,False,AKZ405,AKZ405,True,True,1.0,0.998,read
+10,False,BKA5389,BKA5389,True,True,1.0,1.0,read
+10,False,MY5266,MY5266,True,True,1.0,0.999,read
+10,False,MNU4095,MNU4095,True,True,1.0,0.999,read
+10,False,AKG9999,AKO9999,True,False,0.857,0.574,manual review
+10,False,GV3174,GV3174,True,True,1.0,1.0,read
+10,False,GAP1316,OAP1316,True,False,0.857,0.961,read
+10,False,SKF5506,SKF5506,True,True,1.0,0.997,read
+10,False,ICO1468,ICO1468,True,True,1.0,0.189,manual review
+10,False,BKW302,BKW302,True,True,1.0,1.0,read
+10,False,OH3981,OH3981,True,True,1.0,1.0,read
+10,False,GB8623,GB8623,True,True,1.0,0.999,read
+10,False,BKG9412,BKG9412,True,True,1.0,0.999,read
+10,False,HO5924,HO5924,True,True,1.0,0.998,read
+10,False,UZ6122,UZ6122,True,True,1.0,0.999,read
+10,False,SKT4454,SKT4454,True,True,1.0,0.999,read
+10,False,SKQ2832,SKQ2832,True,True,1.0,0.999,read
+10,False,FDH5085,FDH5085,True,True,1.0,0.997,read
+10,False,MNL2155,MNL2155,True,True,1.0,0.999,read
+10,False,PE5408,PE5408,True,True,1.0,0.999,read
+10,False,ZV3742,ZV3742,True,True,1.0,0.999,read
+10,False,ICS8187,YCS8187,True,False,0.857,0.244,manual review
+10,False,GAD5323,GAD5323,True,True,1.0,0.999,read
+10,False,GAR9688,GAR9688,True,True,1.0,0.964,read
+10,False,RIL7753,RIL7753,True,True,1.0,1.0,read
+10,False,RIZ6126,RIZ6126,True,True,1.0,0.995,read
+10,False,BKK7694,BKK7694,True,True,1.0,0.997,read
+10,False,LD1654,LD1654,True,True,1.0,1.0,read
+10,False,RIF1306,RIF1306,True,True,1.0,0.995,read
+10,False,SKI9690,SKI9690,True,True,1.0,0.515,manual review
+10,False,RIP3983,RIP3983,True,True,1.0,1.0,read
+10,False,MNF336,MNF336,True,True,1.0,0.999,read
+10,False,RIE8894,RIE8894,True,True,1.0,0.998,read
+10,False,MNZ9406,MNZ9406,True,True,1.0,1.0,read
+10,False,AKT5174,AKT5174,True,True,1.0,0.973,read
+10,False,GK3180,GK3180,True,True,1.0,0.999,read
+10,False,BKC5539,BKC5539,True,True,1.0,0.998,read
+10,False,LHV4254,LHV4254,True,True,1.0,0.983,read
+10,False,JS4574,JS4574,True,True,1.0,1.0,read
+10,False,LED7065,LED7065,True,True,1.0,0.855,read
+10,False,GAC3623,GAC3623,True,True,1.0,1.0,read
+10,False,KHU6559,KHU6559,True,True,1.0,0.999,read
+10,False,TE1582,TE1582,True,True,1.0,0.999,read
+10,False,AKZ7503,AKZ7503,True,True,1.0,1.0,read
+10,False,JK1094,JK1094,True,True,1.0,0.998,read
+10,False,ICP9605,CCP9605,True,False,0.857,0.151,manual review
+10,False,AKY9494,AKY9494,True,True,1.0,0.999,read
+10,False,BKX1902,BKX1902,True,True,1.0,1.0,read
+10,False,BKS6495,BKS6495,True,True,1.0,0.999,read
+10,False,PSO745,PSO745,True,True,1.0,0.999,read
+10,False,WU2428,WU2428,True,True,1.0,0.999,read
+10,False,DR7523,DR7523,True,True,1.0,0.999,read
+10,True,SKS2513,SKS2513,True,True,1.0,0.999,read
+10,True,GAA4650,GAA4650,True,True,1.0,0.976,read
+10,True,LEX873,LEX873,True,True,1.0,1.0,read
+10,True,ICK6180,VCK6180,True,False,0.857,0.219,manual review
+10,True,VP8827,VP8827,True,True,1.0,1.0,read
+10,True,GAF1206,OAF1206,True,False,0.857,0.892,read
+10,True,RIE4549,RIE4549,True,True,1.0,0.996,read
+10,True,AKW1996,AKW1996,True,True,1.0,1.0,read
+10,True,MNP4077,MNP4077,True,True,1.0,1.0,read
+10,True,BKG2892,BKO2892,True,False,0.857,0.449,manual review
+10,True,ICJ5802,KCJ5802,True,False,0.857,0.187,manual review
+10,True,AZ6661,AZ6661,True,True,1.0,0.998,read
+10,True,KHA7501,KHA7501,True,True,1.0,1.0,read
+10,True,FD5721,FD5721,True,True,1.0,1.0,read
+10,True,GAT6911,GAT6911,True,True,1.0,1.0,read
+10,True,AKF1353,AKF1353,True,True,1.0,0.999,read
+10,True,GAK4142,GAK4142,True,True,1.0,0.999,read
+10,True,PSL4718,PSL4718,True,True,1.0,1.0,read
+10,True,GAI2743,GAI2743,True,True,1.0,0.961,read
+10,True,ICL5001,TCL5001,True,False,0.857,0.329,manual review
+10,True,BKF7808,BKF7808,True,True,1.0,1.0,read
+10,True,FDW385,FDW385,True,True,1.0,0.999,read
+10,True,MNS3970,MNS3970,True,True,1.0,1.0,read
+10,True,LEE4733,LEE4733,True,True,1.0,1.0,read
+10,True,AKI2682,AKI2682,True,True,1.0,0.978,read
+10,True,VR9470,VR9470,True,True,1.0,0.999,read
+10,True,MG1595,MG1595,True,True,1.0,1.0,read
+10,True,FDP2297,FDP2297,True,True,1.0,0.998,read
+10,True,AKE5145,AKE5145,True,True,1.0,1.0,read
+10,True,FDR446,FDR446,True,True,1.0,0.998,read
+10,True,BKW6236,BKW6236,True,True,1.0,1.0,read
+10,True,LEU1224,LEU1224,True,True,1.0,0.999,read
+10,True,LEK2457,LEK2457,True,True,1.0,0.999,read
+10,True,LEI1538,LEI1538,True,True,1.0,0.999,read
+10,True,FDX7724,FDX7724,True,True,1.0,0.997,read
+10,True,GH6499,GH6499,True,True,1.0,0.999,read
+10,True,SKW1999,SKW1999,True,True,1.0,1.0,read
+10,True,KHP9545,KHP9545,True,True,1.0,1.0,read
+10,True,SKU3452,SKU3452,True,True,1.0,1.0,read
+10,True,ZF1281,ZF1281,True,True,1.0,0.999,read
+10,True,KHB7485,KHB7485,True,True,1.0,1.0,read
+10,True,RIS6468,RIS6468,True,True,1.0,0.999,read
+10,True,PSR880,PSR880,True,True,1.0,1.0,read
+10,True,PSG265,PSG265,True,True,1.0,0.996,read
+10,True,BY1017,BV1017,True,False,0.833,0.996,read
+10,True,MI1501,MI1501,True,True,1.0,0.998,read
+10,True,FDI4343,FDI4343,True,True,1.0,0.999,read
+10,True,VN8230,VN8230,True,True,1.0,0.999,read
+10,True,JF8734,JF8734,True,True,1.0,0.866,read
+10,True,PSJ5367,PSJ5367,True,True,1.0,1.0,read
+10,True,FDE2189,FDE2189,True,True,1.0,0.999,read
+10,True,ICE403,ICE403,True,True,1.0,0.386,manual review
+10,True,PSV6188,PSV6188,True,True,1.0,1.0,read
+10,True,GAB9881,OAB9881,True,False,0.857,0.566,manual review
+10,True,FDD1430,FDD1430,True,True,1.0,0.996,read
+10,True,LEL516,LEL516,True,True,1.0,0.717,read
+10,True,RZ1885,RZ1885,True,True,1.0,0.995,read
+10,True,BKX2077,BKX2077,True,True,1.0,1.0,read
+10,True,MNC1111,MNC1111,True,True,1.0,1.0,read
+10,True,KHN1087,KHN1087,True,True,1.0,1.0,read
+12,False,AKE996,AKE996,True,True,1.0,1.0,read
+12,False,LER1654,LER1654,True,True,1.0,1.0,read
+12,False,YJ4302,YJ4302,True,True,1.0,0.819,read
+12,False,BT5305,BT5305,True,True,1.0,0.986,read
+12,False,RIG5555,RIG5555,True,True,1.0,1.0,read
+12,False,CR8737,CR8737,True,True,1.0,1.0,read
+12,False,KHZ3873,KHZ3873,True,True,1.0,1.0,read
+12,False,CB4332,CB4332,True,True,1.0,0.999,read
+12,False,MS5467,MS5467,True,True,1.0,0.999,read
+12,False,YA5862,YA5862,True,True,1.0,0.74,read
+12,False,GAR7834,GAR7834,True,True,1.0,0.998,read
+12,False,MNW5453,MNW5453,True,True,1.0,1.0,read
+12,False,PSL8853,PSL8853,True,True,1.0,1.0,read
+12,False,FDF4615,FDF4615,True,True,1.0,0.999,read
+12,False,YL3482,YL3482,True,True,1.0,0.797,read
+12,False,PSF726,PSF726,True,True,1.0,0.999,read
+12,False,AKJ9047,AKJ9047,True,True,1.0,1.0,read
+12,False,GAO1648,GAO1648,True,True,1.0,0.997,read
+12,False,RIC9193,RIC9193,True,True,1.0,1.0,read
+12,False,LEK5653,LEK5653,True,True,1.0,0.997,read
+12,False,SKS5230,SKS5230,True,True,1.0,0.999,read
+12,False,PSB8667,PSB8667,True,True,1.0,1.0,read
+12,False,WY2981,WY2981,True,True,1.0,1.0,read
+12,False,MQ3677,MQ3677,True,True,1.0,0.998,read
+12,False,AW1968,AW1968,True,True,1.0,1.0,read
+12,False,LHR4925,LHR4925,True,True,1.0,0.998,read
+12,False,GAY6773,GAY6773,True,True,1.0,0.999,read
+12,False,GAB4571,GAB4571,True,True,1.0,1.0,read
+12,False,LT8855,LT8855,True,True,1.0,0.997,read
+12,False,OB7920,OB7920,True,True,1.0,0.999,read
+12,False,LEL1791,LEL1791,True,True,1.0,0.999,read
+12,False,ICY7075,TCY7075,True,False,0.857,0.453,manual review
+12,False,GAZ881,GAZ881,True,True,1.0,1.0,read
+12,False,OS5730,OS5730,True,True,1.0,0.999,read
+12,False,BC5431,BC5431,True,True,1.0,0.998,read
+12,False,BKY5607,BKY5607,True,True,1.0,0.998,read
+12,False,LHK7700,LHK7700,True,True,1.0,0.998,read
+12,False,LEH8139,LEH8139,True,True,1.0,0.999,read
+12,False,MNW6649,MNW6649,True,True,1.0,1.0,read
+12,False,PSB5365,PSB5365,True,True,1.0,0.999,read
+12,False,BF5392,BF5392,True,True,1.0,0.999,read
+12,False,PSO7983,PSO7983,True,True,1.0,0.983,read
+12,False,FDG2689,FDG2689,True,True,1.0,0.998,read
+12,False,GAD1268,GAD1268,True,True,1.0,0.486,manual review
+12,False,KHM4703,KHM4703,True,True,1.0,0.999,read
+12,False,KHG224,KHG224,True,True,1.0,1.0,read
+12,False,MNR9370,MNR9370,True,True,1.0,1.0,read
+12,False,LHM5816,LHM5816,True,True,1.0,0.995,read
+12,False,AKS9314,AKS9314,True,True,1.0,1.0,read
+12,False,RR3528,RR3528,True,True,1.0,0.999,read
+12,False,ICZ2833,KCZ2833,True,False,0.857,0.255,manual review
+12,False,LEE3629,LEE3629,True,True,1.0,1.0,read
+12,False,LX7604,LX7604,True,True,1.0,0.999,read
+12,False,HJ7207,HJ7207,True,True,1.0,1.0,read
+12,False,LHR4327,LHR4327,True,True,1.0,0.999,read
+12,False,LEB7759,LEB7759,True,True,1.0,0.999,read
+12,False,MNZ3730,MNZ3730,True,True,1.0,1.0,read
+12,False,HH9738,HH9738,True,True,1.0,0.999,read
+12,False,KHW504,KHW504,True,True,1.0,1.0,read
+12,False,PSU7321,PSU7321,True,True,1.0,0.999,read
+12,True,KHB5894,KHB5894,True,True,1.0,1.0,read
+12,True,ICZ3305,KCZ3305,True,False,0.857,0.129,manual review
+12,True,OS2792,OS2792,True,True,1.0,0.959,read
+12,True,GL1270,GL1270,True,True,1.0,0.999,read
+12,True,MNU635,MNU635,True,True,1.0,1.0,read
+12,True,PSD5451,PSD5451,True,True,1.0,1.0,read
+12,True,SKW2363,SKW2363,True,True,1.0,1.0,read
+12,True,UR7260,UR7260,True,True,1.0,1.0,read
+12,True,ICY2554,JCY2554,True,False,0.857,0.501,manual review
+12,True,RW2465,RW2465,True,True,1.0,1.0,read
+12,True,GAA858,GAA858,True,True,1.0,1.0,read
+12,True,UI3006,UI3006,True,True,1.0,0.93,read
+12,True,LHR5095,LHR5095,True,True,1.0,0.999,read
+12,True,SKU2472,SKU2472,True,True,1.0,1.0,read
+12,True,ICK617,UCK617,True,False,0.833,0.335,manual review
+12,True,AKM2793,AKM2793,True,True,1.0,1.0,read
+12,True,UL2694,UL2694,True,True,1.0,0.999,read
+12,True,FDH9708,FDH9708,True,True,1.0,0.999,read
+12,True,AKF3485,AKF3485,True,True,1.0,1.0,read
+12,True,SY5601,SV5601,True,False,0.833,0.931,read
+12,True,RQ3070,RQ3070,True,True,1.0,0.997,read
+12,True,MNL2314,MNL2314,True,True,1.0,1.0,read
+12,True,OR5367,OR5367,True,True,1.0,0.99,read
+12,True,AKL3490,AKL3490,True,True,1.0,1.0,read
+12,True,GAR3762,GAR3762,True,True,1.0,1.0,read
+12,True,KA8447,KA8447,True,True,1.0,0.999,read
+12,True,ICV1895,JCV1895,True,False,0.857,0.369,manual review
+12,True,MNP3174,MNP3174,True,True,1.0,1.0,read
+12,True,LD7584,LD7584,True,True,1.0,0.999,read
+12,True,PSX5969,PSX5969,True,True,1.0,1.0,read
+12,True,PU8819,PU8819,True,True,1.0,1.0,read
+12,True,LM7717,LM7717,True,True,1.0,0.997,read
+12,True,CJ6075,CJ6075,True,True,1.0,0.999,read
+12,True,RIA6793,RIA6793,True,True,1.0,1.0,read
+12,True,LHQ8483,LHQ8483,True,True,1.0,0.999,read
+12,True,PSM2115,PSM2115,True,True,1.0,0.999,read
+12,True,SKS6463,SKS6463,True,True,1.0,1.0,read
+12,True,AKK216,AKK216,True,True,1.0,1.0,read
+12,True,RID8610,RID8610,True,True,1.0,1.0,read
+12,True,LEC9997,LEC9997,True,True,1.0,1.0,read
+12,True,LK4693,LK4693,True,True,1.0,1.0,read
+12,True,BL9619,BL9619,True,True,1.0,1.0,read
+12,True,RIK1991,RIK1991,True,True,1.0,1.0,read
+12,True,IB6761,IB6761,True,True,1.0,0.737,read
+12,True,WW6145,WW6145,True,True,1.0,1.0,read
+12,True,SKG3174,SKG3174,True,True,1.0,1.0,read
+12,True,AKR6325,AKR6325,True,True,1.0,1.0,read
+12,True,KHF5717,KHF5717,True,True,1.0,0.999,read
+12,True,FA9430,FA9430,True,True,1.0,0.999,read
+12,True,MNG554,MNG554,True,True,1.0,1.0,read
+12,True,HM3295,HM3295,True,True,1.0,1.0,read
+12,True,ICT8792,ACT8792,True,False,0.857,0.128,manual review
+12,True,RIL7474,RIL7474,True,True,1.0,0.999,read
+12,True,LHQ4322,LHQ4322,True,True,1.0,1.0,read
+12,True,FDC1827,FDC1827,True,True,1.0,1.0,read
+12,True,SQ6549,SQ6549,True,True,1.0,0.999,read
+12,True,IG5844,1G5844,True,False,0.833,0.948,manual review
+12,True,GAP5528,GAP5528,True,True,1.0,1.0,read
+12,True,ICA6753,ICA6753,True,True,1.0,0.326,manual review
+12,True,KHI5551,KHI5551,True,True,1.0,1.0,read
+16,False,GAV3762,GAV3762,True,True,1.0,0.997,read
+16,False,TX4637,TX4637,True,True,1.0,1.0,read
+16,False,MNH246,MNH246,True,True,1.0,1.0,read
+16,False,LEF5339,LEF5339,True,True,1.0,1.0,read
+16,False,AT7773,AT7773,True,True,1.0,1.0,read
+16,False,PSX905,PSX905,True,True,1.0,1.0,read
+16,False,LT9333,LT9333,True,True,1.0,1.0,read
+16,False,RIV5493,RIV5493,True,True,1.0,0.999,read
+16,False,KHS2342,KHS2342,True,True,1.0,0.999,read
+16,False,BKP9199,BKP9199,True,True,1.0,1.0,read
+16,False,ICW5787,KCW5787,True,False,0.857,0.126,manual review
+16,False,NJ1277,NJ1277,True,True,1.0,0.997,read
+16,False,FDW1056,FDW1056,True,True,1.0,0.999,read
+16,False,VI3661,VI3661,True,True,1.0,0.999,read
+16,False,LM6319,LM6319,True,True,1.0,0.998,read
+16,False,AKQ8310,AKQ8310,True,True,1.0,1.0,read
+16,False,GAO549,GAO549,True,True,1.0,0.999,read
+16,False,SD6517,SD6517,True,True,1.0,1.0,read
+16,False,KHU5951,KHU5951,True,True,1.0,1.0,read
+16,False,BKF5104,BKF5104,True,True,1.0,0.999,read
+16,False,WK5714,WK5714,True,True,1.0,1.0,read
+16,False,YG3011,YG3011,True,True,1.0,1.0,read
+16,False,LEN7899,LEN7899,True,True,1.0,0.999,read
+16,False,PSE6257,PSE6257,True,True,1.0,1.0,read
+16,False,KHU2848,KHU2848,True,True,1.0,0.999,read
+16,False,LHU3056,LHU3056,True,True,1.0,0.999,read
+16,False,KHW5841,KHW5841,True,True,1.0,0.999,read
+16,False,VK6241,VK6241,True,True,1.0,1.0,read
+16,False,GAA1907,GAA1907,True,True,1.0,0.999,read
+16,False,AKF8420,AKF8420,True,True,1.0,1.0,read
+16,False,ICM9476,ZCM9476,True,False,0.857,0.257,manual review
+16,False,ON6290,ON6290,True,True,1.0,1.0,read
+16,False,JT7882,JT7882,True,True,1.0,0.97,read
+16,False,QT3779,QT3779,True,True,1.0,1.0,read
+16,False,ICN3051,ICN3051,True,True,1.0,0.817,read
+16,False,GAL5440,GAL5440,True,True,1.0,1.0,read
+16,False,ICZ7958,TCZ7958,True,False,0.857,0.225,manual review
+16,False,BKG6006,BKG6006,True,True,1.0,1.0,read
+16,False,MK4745,MK4745,True,True,1.0,1.0,read
+16,False,HP5097,HP5097,True,True,1.0,0.998,read
+16,False,GAT8511,GAT8511,True,True,1.0,1.0,read
+16,False,BKU7648,BKU7648,True,True,1.0,1.0,read
+16,False,PSW1750,PSW1750,True,True,1.0,1.0,read
+16,False,YE4941,YE4941,True,True,1.0,1.0,read
+16,False,WG9215,WG9215,True,True,1.0,1.0,read
+16,False,AKV4772,AKV4772,True,True,1.0,0.995,read
+16,False,MNY1665,MNY1665,True,True,1.0,1.0,read
+16,False,MNC4921,MNC4921,True,True,1.0,1.0,read
+16,False,UC3131,UC3131,True,True,1.0,0.998,read
+16,False,RIS5526,RIS5526,True,True,1.0,0.999,read
+16,False,BKH4908,BKH4908,True,True,1.0,0.991,read
+16,False,RIK5955,RIK5955,True,True,1.0,1.0,read
+16,False,LHG6737,LHG6737,True,True,1.0,0.998,read
+16,False,EX6017,EX6017,True,True,1.0,1.0,read
+16,False,EJ7366,EJ7366,True,True,1.0,0.999,read
+16,False,MT3091,MT3091,True,True,1.0,0.999,read
+16,False,BKF6406,BKF6406,True,True,1.0,1.0,read
+16,False,MNH3661,MNH3661,True,True,1.0,0.999,read
+16,False,RIH9560,RIH9560,True,True,1.0,0.995,read
+16,False,JO4007,JO4007,True,True,1.0,0.996,read
+16,True,ICF3457,ICF3457,True,True,1.0,0.314,manual review
+16,True,LEX1529,LEX1529,True,True,1.0,1.0,read
+16,True,TM6959,TM6959,True,True,1.0,1.0,read
+16,True,LER7062,LER7062,True,True,1.0,1.0,read
+16,True,SV8979,SV8979,True,True,1.0,1.0,read
+16,True,ICE6713,ICE6713,True,True,1.0,0.553,manual review
+16,True,SKE1147,SKE1147,True,True,1.0,1.0,read
+16,True,VG2654,VG2654,True,True,1.0,1.0,read
+16,True,LEB6603,LEB6603,True,True,1.0,1.0,read
+16,True,LEF9397,LEF9397,True,True,1.0,1.0,read
+16,True,KK5920,KK5920,True,True,1.0,1.0,read
+16,True,SKZ1516,SKZ1516,True,True,1.0,1.0,read
+16,True,LED5809,LED5809,True,True,1.0,1.0,read
+16,True,KY8118,KY8118,True,True,1.0,1.0,read
+16,True,KN1852,KN1852,True,True,1.0,1.0,read
+16,True,GAL294,GAL294,True,True,1.0,1.0,read
+16,True,BKE4363,BKE4363,True,True,1.0,1.0,read
+16,True,LER9996,LER9996,True,True,1.0,1.0,read
+16,True,RIK1764,RIK1764,True,True,1.0,0.999,read
+16,True,UZ6813,UZ6813,True,True,1.0,0.998,read
+16,True,XS7246,XS7246,True,True,1.0,0.999,read
+16,True,RIH852,RIH852,True,True,1.0,0.999,read
+16,True,GO9017,GO9017,True,True,1.0,0.999,read
+16,True,VX7203,VX7203,True,True,1.0,1.0,read
+16,True,ZF5208,ZF5208,True,True,1.0,1.0,read
+16,True,FDK5187,FDK5187,True,True,1.0,1.0,read
+16,True,LJ8717,LJ8717,True,True,1.0,0.979,read
+16,True,PT7385,PT7385,True,True,1.0,1.0,read
+16,True,PSQ7537,PSQ7537,True,True,1.0,1.0,read
+16,True,LHN8345,LHN8345,True,True,1.0,1.0,read
+16,True,XT8480,XT8480,True,True,1.0,0.999,read
+16,True,TZ9261,TZ9261,True,True,1.0,1.0,read
+16,True,AKM1271,AKM1271,True,True,1.0,1.0,read
+16,True,RK8698,RK8698,True,True,1.0,0.999,read
+16,True,PSC2217,PSC2217,True,True,1.0,1.0,read
+16,True,FZ5677,FZ5677,True,True,1.0,1.0,read
+16,True,LHU4245,LHU4245,True,True,1.0,0.999,read
+16,True,BKL8208,BKL8208,True,True,1.0,1.0,read
+16,True,LHO9927,LHO9927,True,True,1.0,0.998,read
+16,True,PJ1928,PJ1928,True,True,1.0,1.0,read
+16,True,GF2224,GF2224,True,True,1.0,1.0,read
+16,True,MNG7572,MNG7572,True,True,1.0,1.0,read
+16,True,BKI4615,BKI4615,True,True,1.0,0.999,read
+16,True,GAM9541,GAM9541,True,True,1.0,1.0,read
+16,True,FDT9578,FDT9578,True,True,1.0,1.0,read
+16,True,SF4248,SF4248,True,True,1.0,1.0,read
+16,True,GAS8936,GAS8936,True,True,1.0,1.0,read
+16,True,BKC6464,BKC6464,True,True,1.0,1.0,read
+16,True,ICP222,JCP222,True,False,0.833,0.832,read
+16,True,OR2704,0R2704,True,False,0.833,0.962,manual review
+16,True,LEA9394,LEA9394,True,True,1.0,1.0,read
+16,True,SKU7927,SKU7927,True,True,1.0,1.0,read
+16,True,ICO8947,JCO8947,True,False,0.857,0.266,manual review
+16,True,BKH2808,BKH2808,True,True,1.0,1.0,read
+16,True,AKK4039,AKK4039,True,True,1.0,1.0,read
+16,True,LEK7613,LEK7613,True,True,1.0,1.0,read
+16,True,EF6890,EF6890,True,True,1.0,1.0,read
+16,True,UO9534,UO9534,True,True,1.0,0.975,read
+16,True,MNN7877,MNN7877,True,True,1.0,0.999,read
+16,True,MS8370,MS8370,True,True,1.0,1.0,read
+20,False,FDQ3065,FDQ3065,True,True,1.0,0.997,read
+20,False,ICE970,JCE970,True,False,0.833,0.434,manual review
+20,False,LEK5347,LEK5347,True,True,1.0,1.0,read
+20,False,EP6863,EP6863,True,True,1.0,1.0,read
+20,False,FDD2592,FDD2592,True,True,1.0,0.999,read
+20,False,SKU4975,SKU4975,True,True,1.0,1.0,read
+20,False,PSX4996,PSX4996,True,True,1.0,1.0,read
+20,False,FDE2132,FDE2132,True,True,1.0,0.999,read
+20,False,MNP7202,MNP7202,True,True,1.0,1.0,read
+20,False,ZY6930,ZY6930,True,True,1.0,0.92,read
+20,False,GAX7937,GAX7937,True,True,1.0,1.0,read
+20,False,ICX6956,ZCX6956,True,False,0.857,0.459,manual review
+20,False,MNJ3154,MNJ3154,True,True,1.0,1.0,read
+20,False,FDA5710,FDA5710,True,True,1.0,0.996,read
+20,False,LHG7298,LHG7298,True,True,1.0,0.999,read
+20,False,ICW2583,YCW2583,True,False,0.857,0.159,manual review
+20,False,GAD2608,GAD2608,True,True,1.0,1.0,read
+20,False,MNS893,MNS893,True,True,1.0,1.0,read
+20,False,PSA6865,PSA6865,True,True,1.0,1.0,read
+20,False,BKD4136,BKD4136,True,True,1.0,1.0,read
+20,False,RIE2784,RIE2784,True,True,1.0,1.0,read
+20,False,HA4521,HA4521,True,True,1.0,0.999,read
+20,False,FDW5893,FDW5893,True,True,1.0,0.996,read
+20,False,PSL6259,PSL6259,True,True,1.0,1.0,read
+20,False,RIR7909,RIR7909,True,True,1.0,1.0,read
+20,False,ICT6665,TCT6665,True,False,0.857,0.353,manual review
+20,False,ICN4231,TCN4231,True,False,0.857,0.639,manual review
+20,False,LJ8027,LJ8027,True,True,1.0,1.0,read
+20,False,RIY8823,RIY8823,True,True,1.0,1.0,read
+20,False,LHR3587,LHR3587,True,True,1.0,1.0,read
+20,False,KHG1516,KHG1516,True,True,1.0,0.999,read
+20,False,LEB1724,LEB1724,True,True,1.0,0.999,read
+20,False,ICV2388,TCV2388,True,False,0.857,0.427,manual review
+20,False,MNJ7252,MNJ7252,True,True,1.0,0.999,read
+20,False,IF8374,,False,False,0.0,0.0,manual review
+20,False,TY8818,TY8818,True,True,1.0,1.0,read
+20,False,BKS930,BKS930,True,True,1.0,1.0,read
+20,False,PSQ7767,PSQ7767,True,True,1.0,1.0,read
+20,False,SKL9552,SKL9552,True,True,1.0,1.0,read
+20,False,ICB8270,TCB8270,True,False,0.857,0.211,manual review
+20,False,ICZ5667,TCZ5667,True,False,0.857,0.606,manual review
+20,False,HH5246,HH5246,True,True,1.0,1.0,read
+20,False,NU3795,NU3795,True,True,1.0,0.997,read
+20,False,LHD2895,LHD2895,True,True,1.0,0.999,read
+20,False,AKC5206,AKC5206,True,True,1.0,1.0,read
+20,False,FDD3565,FDD3565,True,True,1.0,0.999,read
+20,False,VU8074,VU8074,True,True,1.0,0.999,read
+20,False,AKQ9815,AKQ9815,True,True,1.0,1.0,read
+20,False,AKS2951,AKS2951,True,True,1.0,1.0,read
+20,False,LHH7249,LHH7249,True,True,1.0,0.994,read
+20,False,ICB1674,KCB1674,True,False,0.857,0.104,manual review
+20,False,MA8247,MA8247,True,True,1.0,1.0,read
+20,False,LHS5780,LHS5780,True,True,1.0,0.999,read
+20,False,MNK2254,MNK2254,True,True,1.0,1.0,read
+20,False,HZ9790,HZ9790,True,True,1.0,0.999,read
+20,False,IW7282,IW7282,True,True,1.0,0.961,read
+20,False,MI4339,MI4339,True,True,1.0,1.0,read
+20,False,ICC5402,TCC5402,True,False,0.857,0.207,manual review
+20,False,SKN2480,SKN2480,True,True,1.0,1.0,read
+20,False,MNN2294,MNN2294,True,True,1.0,1.0,read
+20,True,BKF5605,BKF5605,True,True,1.0,1.0,read
+20,True,ZV4897,ZV4897,True,True,1.0,1.0,read
+20,True,ICP6493,ACP6493,True,False,0.857,0.111,manual review
+20,True,FDS5156,FDS5156,True,True,1.0,1.0,read
+20,True,VP2365,VP2365,True,True,1.0,0.999,read
+20,True,SKR7884,SKR7884,True,True,1.0,1.0,read
+20,True,PSK5711,PSK5711,True,True,1.0,1.0,read
+20,True,AKS5456,AKS5456,True,True,1.0,1.0,read
+20,True,BY5029,BY5029,True,True,1.0,1.0,read
+20,True,MU2919,MU2919,True,True,1.0,1.0,read
+20,True,SO5699,SO5699,True,True,1.0,0.921,read
+20,True,LES5569,LES5569,True,True,1.0,1.0,read
+20,True,BG5105,BG5105,True,True,1.0,1.0,read
+20,True,ICA4243,TCA4243,True,False,0.857,0.864,read
+20,True,GAJ1285,GAJ1285,True,True,1.0,1.0,read
+20,True,CF9422,CF9422,True,True,1.0,1.0,read
+20,True,MNX2046,MNX2046,True,True,1.0,1.0,read
+20,True,RIE328,RIE328,True,True,1.0,0.999,read
+20,True,TW7226,TW7226,True,True,1.0,1.0,read
+20,True,SKR9293,SKR9293,True,True,1.0,1.0,read
+20,True,RIT2113,RIT2113,True,True,1.0,0.997,read
+20,True,SKX6328,SKX6328,True,True,1.0,1.0,read
+20,True,GC3733,GC3733,True,True,1.0,0.999,read
+20,True,ICW786,ICW786,True,True,1.0,0.976,read
+20,True,GAG3858,GAG3858,True,True,1.0,1.0,read
+20,True,NM4574,NM4574,True,True,1.0,1.0,read
+20,True,WZ4578,WZ4578,True,True,1.0,1.0,read
+20,True,GG8345,GG8345,True,True,1.0,1.0,read
+20,True,BU5506,BU5506,True,True,1.0,1.0,read
+20,True,GAZ4278,GAZ4278,True,True,1.0,1.0,read
+20,True,GAM867,GAM867,True,True,1.0,1.0,read
+20,True,MU2588,MU2588,True,True,1.0,1.0,read
+20,True,RIJ4606,RIJ4606,True,True,1.0,1.0,read
+20,True,RR5258,RR5258,True,True,1.0,0.999,read
+20,True,UT3448,UT3448,True,True,1.0,0.999,read
+20,True,GAC3678,GAC3678,True,True,1.0,1.0,read
+20,True,AKF4078,AKF4078,True,True,1.0,0.999,read
+20,True,EH1112,EH1112,True,True,1.0,0.999,read
+20,True,KHH8873,KHH8873,True,True,1.0,0.999,read
+20,True,FDT5404,FDT5404,True,True,1.0,1.0,read
+20,True,CR9904,CR9904,True,True,1.0,1.0,read
+20,True,RIG2788,RIG2788,True,True,1.0,0.999,read
+20,True,GN8950,GN8950,True,True,1.0,0.999,read
+20,True,KHT7722,KHT7722,True,True,1.0,1.0,read
+20,True,LHD7896,LHD7896,True,True,1.0,1.0,read
+20,True,MND8820,MND8820,True,True,1.0,1.0,read
+20,True,GAP9592,GAP9592,True,True,1.0,1.0,read
+20,True,KS3083,KS3083,True,True,1.0,1.0,read
+20,True,GAQ8239,GAQ8239,True,True,1.0,1.0,read
+20,True,AKD9466,AKD9466,True,True,1.0,1.0,read
+20,True,GAX5998,GAX5998,True,True,1.0,0.999,read
+20,True,SKK3563,SKK3563,True,True,1.0,1.0,read
+20,True,RIS9380,RIS9380,True,True,1.0,1.0,read
+20,True,DS1749,DS1749,True,True,1.0,1.0,read
+20,True,LH5326,LH5326,True,True,1.0,0.998,read
+20,True,LHU5159,LHU5159,True,True,1.0,1.0,read
+20,True,AKI2739,AKI2739,True,True,1.0,0.999,read
+20,True,PSO2345,PSO2345,True,True,1.0,0.998,read
+20,True,MNR5075,MNR5075,True,True,1.0,1.0,read
+20,True,SKM2872,SKM2872,True,True,1.0,1.0,read
+28,False,BKW6368,BKW6368,True,True,1.0,1.0,read
+28,False,PSI4616,PSI4616,True,True,1.0,0.982,read
+28,False,XB3230,XB3230,True,True,1.0,1.0,read
+28,False,FDT6694,FDT6694,True,True,1.0,1.0,read
+28,False,QT2466,QT2466,True,True,1.0,1.0,read
+28,False,AKK629,AKK629,True,True,1.0,1.0,read
+28,False,AKM9790,AKM9790,True,True,1.0,1.0,read
+28,False,RIR6321,RIR6321,True,True,1.0,0.999,read
+28,False,KHQ9811,KHQ9811,True,True,1.0,1.0,read
+28,False,ICJ149,ICJ149,True,True,1.0,0.56,manual review
+28,False,OX6447,OX6447,True,True,1.0,1.0,read
+28,False,SKG1650,SKG1650,True,True,1.0,1.0,read
+28,False,RIO9148,RIO9148,True,True,1.0,0.994,read
+28,False,AKQ3289,AKQ3289,True,True,1.0,1.0,read
+28,False,LEU457,LEU457,True,True,1.0,0.999,read
+28,False,LHZ4752,LHZ4752,True,True,1.0,0.999,read
+28,False,RIG1686,RIG1686,True,True,1.0,0.999,read
+28,False,LEF7389,LEF7389,True,True,1.0,1.0,read
+28,False,MNJ9979,MNJ9979,True,True,1.0,1.0,read
+28,False,FDH4985,FDH4985,True,True,1.0,0.999,read
+28,False,EJ1570,EJ1570,True,True,1.0,1.0,read
+28,False,RIU1532,RIU1532,True,True,1.0,0.998,read
+28,False,KHA3679,KHA3679,True,True,1.0,1.0,read
+28,False,DD9872,DD9872,True,True,1.0,1.0,read
+28,False,LEM154,LEM154,True,True,1.0,1.0,read
+28,False,FDC7530,FDC7530,True,True,1.0,0.999,read
+28,False,PSL8272,PSL8272,True,True,1.0,1.0,read
+28,False,RIB3420,RIB3420,True,True,1.0,0.999,read
+28,False,ICH6298,TCH6298,True,False,0.857,0.721,read
+28,False,CW5605,CW5605,True,True,1.0,1.0,read
+28,False,FDE1684,FDE1684,True,True,1.0,0.997,read
+28,False,FP8917,FP8917,True,True,1.0,1.0,read
+28,False,LEE8783,LEE8783,True,True,1.0,1.0,read
+28,False,RIZ2952,RIZ2952,True,True,1.0,0.998,read
+28,False,QE1727,QE1727,True,True,1.0,1.0,read
+28,False,ICI4461,IC44461,True,False,0.857,0.414,manual review
+28,False,RIM5255,RIM5255,True,True,1.0,0.999,read
+28,False,DV4734,DV4734,True,True,1.0,1.0,read
+28,False,KH6280,KH6280,True,True,1.0,1.0,read
+28,False,SKA7441,SKA7441,True,True,1.0,1.0,read
+28,False,FDW4206,FDW4206,True,True,1.0,0.985,read
+28,False,RIX6699,RIX6699,True,True,1.0,1.0,read
+28,False,GAX8605,GAX8605,True,True,1.0,0.998,read
+28,False,RIV1579,RIV1579,True,True,1.0,1.0,read
+28,False,VH9159,VH9159,True,True,1.0,1.0,read
+28,False,HO8329,HO8329,True,True,1.0,0.944,read
+28,False,LEN1494,LEN1494,True,True,1.0,0.999,read
+28,False,AKL3716,AKL3716,True,True,1.0,1.0,read
+28,False,YN1875,YN1875,True,True,1.0,1.0,read
+28,False,MNE3232,MNE3232,True,True,1.0,0.999,read
+28,False,MNX1925,MNX1925,True,True,1.0,1.0,read
+28,False,FDO1571,FDO1571,True,True,1.0,0.999,read
+28,False,FK5319,FK5319,True,True,1.0,1.0,read
+28,False,WS7812,WS7812,True,True,1.0,1.0,read
+28,False,XN3293,XN3293,True,True,1.0,1.0,read
+28,False,FDW8663,FDW8663,True,True,1.0,0.998,read
+28,False,AKK1280,AKK1280,True,True,1.0,1.0,read
+28,False,ICX7003,ZCX7003,True,False,0.857,0.516,manual review
+28,False,SZ6861,SZ6861,True,True,1.0,0.999,read
+28,False,LEG7761,LEG7761,True,True,1.0,0.999,read
+28,True,MNW6953,MNW6953,True,True,1.0,1.0,read
+28,True,RP3249,RP3249,True,True,1.0,1.0,read
+28,True,SKY2342,SKY2342,True,True,1.0,1.0,read
+28,True,PM3696,PM3696,True,True,1.0,1.0,read
+28,True,FDI3684,FDI3684,True,True,1.0,0.999,read
+28,True,RC2323,RC2323,True,True,1.0,0.999,read
+28,True,SKM9303,SKM9303,True,True,1.0,1.0,read
+28,True,LL7116,LL7116,True,True,1.0,1.0,read
+28,True,ON1930,ON1930,True,True,1.0,0.924,read
+28,True,PST9255,PST9255,True,True,1.0,0.999,read
+28,True,MNE9489,MNE9489,True,True,1.0,1.0,read
+28,True,LHC8762,LHC8762,True,True,1.0,1.0,read
+28,True,KE9773,KE9773,True,True,1.0,1.0,read
+28,True,SKR518,SKR518,True,True,1.0,1.0,read
+28,True,FDB7852,FDB7852,True,True,1.0,0.998,read
+28,True,UW4463,UW4463,True,True,1.0,1.0,read
+28,True,DS2794,DS2794,True,True,1.0,1.0,read
+28,True,FM2579,FM2579,True,True,1.0,1.0,read
+28,True,LEX5879,LEX5879,True,True,1.0,1.0,read
+28,True,LEB8867,LEB8867,True,True,1.0,1.0,read
+28,True,KO3626,KO3626,True,True,1.0,0.991,read
+28,True,HW5345,HW5345,True,True,1.0,1.0,read
+28,True,SKC4595,SKC4595,True,True,1.0,1.0,read
+28,True,BKO4283,BKO4283,True,True,1.0,0.988,read
+28,True,SKT1148,SKT1148,True,True,1.0,1.0,read
+28,True,ICQ5836,TCQ5836,True,False,0.857,0.311,manual review
+28,True,AKT7852,AKT7852,True,True,1.0,1.0,read
+28,True,PJ9663,PJ9663,True,True,1.0,1.0,read
+28,True,LHA6472,LHA6472,True,True,1.0,0.999,read
+28,True,LHM2919,LHM2919,True,True,1.0,1.0,read
+28,True,YZ1713,YZ1713,True,True,1.0,1.0,read
+28,True,SKX1580,SKX1580,True,True,1.0,1.0,read
+28,True,FL4424,FL4424,True,True,1.0,1.0,read
+28,True,CG1677,CG1677,True,True,1.0,1.0,read
+28,True,PSV1928,PSV1928,True,True,1.0,1.0,read
+28,True,MNT7646,MNT7646,True,True,1.0,0.999,read
+28,True,LN2388,LN2388,True,True,1.0,0.999,read
+28,True,PSI5495,PSI5495,True,True,1.0,1.0,read
+28,True,AKD6032,AKD6032,True,True,1.0,1.0,read
+28,True,NO8908,NO8908,True,True,1.0,0.992,read
+28,True,MNA3497,MNA3497,True,True,1.0,1.0,read
+28,True,MNZ2495,MNZ2495,True,True,1.0,1.0,read
+28,True,HL7129,HL7129,True,True,1.0,1.0,read
+28,True,PSZ3428,PSZ3428,True,True,1.0,1.0,read
+28,True,RIX1090,RIX1090,True,True,1.0,0.996,read
+28,True,RIP8678,RIP8678,True,True,1.0,1.0,read
+28,True,MG5961,MG5961,True,True,1.0,1.0,read
+28,True,LEE1267,LEE1267,True,True,1.0,1.0,read
+28,True,ICK5132,TCK5132,True,False,0.857,0.132,manual review
+28,True,ZN1974,ZN1974,True,True,1.0,1.0,read
+28,True,AKT1855,AKT1855,True,True,1.0,1.0,read
+28,True,CP8522,CP8522,True,True,1.0,1.0,read
+28,True,LHD3349,LHD3349,True,True,1.0,1.0,read
+28,True,KHL6398,KHL6398,True,True,1.0,1.0,read
+28,True,YU6289,YU6289,True,True,1.0,1.0,read
+28,True,NV9441,NV9441,True,True,1.0,1.0,read
+28,True,VK6421,VK6421,True,True,1.0,1.0,read
+28,True,GAR4140,GAR4140,True,True,1.0,1.0,read
+28,True,MNV3793,MNV3793,True,True,1.0,0.999,read
+28,True,KP6535,KP6535,True,True,1.0,1.0,read
+40,False,SKF4355,SKF4355,True,True,1.0,1.0,read
+40,False,AKO4785,AKO4785,True,True,1.0,0.946,read
+40,False,LEX7523,LEX7523,True,True,1.0,1.0,read
+40,False,FC4725,FC4725,True,True,1.0,1.0,read
+40,False,LO3403,LO3403,True,True,1.0,0.998,read
+40,False,PSN5092,PSN5092,True,True,1.0,1.0,read
+40,False,LEP3397,LEP3397,True,True,1.0,1.0,read
+40,False,RIB3817,RIB3817,True,True,1.0,1.0,read
+40,False,BKV7512,BKV7512,True,True,1.0,1.0,read
+40,False,ICK1284,TCK1284,True,False,0.857,0.671,manual review
+40,False,NV6237,NV6237,True,True,1.0,1.0,read
+40,False,ZQ7674,ZQ7674,True,True,1.0,1.0,read
+40,False,FDP6754,FDP6754,True,True,1.0,0.997,read
+40,False,AKF4354,AKF4354,True,True,1.0,1.0,read
+40,False,AS1672,AS1672,True,True,1.0,1.0,read
+40,False,AKT6345,AKT6345,True,True,1.0,1.0,read
+40,False,ICI4083,ICI4083,True,True,1.0,0.532,manual review
+40,False,MNC5633,MNC5633,True,True,1.0,1.0,read
+40,False,FDG3889,FDG3889,True,True,1.0,1.0,read
+40,False,LHH6420,LHM6420,True,False,0.857,0.41,manual review
+40,False,GAA7545,GAA7545,True,True,1.0,1.0,read
+40,False,LHV5018,LHV5018,True,True,1.0,0.999,read
+40,False,IY7287,IY7287,True,True,1.0,0.869,read
+40,False,MNW6565,MNW6565,True,True,1.0,1.0,read
+40,False,FDP738,FDP738,True,True,1.0,1.0,read
+40,False,MNH3176,MNH3176,True,True,1.0,1.0,read
+40,False,MNZ7950,MNZ7950,True,True,1.0,0.999,read
+40,False,WN6683,WN6683,True,True,1.0,1.0,read
+40,False,AKC3103,AKC3103,True,True,1.0,1.0,read
+40,False,BM9076,BM9076,True,True,1.0,0.995,read
+40,False,FDD5668,FDD5668,True,True,1.0,0.999,read
+40,False,LEH2640,LEH2640,True,True,1.0,0.99,read
+40,False,ICF3917,TCF3917,True,False,0.857,0.634,manual review
+40,False,FDL8408,FDL8408,True,True,1.0,1.0,read
+40,False,FDP1229,FDP1229,True,True,1.0,0.989,read
+40,False,UU9987,UU9987,True,True,1.0,0.998,read
+40,False,GAK7046,GAK7046,True,True,1.0,1.0,read
+40,False,RIZ9400,RIZ9400,True,True,1.0,0.997,read
+40,False,BB9329,BB9329,True,True,1.0,1.0,read
+40,False,CI5727,CI5727,True,True,1.0,0.998,read
+40,False,MNE8537,MNE8537,True,True,1.0,1.0,read
+40,False,IQ9818,IQ9818,True,True,1.0,0.413,manual review
+40,False,AKU4296,AKU4296,True,True,1.0,1.0,read
+40,False,RP2172,RP2172,True,True,1.0,1.0,read
+40,False,ICJ6877,TCJ6877,True,False,0.857,0.329,manual review
+40,False,LHU6406,LHU6406,True,True,1.0,0.999,read
+40,False,LER6535,LER6535,True,True,1.0,1.0,read
+40,False,LEV6109,LEV6109,True,True,1.0,0.998,read
+40,False,RD3214,RD3214,True,True,1.0,1.0,read
+40,False,FDZ8960,FDZ8960,True,True,1.0,0.985,read
+40,False,LEW3218,LEW3218,True,True,1.0,0.999,read
+40,False,FDU3548,FDU3548,True,True,1.0,0.998,read
+40,False,PSR7626,PSR7626,True,True,1.0,1.0,read
+40,False,RIV2127,RIV2127,True,True,1.0,1.0,read
+40,False,PSE1551,PSE1551,True,True,1.0,0.999,read
+40,False,OM1128,OM1128,True,True,1.0,0.999,read
+40,False,GAM7540,GAM7540,True,True,1.0,0.999,read
+40,False,JO8898,JO8898,True,True,1.0,0.999,read
+40,False,RIM7757,RIM7757,True,True,1.0,1.0,read
+40,False,SU8373,SU8373,True,True,1.0,1.0,read
+40,True,KHM224,KHM224,True,True,1.0,1.0,read
+40,True,BZ6228,BZ6228,True,True,1.0,1.0,read
+40,True,MNJ6632,MNJ6632,True,True,1.0,0.999,read
+40,True,EW4734,EW4734,True,True,1.0,1.0,read
+40,True,ICE5952,JCE5952,True,False,0.857,0.409,manual review
+40,True,GAY165,GAY165,True,True,1.0,1.0,read
+40,True,HF5707,HF5707,True,True,1.0,1.0,read
+40,True,QS3885,QS3885,True,True,1.0,1.0,read
+40,True,LX4721,LX4721,True,True,1.0,0.998,read
+40,True,KHM1797,KHM1797,True,True,1.0,1.0,read
+40,True,VO1548,VO1548,True,True,1.0,0.992,read
+40,True,KHB1673,KHB1673,True,True,1.0,1.0,read
+40,True,QA6500,QA6500,True,True,1.0,1.0,read
+40,True,ICB6317,TCB6317,True,False,0.857,0.413,manual review
+40,True,CA3064,CA3064,True,True,1.0,1.0,read
+40,True,CV6913,CV6913,True,True,1.0,1.0,read
+40,True,RS6085,RS6085,True,True,1.0,1.0,read
+40,True,ICO2155,7CO2155,True,False,0.857,0.688,manual review
+40,True,NX1126,NX1126,True,True,1.0,1.0,read
+40,True,FDQ8015,FDQ8015,True,True,1.0,1.0,read
+40,True,LHU1327,LHU1327,True,True,1.0,1.0,read
+40,True,DG3640,DG3640,True,True,1.0,1.0,read
+40,True,BKC3947,BKC3947,True,True,1.0,1.0,read
+40,True,LED4015,LED4015,True,True,1.0,1.0,read
+40,True,XB4705,XB4705,True,True,1.0,1.0,read
+40,True,AKV3282,AKV3282,True,True,1.0,0.999,read
+40,True,TS9710,TS9710,True,True,1.0,1.0,read
+40,True,LEG3937,LEG3937,True,True,1.0,1.0,read
+40,True,PSE5439,PSE5439,True,True,1.0,1.0,read
+40,True,MNV7857,MNV7857,True,True,1.0,1.0,read
+40,True,SKC8491,SKC8491,True,True,1.0,1.0,read
+40,True,PSQ5801,PSQ5801,True,True,1.0,1.0,read
+40,True,MNY5107,MNY5107,True,True,1.0,1.0,read
+40,True,VW4200,VW4200,True,True,1.0,0.999,read
+40,True,LEN6795,LEN6795,True,True,1.0,1.0,read
+40,True,ICS1642,TCS1642,True,False,0.857,0.705,read
+40,True,BR9013,BR9013,True,True,1.0,0.993,read
+40,True,QT9755,QT9755,True,True,1.0,0.998,read
+40,True,ICS3038,TCS3038,True,False,0.857,0.174,manual review
+40,True,HZ9145,HZ9145,True,True,1.0,1.0,read
+40,True,MNG9440,MNG9440,True,True,1.0,1.0,read
+40,True,SA5242,SA5242,True,True,1.0,0.999,read
+40,True,GAQ911,GAQ911,True,True,1.0,1.0,read
+40,True,FDV3931,FDV3931,True,True,1.0,1.0,read
+40,True,AKK6510,AKK6510,True,True,1.0,1.0,read
+40,True,RIP6168,RIP6168,True,True,1.0,0.856,read
+40,True,LHI2927,LHI2927,True,True,1.0,0.998,read
+40,True,BKU5608,BKU5608,True,True,1.0,1.0,read
+40,True,DF2825,DF2825,True,True,1.0,1.0,read
+40,True,TO3926,TO3926,True,True,1.0,0.986,read
+40,True,AKP1951,AKP1951,True,True,1.0,1.0,read
+40,True,KHG4367,KHG4367,True,True,1.0,1.0,read
+40,True,SQ4460,SQ4460,True,True,1.0,1.0,read
+40,True,FDS4614,FDS4614,True,True,1.0,1.0,read
+40,True,KHP7735,KHP7735,True,True,1.0,1.0,read
+40,True,ZH8763,ZH8763,True,True,1.0,0.999,read
+40,True,SKO2038,SKO2038,True,True,1.0,0.997,read
+40,True,BKX1383,BKX1383,True,True,1.0,1.0,read
+40,True,LEQ5262,LEQ5262,True,True,1.0,1.0,read
+40,True,AC7320,AC7320,True,True,1.0,1.0,read

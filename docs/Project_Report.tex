@@ -43,7 +43,7 @@ A timer per lane starts when a not-allowed vehicle appears in the lane. Gaps of 
 A JSON key \texttt{exempt\_zones} lists polygons with classes that are always allowed inside (for example a bus stop where HTV is allowed). A detection is exempt if its bottom-centre lies in a zone that allows its class. Other classes are still checked. Zones are drawn as blue outlines.
 
 \subsection{Configuration and tools}
-Lanes, rules, grace and missed-frame limits are stored in JSON (\texttt{configs/}). A Streamlit GUI (\texttt{lane\_gui.py}) uploads a video, marks lanes (four corners per lane) or finds them automatically, sets rules, runs detection and shows the results. Command-line scripts \texttt{00}--\texttt{17} cover data preparation, training, evaluation, lane drawing, detection and ONNX export.
+Lanes, rules, grace and missed-frame limits are stored in JSON (\texttt{configs/}). A Streamlit GUI (\texttt{lane\_gui.py}) uploads a video, marks lanes (four corners per lane) or finds them automatically, sets rules, runs detection and shows the results. Command-line scripts \texttt{00}--\texttt{23} cover data preparation, training, evaluation, lane drawing, detection and ONNX export.
 
 \section{Datasets and training}
 \begin{table}[H]\centering\small
@@ -68,7 +68,7 @@ Most errors are missed small, far LTVs (939). The COCO baseline found only 3 of 
 
 \subsection{What the numbers do \emph{not} show}
 \begin{itemize}
-\item \textbf{No held-out test set.} The public data were split 90/10 at image level from the same 100 sequences (every 10th frame), so neighbouring frames can fall in training and validation, and the validation set also picked the best epoch. The scores are therefore optimistic. Section~\ref{sec:split} gives the fix.
+\item \textbf{No separate test set.} The public data were split 90/10 by sequence: 83 UA-DETRAC sequences for training, 17 other sequences for validation, none in both. The validation images were never trained on, but they also picked the best epoch, so the scores are slightly optimistic. Section~\ref{sec:split} gives the fix.
 \item Bike results rest on 48 validation boxes.
 \item Public data only; no own-road footage. Results on a footbridge camera may differ.
 \end{itemize}
@@ -86,7 +86,7 @@ MVI\_40191 & automatic, one way L1--L4 & 3.2 s & 1 (truck, lane 3) & 154\\
 MVI\_40241 & 4 by hand: L1 all, L2--L4 LTV only & 1.8 s & 0 & 160\\
 MVI\_63525 & 3 by hand: L1/L2 LTV only, L3 all & 3.0 s & 1 (bus at bus stop) & 158\\\bottomrule\end{tabular}
 \caption{Test-video results. There is no ground truth for violations, so precision/recall are not reported.}\end{table}
-\textbf{Correction.} An earlier note said MVI\_20012, 20034, 39501 and 63525 were ``never trained on''. This is wrong: frames from all 100 UA-DETRAC sequences (every 10th frame) were in the training data, so none of the clips is fully unseen. Only the frames in between were not trained on.
+MVI\_20012, 20034, 39501 and 63525 are validation sequences and were never trained on. MVI\_20011, 20032, 40191 and 40241 are training sequences: every 10th frame could be used for training, so results on them are optimistic.
 
 \section{Bus stop in lane 1 (MVI\_20012)}\label{sec:bus}
 In MVI\_20012 buses stop at a bus stop in lane 1. Running our model gave an HTV in lane 1 for 0.2--18.6 s (route 79) and again for 20.8--37.4 s (route 319); in the saved configuration lane 1 allows all classes, so there is no alarm. If lane 1 is restricted (for example LTV only), the buses are flagged: two events at grace 3, 10 and 15 s, none at 20 s.
@@ -97,8 +97,8 @@ In MVI\_20012 buses stop at a bus stop in lane 1. Running our model gave an HTV 
 If a run on this video reports one event where two buses stopped, the likely cause is the grace period. The first bus stays 18.4 s and the second 16.6 s, so a grace between 16.6 s and 18.4 s flags only the first. A different cause is merging: the timer has no tracker, so two restricted vehicles that follow each other without a gap in one lane form one event. We replayed the cached detections and found two separate events at grace 3, 10 and 15 s (a 2.2 s gap separates the buses). The user's own configuration was not available to us, so we cannot say which cause applied; the files \texttt{summary.json} (field \texttt{longest\_restricted\_stay}) and \texttt{violations.csv} show the dwell times and settle it.
 
 \section{The missing test split}\label{sec:split}
-Training used a train and a validation split only. The test split in the dataset file was empty, so the evaluation script fell back to the validation images (\texttt{data.yaml} points ``test'' at the validation list). We changed \texttt{scripts/07\_build\_dataset.py}: public data are now split 80/10/10 into train/val/test \emph{by sequence}, so frames from one UA-DETRAC sequence never appear in two splits (MIO-TCD images are independent). The old random split is available with \texttt{--public-split image}. A self-test checks that no sequence is shared.
-\textbf{Do we have to retrain?} For a clean held-out score, yes: all 100 sequences contributed frames to the current model, so no existing image is clean. Retraining takes about 2.5 h on the RTX 5060 (the first run took 2.4 h). If retraining is not possible before the deadline, report the current scores as \emph{validation} scores and state this limitation, as this report does. The best honest test needs our own footage from other videos, as planned in the proposal (70/20/10 split by video).
+Training used a train and a validation split only. The test split in the dataset file was empty, so the evaluation script fell back to the validation images (\texttt{data.yaml} points ``test'' at the validation list). We changed \texttt{scripts/07\_build\_dataset.py}: public data are now split 80/10/10 into train/val/test \emph{by sequence}, so frames from one UA-DETRAC sequence never appear in two splits (MIO-TCD images are independent). Before, the split was 90/10 train/validation, also by sequence. A random image split is available for comparison with \texttt{--public-split image}. A self-test checks that no sequence is shared.
+\textbf{Do we have to retrain?} For a strict test score, yes. The 17 validation sequences were never trained on, but they were used to pick the best epoch; with the new split the test part is used once, after training. Retraining takes about 2.5 h on the RTX 5060 (the first run took 2.4 h). If retraining is not possible before the deadline, report the current scores as \emph{validation} scores and state this limitation, as this report does. The best honest test needs our own footage from other videos, as planned in the proposal (70/20/10 split by video).
 
 \section{Deployment}
 \paragraph{Git.} The repository holds code, the trained model, lane configurations, sample videos and documentation. Datasets, training runs and large videos stay out (\texttt{.gitignore}).
@@ -113,7 +113,7 @@ Training used a train and a validation split only. The test split in the dataset
 \item Tall vehicles lean into neighbouring lanes (handled by the lower-half rule).
 \item Stopping vehicles at bus stops (exempt zones).
 \item No tracker: events can merge.
-\item Validation leakage and the lack of a test set (Section~\ref{sec:split}).
+\item The lack of a separate test set (Section~\ref{sec:split}).
 \item Short clips: only a few seconds of road per camera, so a 10 s grace rarely triggers.
 \item Hardware and environment: new GPU (RTX 5060) needs PyTorch with CUDA 12.8; the web version needs a light ONNX build.
 \end{itemize}
@@ -129,7 +129,7 @@ Song et al., Sensors 2024 & Vehicle detection on UA-DETRAC, 8,639 train / 2,231 
 Lee and Chung, CVPRW 2017 & MIO-TCD classification (11 classes) & 97.92\% accuracy\\
 \textbf{This work} & Bike/LTV/HTV detection and lane rules; UA-DETRAC and MIO-TCD & mAP$_{50}$ 0.949 (validation); 0.3\% LTV/HTV confusion\\\bottomrule\end{tabular}
 \caption{Numbers as reported by the authors.}\end{table}
-These numbers are \emph{not directly comparable}: tasks, datasets, class sets and splits differ. Our detector score is higher than the two detection scores above, but ours has three coarse classes and a random frame split. What this work adds over \cite{omidi,sulun} is a rule table for all three classes and arbitrary lanes with a grace period, and no tracker; it adds nothing to wrong-way detection, which is future work.
+These numbers are \emph{not directly comparable}: tasks, datasets, class sets and splits differ. Our detector score is higher than the two detection scores above, but ours has three coarse classes and its own validation split. What this work adds over \cite{omidi,sulun} is a rule table for all three classes and arbitrary lanes with a grace period, and no tracker; it adds nothing to wrong-way detection, which is future work.
 
 \section{Limitations}
 Daytime, clear weather, fixed camera; lane polygons must be redrawn when the camera moves; no plates; no tracker; no own-road data; no violation ground truth; FPS in the README was measured on another GPU.
@@ -144,7 +144,7 @@ Daytime, clear weather, fixed camera; lane polygons must be redrawn when the cam
 \end{itemize}
 
 \section{Conclusion}
-A fine-tuned YOLOv8s classifies Bike/LTV/HTV with mAP@0.5 0.949 on validation images, 2$\times$ the COCO baseline, and the lane-rule engine with grace period runs at over 100 FPS on a laptop GPU and at about 8 inference frames per second on a cloud CPU via ONNX. The weak points are honesty about evaluation (no test set yet), few Bike examples, and no own-road data. The code now includes a sequence-level split, exempt zones for bus stops, and a web/ngrok route for the presentation.
+A fine-tuned YOLOv8s classifies Bike/LTV/HTV with mAP@0.5 0.949 on validation images, 2$\times$ the COCO baseline, and the lane-rule engine with grace period runs at over 100 FPS on a laptop GPU and at about 8 inference frames per second on a cloud CPU via ONNX. The weak points are honesty about evaluation (no test set yet), few Bike examples, and no own-road data. The code now includes a separate test split, exempt zones for bus stops, and a web/ngrok route for the presentation.
 
 \begin{thebibliography}{9}\small
 \bibitem{jocher} G.~Jocher \emph{et al.}, ``Ultralytics YOLOv8,'' 2023.
@@ -169,7 +169,7 @@ python scripts/07_build_dataset.py            (80/10/10 split by sequence)
 python scripts/08_train.py --model yolov8s.pt --batch 16 ^
   --workers 4 --device 0 --imgsz 640
 python scripts/09_evaluate_detector.py --split test --official
-python scripts/17_export_onnx.py              (best.onnx, prints PASS/FAIL)
+python scripts/23_export_onnx.py              (best.onnx, prints PASS/FAIL)
 python tests/test_pipeline.py                 (self-test)
 \end{verbatim}
 \end{document}

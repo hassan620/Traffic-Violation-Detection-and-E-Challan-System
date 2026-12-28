@@ -2,6 +2,7 @@
 #   Windows: double-click setup_env.bat   (or, in an Anaconda Prompt:  conda env create -f environment.yml)
 #   Linux:   conda env create -f environment.yml
 #   then:    conda activate Lane_voilation
+#            pip install --no-deps -r requirements-plates.txt      (number-plate reading; setup_env.bat does it)
 # PyTorch comes from the CUDA 12.8 index (needed for RTX 50xx cards, also works on older NVIDIA GPUs).
 # No NVIDIA GPU? Replace "cu128" below with "cpu".
 # Versions = the ones this project was tested with.
@@ -21,6 +22,10 @@ dependencies:
       - streamlit==1.68.0
       - streamlit-image-coordinates==0.4.1
       - imageio-ffmpeg>=0.5
+      - lap==0.5.12
+      - onnxruntime==1.32.0
+      - rich>=13
+      - flatbuffers>=24
       - pandas>=2.0
       - pyyaml>=6.0
       - tqdm>=4.65

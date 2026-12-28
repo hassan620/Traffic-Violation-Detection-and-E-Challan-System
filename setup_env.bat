@@ -30,6 +30,8 @@ if errorlevel 1 (
   exit /b 1
 )
 call conda activate Lane_voilation
+echo Installing the number-plate reader ...
+python -m pip install --no-deps -r requirements-plates.txt
 python tests\test_pipeline.py
 python scripts\00_check_setup.py
 echo.

@@ -5,8 +5,19 @@ clicks per lane, or let the program find them from the traffic), set **which veh
 program **flags Bikes/HTVs that stay in lanes they may not use** longer than the grace period. You get an annotated
 video, a list of violations (also as CSV) and a snapshot of each one.
 
-The page shows three numbered steps with a progress bar at the top: **1 Upload video → 2 Mark lanes & rules →
-3 Detect violations**.
+The bar at the top switches between six pages:
+
+| Page | What it is for |
+|---|---|
+| **🚦 Detect** | the main page: three numbered steps **1 Upload video → 2 Mark lanes & rules → 3 Detect violations** |
+| **📊 Dashboard** | **Results**: charts of a processed video (vehicles per lane and class, speed of each vehicle, timeline of every alarm). **⚙️ Rules, speed limits & fines**: set yourself which vehicles may use each lane, each lane's traffic direction and **speed limit**, the camera's grace period, and the **challan amount** of every violation and vehicle type |
+| **🧾 E-challans** | every challan (offence, plate, owner, fine, evidence picture, printable page); type the plate in for challans waiting for **manual review** |
+| **📝 Register vehicle** | link **any plate to any phone number** (e.g. your own car and phone); set up a **real SMS gateway**; send a test challan |
+| **📱 SMS inbox** | the messages each phone received, shown like a phone screen (with *sent / failed / demo* on each) |
+| **📈 Evaluation** | how the system works (diagram) and the measured results with charts |
+
+The **smart features** (wrong-way detection, speed, number plates, e-challan + SMS) are switches in the sidebar of the
+*Detect* page. All are **off by default**: then the GUI works and gives results exactly as before.
 
 ---
 
@@ -16,8 +27,8 @@ Full step-by-step instructions (Windows and Linux) are in [README.md](README.md#
 
 | | Windows | Linux |
 |---|---|---|
-| with conda (recommended) | double-click **`setup_env.bat`** | `conda env create -f environment.yml` |
-| without conda | double-click **`setup_venv.bat`** | `python -m venv .venv` + `pip install -r requirements.txt` |
+| with conda (recommended) | double-click **`setup_env.bat`** | `bash setup_env.sh` |
+| without conda (Python 3.11 - 3.13) | double-click **`setup_venv.bat`** | `bash setup_env.sh` (makes `.venv` by itself) |
 
 Both create the environment **`Lane_voilation`** (conda) or **`.venv`** with exactly the tested package versions
 (`environment.yml` / `requirements.txt`). PyTorch comes with CUDA 12.8, which RTX 50xx cards need. ffmpeg does not
@@ -43,7 +54,7 @@ The browser opens **http://localhost:8501** (open it yourself if it doesn't). St
 
 ## 3. Using it
 
-1. **Upload a video** (any length, up to 4 GB). Its length, frame rate and size are shown under the upload box.
+1. **Upload a video** (any length, up to 4 GB) or pick one under *...or try a sample video*. Its length, frame rate and size are shown below.
 2. **Mark the lanes** – **✏️ Manual lane marking opens by itself** for every new video. If the video already has
    saved lanes (same file name), they are shown below the marking box: mark new ones to replace them, or press
    **Cancel** to keep them. The two buttons:
@@ -110,6 +121,20 @@ The browser opens **http://localhost:8501** (open it yourself if it doesn't). St
    saved config; the other lanes keep their names and rules. At least one lane must stay. Run **Detect violations**
    again afterwards. (A deleted lane can only come back by marking or detecting the lanes again.)
    A violation is any vehicle staying longer than the grace period in a lane its class is not ticked for.
+
+   The **direction** column (for wrong-way detection) says which way traffic drives in each lane: *toward camera*,
+   *away from camera*, or *learn from traffic* (the lane takes the direction of the first 5 vehicles that drive
+   through it - at least 4 of them must agree). Automatic lanes fill it in by themselves. **Traffic direction of all
+   lanes → Apply to all lanes** sets every lane at once (e.g. a one-way road where all traffic comes toward the
+   camera). **Wrong way** means moving against the lane's traffic: if the traffic comes toward the camera, a vehicle
+   moving away from the camera is on the wrong way (and the other way round); changing lanes or standing still never
+   counts.
+
+   **📏 Speed calibration** (under the table, for speed estimation): the real **lane width** (Pakistan: about
+   3.5-3.65 m on highways, 3.0-3.5 m in cities) and the **road length covered by the lanes** - the distance on the
+   road from the bottom edge of your lanes to their top edge. Measure it once, e.g. in Google Maps (right-click →
+   *Measure distance*) between two landmarks you can see at the bottom and top of the lanes, then **Save calibration**.
+   Speeds scale with this number, so it is worth measuring carefully.
 3. **Violations** – set the **grace period** (pre-filled with the value suggested for this video) and click
    **▶ Detect violations**. You get the annotated video, the number of violations, detection speed, a
    list of violations (**⬇ Download violations (CSV)**) and a snapshot of each violation. When there are **0 violations** a *Closest cases* table shows,
@@ -117,16 +142,50 @@ The browser opens **http://localhost:8501** (open it yourself if it doesn't). St
    the lanes further up the road or lower the grace period (it is also saved in `summary.json` as
    `longest_restricted_stay`).
 
+   With smart features on, the result card also shows **wrong-way vehicles**, the **median speed**, **speeding
+   vehicles**, **vehicles counted** and **challans**, with a tab for each (wrong-way list + the direction each lane
+   was checked against; speed of every vehicle; offences with plate, challan number and fine). Wrong-way vehicles
+   have a **magenta** box marked *WRONG WAY*, speeding vehicles an **orange** box, every tracked box shows its speed,
+   and a white arrow under each lane label shows the lane's direction. Snapshots are saved for every alarm.
+
 **Sidebar settings**
 | Setting | Meaning |
 |---|---|
 | Detection confidence | lower = more vehicles found (also helps lane finding), higher = fewer false boxes |
 | Traffic to check (automatic lanes) | **One way: coming toward the camera** (default), **One way: going away from the camera**, or **Both directions**. One way = automatic lane detection makes lanes `L1, L2, …` only for that direction and ignores the other side of the road (no `C`/`G` lanes). With right-hand traffic the vehicles coming toward the camera use the left carriageway. Pick the direction per video: e.g. in MVI_40241 the trucks in the fast lanes drive *away* from the camera |
 | Show vehicles outside the lanes | off (default): the result video only boxes vehicles inside your lanes – the other side of the road, pavements and parking are not shown. Vehicles outside every lane are never checked, whatever this setting |
+| Vehicle tracking | **Off** (default): one timer per lane, as before. **BoT-SORT (recommended)** / ByteTrack / OC-SORT: every vehicle gets an ID (`#12` on its box) that it keeps while it is visible; a violation is one vehicle's stay and names that vehicle (two HTVs one behind the other = two violations); the vehicle's class is voted over all its frames (a car called HTV in a few frames stays an LTV); the result shows **vehicles counted per lane and class**. Costs about 1 ms per frame. Evaluation: [reports/EVALUATION.md](reports/EVALUATION.md) |
+| ↩️ Wrong-way detection | alarm for a vehicle driving against its lane's direction (set in the lane table or learnt). It moves against the lane for at least 0.5 s and 1.5 vehicle-box heights. Evaluation: clips played backwards (reports/EVALUATION.md) |
+| ⏱️ Speed estimation | km/h of every vehicle (needs the speed calibration in step 2); **Speed limit** (0 = only measure): faster vehicles get a speeding alarm |
+| 🔢 Number-plate reading | reads the plate of every vehicle that broke a rule: the 6 largest views of the vehicle go through a pretrained plate detector and plate OCR (CPU, ~20 ms per view) and the reads are voted. Needs close, sharp video: letters at least about 10 px tall (the UA-DETRAC test videos are too far away - their plates are not readable) |
+| 🧾 E-challan + SMS | every offence of a vehicle gets one challan in `data/echallan.db` (fine from `configs/fines.json`) and, if its plate was read, an SMS to the owner (📱 SMS inbox; a **real** SMS for vehicles registered on *Register vehicle* when an SMS gateway is set up). Plates that could not be read go to **manual review** on the E-challans page |
 | Advanced → Model weights | `models/best.pt` (your trained Bike/LTV/HTV model) or `yolov8s.pt` (COCO baseline) |
+| Advanced → Model weights = `models/best.onnx` | light version for a CPU without PyTorch (for free web hosting): image size 640, every 3rd frame, first 20 seconds by default |
 | Advanced → Image size | 960 (default) finds small, far vehicles better than 640; 1280 is slower |
 
-**Fixed settings** (not in the sidebar any more, change them at the top of `lane_gui.py` if needed):
+Wrong-way, speed, plates and e-challans need vehicle tracking: if tracking is *Off*, **BoT-SORT** is switched on for
+them automatically (a note in the sidebar says so).
+
+**Your own rules, speed limits and fines (📊 Dashboard → ⚙️ Rules, speed limits & fines).**
+
+| What | How it works |
+|---|---|
+| Lane rules | pick the camera / video, then tick per lane which vehicles may use it (same lanes as step 2 of *Detect*) and its traffic direction |
+| Speed limit per lane | km/h for that lane only; **0** = the lane uses the *Speed limit* of the Detect sidebar. Needs ⏱️ Speed estimation on and the lanes' speed calibration |
+| Grace period | saved for the camera; the *Detect* page then starts with it (and says so under the slider) |
+| Challan amount | Rs per violation (wrong lane, wrong way, speeding) and vehicle type; **↺ Default amounts** brings back the demo values. New challans use them; challans already issued keep their amount |
+
+Press **💾 Save** under each table; the new rules are used from the next **▶ Detect violations**.
+
+**Real SMS to your phone (optional).** On **📝 Register vehicle** register the plate of a car with your phone number.
+Then, under *SMS gateway*, choose **Android phone**: install the free open-source app *SMS Gateway for Android*
+(sms-gate.app) on an Android phone with a SIM card, switch on **Local Server** and press **Start**; enter the address it
+shows (`http://<phone-ip>:8080/message`), the username and password, and save. The phone and the computer must be on
+the same Wi-Fi (or use the app's cloud server). **🧪 Send a test challan** checks the whole chain. From then on every
+challan for a registered plate is sent to that phone number as a real SMS. Made-up demo owners never get a real SMS
+(their numbers are invented). The login is saved in `configs/sms.json` - keep that file private.
+
+**Fixed settings** (not in the sidebar any more, change them at the top of `gui/detect.py` if needed):
 `DRIVING_SIDE = "right"` – right-hand traffic as in the UA-DETRAC videos (China); set `"left"` for Pakistan. It only
 decides which edge is the kerb for *automatic* lanes (hand-marked lanes are numbered in click order).
 `OPEN_LANES = 2` – new lanes start as L1, L2 open to all, the rest LTV only.
@@ -200,6 +259,10 @@ LTV-only lanes and ignores short visits. Use 10 s for footage of slow traffic or
 | Lane config + preview picture | `configs/auto/<video>.json`, `configs/auto/<video>_preview.jpg` |
 | Uploaded videos | `outputs_gui/uploads/` |
 | Annotated video, violations, snapshots, summary | `outputs_gui/<video>/` (`annotated_h264.mp4` plays in a browser, `annotated.mp4` in VLC) |
+| Fine amounts (Dashboard → Rules, speed limits & fines) | `configs/fines.json` (deleted = default amounts) |
+| Wrong-way list, speeds, speeding, offences | `outputs_gui/<video>/wrong_way.csv`, `speeds.csv`, `speeding.csv`, `offences.csv` (smart features only) |
+| Printable e-challans | `outputs_gui/<video>/challans/challan_EC-######.html` (open in a browser, print to PDF) |
+| Owners, challans, SMS | `data/echallan.db` (SQLite; *Clear the database* on the E-challans page); fines in `configs/fines.json` |
 
 The lane configs work with every other script, e.g. (Windows: `\` instead of `/` also works)
 ```bash

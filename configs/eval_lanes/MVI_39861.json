@@ -1,0 +1,103 @@
+{
+  "name": "MVI_39861_auto",
+  "frame_size": [
+    960,
+    540
+  ],
+  "grace_seconds": 10.0,
+  "max_missed_frames": 5,
+  "lanes": [
+    {
+      "id": 1,
+      "name": "C1",
+      "polygon": [
+        [
+          182,
+          127
+        ],
+        [
+          270,
+          127
+        ],
+        [
+          1121,
+          539
+        ],
+        [
+          1033,
+          539
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    }
+  ],
+  "auto": {
+    "lanes_from": "traffic",
+    "confidence": "low",
+    "geometry": "parallel",
+    "vanishing_point": null,
+    "driving_side": "right",
+    "open_lanes": 2,
+    "directions": {
+      "coming": {
+        "vehicles_followed": 10,
+        "lanes": 1,
+        "lane_width_px_bottom_row": 88.0
+      }
+    },
+    "direction_mode": "both",
+    "moving_vehicles_used": 12,
+    "typical_lane_time_s": {
+      "median": 6.32,
+      "p90": 7.06
+    },
+    "geom": {
+      "vp": null,
+      "road_dir": [
+        0.9001080443729299,
+        0.43566674012958523
+      ],
+      "y_top": 126.70627319335938,
+      "frame_size": [
+        960,
+        540
+      ],
+      "dirs": {
+        "coming": {
+          "tdir": [
+            0.8979034617479619,
+            0.44019242767342814
+          ],
+          "u_median": 1116.1371653206136
+        },
+        "going": {
+          "tdir": [
+            -0.9716780230285975,
+            -0.2363087378055165
+          ],
+          "u_median": 1301.259907741663
+        }
+      }
+    },
+    "lanes": [
+      {
+        "id": 1,
+        "name": "C1",
+        "direction": "coming",
+        "rule": "all",
+        "vehicles_seen": 3
+      }
+    ],
+    "suggested_grace_s": 2.5,
+    "video": "MVI_39861.mp4",
+    "fps": 25.0,
+    "frames_used_up_to_s": 120,
+    "stride": 2,
+    "tracks_total": 27,
+    "weights": "models/best.pt"
+  }
+}

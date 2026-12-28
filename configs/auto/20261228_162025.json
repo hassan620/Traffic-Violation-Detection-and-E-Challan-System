@@ -1,0 +1,193 @@
+{
+  "name": "20261228_162025_manual",
+  "frame_size": [
+    1920,
+    1080
+  ],
+  "grace_seconds": 10.0,
+  "max_missed_frames": 5,
+  "lanes": [
+    {
+      "id": 1,
+      "name": "L1",
+      "polygon": [
+        [
+          316,
+          278
+        ],
+        [
+          543,
+          309
+        ],
+        [
+          246,
+          1006
+        ],
+        [
+          4,
+          703
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "L2",
+      "polygon": [
+        [
+          541,
+          347
+        ],
+        [
+          709,
+          373
+        ],
+        [
+          768,
+          992
+        ],
+        [
+          261,
+          992
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "L3",
+      "polygon": [
+        [
+          720,
+          381
+        ],
+        [
+          874,
+          381
+        ],
+        [
+          1183,
+          970
+        ],
+        [
+          777,
+          989
+        ]
+      ],
+      "allowed": [
+        "LTV"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "L4",
+      "polygon": [
+        [
+          899,
+          381
+        ],
+        [
+          1175,
+          379
+        ],
+        [
+          1690,
+          966
+        ],
+        [
+          1261,
+          1011
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "L5",
+      "polygon": [
+        [
+          1196,
+          381
+        ],
+        [
+          1381,
+          350
+        ],
+        [
+          1910,
+          709
+        ],
+        [
+          1688,
+          933
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    }
+  ],
+  "calibration": {
+    "lane_width_m": 3.0,
+    "road_length_m": 8.0
+  },
+  "auto": {
+    "lanes_from": "manual lane marking (4 corners per lane)",
+    "confidence": "user",
+    "driving_side": "right",
+    "open_lanes": 2,
+    "lanes": [
+      {
+        "id": 1,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L1",
+        "rule": "LTV only",
+        "speed_limit_kmh": null
+      },
+      {
+        "id": 2,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L2",
+        "rule": "LTV only",
+        "speed_limit_kmh": null
+      },
+      {
+        "id": 3,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L3",
+        "rule": "LTV only",
+        "speed_limit_kmh": null
+      },
+      {
+        "id": 4,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L4",
+        "rule": "all",
+        "speed_limit_kmh": null
+      },
+      {
+        "id": 5,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L5",
+        "rule": "all",
+        "speed_limit_kmh": null
+      }
+    ],
+    "rules_edited": true
+  }
+}

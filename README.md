@@ -14,8 +14,34 @@ and a **grace period** separates a short visit (overtaking) from a real violatio
 Every lane's rule can be changed in the GUI (tick Bike / LTV / HTV per lane). In the result video: **green** =
 allowed, **yellow** = a not-allowed vehicle inside the grace period, **red** = violation (alarm + snapshot + CSV row).
 
-> **Quick start on Windows:** unzip → double-click **`setup_env.bat`** (once) → double-click **`run_gui.bat`**.
-> Details: [section 2](#2-setup-on-windows) and [GUI_README.md](GUI_README.md).
+**Optional vehicle tracking** (sidebar *Vehicle tracking*, or `--tracker botsort`): every vehicle keeps an ID, a
+violation is one vehicle's stay (with its ID), the class is voted over all of the vehicle's frames, and vehicles are
+counted per lane and class. It is off by default (the original per-lane timers). The full evaluation, with ground truth
+taken automatically from the UA-DETRAC annotations, is in [reports/EVALUATION.md](reports/EVALUATION.md).
+
+**Optional smart features** (each a switch in the GUI sidebar, all off by default; they switch tracking on):
+
+| Feature | What it does | Evaluated |
+|---|---|---|
+| **↩️ Wrong-way detection** | a vehicle moving against its lane's direction of travel (set per lane, or learnt from the traffic) | clips played backwards: recall 0.93, F1 0.95, 1 false alarm in 8.6 min of normal traffic (15 held-out videos) |
+| **⏱️ Speed estimation** | km/h for every vehicle from the lane geometry (lane width + road length, measured once) + speeding alarms | synthetic camera: < 0.5 % error; steadier than pixel speed on 80 % of vehicles |
+| **🔢 Number-plate reading** | reads the plate of every vehicle that broke a rule (pretrained ONNX models, CPU, no training) | synthetic plates: 90 % read exactly from 10 px tall letters |
+| **🧾 E-challan + SMS** | one challan per offence of one vehicle in a local SQLite database, printable challan page, SMS to the owner | - |
+
+The GUI has extra pages for these: **📊 Dashboard** (charts, and a **⚙️ Rules, speed limits & fines** tab where you
+set yourself which vehicles may use each lane, each lane's speed limit and the challan amount of every violation),
+**🧾 E-challans** (with manual review of unread plates),
+**📝 Register vehicle** (link any plate to any phone number; real SMS through a free Android SMS-gateway app or Twilio),
+**📱 SMS inbox** and **📈 Evaluation**. With every switch off the system gives exactly the same results as before.
+
+> **Quick start** (the same zip works on both systems):
+>
+> | | once | every time |
+> |---|---|---|
+> | **Windows** | unzip, double-click **`setup_env.bat`** | double-click **`run_gui.bat`** |
+> | **Ubuntu** | unzip, open a terminal in the folder: **`bash setup_env.sh`** | **`bash run_gui.sh`** |
+>
+> The setup downloads about 3 GB. Details: [Windows](#2-setup-on-windows), [Ubuntu](#5-setup-and-run-on-linux) and [GUI_README.md](GUI_README.md).
 
 ---
 
@@ -39,32 +65,6 @@ allowed, **yellow** = a not-allowed vehicle inside the grace period, **red** = v
 
 ---
 
----
-
-## What is new in this version (December 2026)
-
-| # | Change | Where |
-|---|---|---|
-| 1 | **Exempt zones** (bus stops): polygons where chosen classes are never flagged | `wld/lanes.py`, `wld/engine.py`, `configs/auto/MVI_20012_busstop.json`, [section 11](#11-bus-stops-exempt-zones) |
-| 2 | **Real test split**: public data is now split 80/10/10 *by sequence* (before: random 90/10 by image, no test set) | `scripts/07_build_dataset.py`, [section 12](#12-validation-vs-test-do-you-have-to-retrain) |
-| 3 | **Light web version**: `models/best.onnx` + ONNX Runtime (no PyTorch), sample videos, 20 s / every 3rd frame limits | `wld/detector.py`, `lane_gui.py`, `web/`, `scripts/17_export_onnx.py` |
-| 4 | **Git repository** layout and `.gitignore` | [section 13](#13-git-and-github) |
-| 5 | **ngrok launchers** for sharing the laptop GUI | `run_ngrok.bat`, `run_ngrok.sh`, [section 14](#14-share-it-on-the-web-free) |
-| 6 | **IEEE paper (1 page)** and **full project report** | `docs/IEEE_paper_1page.pdf`, `docs/Project_Report.pdf` |
-| 7 | New self-tests: exempt zone and sequence split (`python tests/test_pipeline.py` now runs 7 checks) | `tests/test_pipeline.py` |
-| 8 | **Bug fix** in `17_export_onnx.py`: crashed with "same file" when the export already sat at the output path | `scripts/17_export_onnx.py` |
-| 9 | **Corrections** to earlier claims (see below) | this file, slides |
-
-**Corrections.**
-* The results table below used to say MVI_20012, 20034, 39501 and 63525 were *never trained on*. That is wrong: frames of **all 100** UA-DETRAC sequences (every 10th frame) were in the training data. Every clip is therefore partly seen.
-* The 1,400-image "test" numbers are **validation** numbers: the test split was empty and the evaluation fell back to validation (also used to pick the best epoch). See section 12.
-* The slide rules table now matches the project rule: lanes 1-2 open to all, lanes 3-5 LTV only; lane 1 is the outer, slowest lane.
-* FPS in the results table was measured on an RTX 4070 laptop GPU, not on the RTX 5060 PC.
-
-**Tested in the cloud sandbox (CPU, Python 3.13):** `tests/test_pipeline.py` (all pass), ONNX export and comparison (`PASS`, 267 of 267 detections match), ONNX run on MVI_20012 (20 s of video in about 21 s), detection and replay on MVI_20012. **Not tested:** the GUI on Streamlit Community Cloud, ngrok, retraining with the new split, anything on your Windows PC.
-
----
-
 ## 1. Where is what (paths)
 
 All paths are relative to the unzipped `wrong_lane_detection` folder.
@@ -84,7 +84,9 @@ All paths are relative to the unzipped `wrong_lane_detection` folder.
 
 | File | What it does |
 |---|---|
-| **`lane_gui.py`** | **the GUI**: upload a video → mark lanes and rules → detect violations (settings in `.streamlit/config.toml`) |
+| **`lane_gui.py`** | **the GUI** (entry point: sidebar settings + page bar; server settings in `.streamlit/config.toml`) |
+| `gui/detect.py` | GUI page *Detect*: upload a video → mark lanes, rules, directions, speed calibration → detect |
+| `gui/dashboard.py`, `gui/challans.py`, `gui/register.py`, `gui/inbox.py`, `gui/evaluation.py`, `gui/common.py` | the other GUI pages and their shared look |
 | `run_gui.bat` / `run_gui.sh` | start the GUI on Windows / Linux |
 | **`scripts/11_detect_violations.py`** | **command-line inference** on a video, a folder of videos or a webcam |
 | `scripts/16_auto_lanes.py` | automatic lanes from the traffic, command line |
@@ -92,8 +94,30 @@ All paths are relative to the unzipped `wrong_lane_detection` folder.
 | `wld/detector.py` | loads the model (`VehicleDetector`) and returns Bike / LTV / HTV boxes |
 | `wld/engine.py` | the video loop `run_video()`: detect → lane → rule → timer → video / CSV / snapshots |
 | `wld/lanes.py` | lane polygons + rules (JSON) and `lane_for_box()`: which lane a vehicle is in (largest share of the box) |
-| `wld/rules.py` | the per-lane grace-period timer (`LaneDwellMonitor`) |
+| `wld/rules.py` | the grace-period timers: per lane (`LaneDwellMonitor`, default) and per vehicle (`TrackDwellMonitor`, tracking on) |
+| `wld/tracking.py` | vehicle tracking (`VehicleTracker`: BoT-SORT / ByteTrack / OC-SORT from Ultralytics, class vote, counting) |
 | `wld/autolanes.py` | automatic lane detection from vehicle paths |
+| `wld/wrongway.py` | wrong-way detection (`WrongWayMonitor`: lane direction, robust speed along the lane, direction learning) |
+| `wld/speed.py` | speed estimation (`SpeedMonitor`: lane homography, Theil-Sen speed, speeding alarms) |
+| `wld/plates.py` | number-plate reading (`PlateReader`, `PlateCollector`: plate detector + OCR, vote over several views) |
+| `wld/offences.py`, `wld/challan.py`, `wld/sms.py` | offences → plate → e-challan database, printable challan, SMS inbox / real SMS gateway |
+| `models/plates/` | the two pretrained plate models (ONNX, 11 MB): plate detector and plate OCR |
+
+### Evaluation code (tracking, counting, violations)
+
+| File | What it does |
+|---|---|
+| `scripts/17_evaluate_tracking.py` | tracking (MOTA, IDF1, ID switches), counting and detection accuracy on the 17 held-out UA-DETRAC sequences |
+| `scripts/18_evaluate_system.py` | violation detection: automatic ground truth from the annotations, with / without tracking, 3 rule sets, grace sweep |
+| `scripts/19_make_charts.py` | charts for the report (`reports/figures/`) |
+| `scripts/20_evaluate_wrong_way.py` | wrong-way detection: clips forward (false alarms) and reversed (recall), thresholds chosen on the seen videos, ablations |
+| `scripts/21_evaluate_speed.py` | speed: synthetic camera with known speeds + steadiness of each vehicle's speed on UA-DETRAC |
+| `scripts/22_evaluate_plates.py` | plate reading against letter size on synthetic Pakistani-style plates |
+| `scripts/23_export_onnx.py` | makes `models/best.onnx` (light web version) and checks that it finds the same vehicles as `best.pt` |
+| `wld/detrac.py` | reads UA-DETRAC annotation XMLs (boxes, vehicle ids, types, weather, ignored regions) |
+| `wld/mot.py` | CLEAR-MOT and IDF1 tracking metrics |
+| `wld/evaluation.py` | detection cache and event scoring shared by steps 17 and 18 |
+| `reports/EVALUATION.md` | **the results** (tables + charts); raw numbers in `reports/system/`, `reports/tracking/`, `reports/wrong_way/`, `reports/speed/`, `reports/plates/` |
 
 ### Lanes, videos and results
 
@@ -103,6 +127,16 @@ All paths are relative to the unzipped `wrong_lane_detection` folder.
 | `data/raw/test_videos/*.mp4` | 8 UA-DETRAC test videos (25 fps, 960×540) |
 | `outputs_gui/<video>/` | GUI results: `annotated_h264.mp4` (plays in the browser), `annotated.mp4`, `violations.csv`, `snapshots/`, `summary.json` |
 | `outputs/<video>/` | the same, from `scripts/11_detect_violations.py` |
+| `data/raw/heldout_videos/*.mp4` | the other 13 held-out UA-DETRAC sequences as videos (evaluation only; made with step 15) |
+| `configs/eval_lanes/<video>.json` | automatic lanes of those 13 videos (evaluation only, not checked by hand) |
+| `data/echallan.db` | e-challan database (owners, fines, challans, SMS); made on first use, reset on the E-challans page |
+| `data/samples/*.mp4` | 4 of the test videos, offered as sample videos in the GUI (these go to GitHub) |
+| `configs/auto/MVI_20012_busstop.json` | example with a bus-stop zone (section 11) |
+| `web/`, `run_ngrok.bat` / `run_ngrok.sh`, `.gitignore` | sharing: online version, public link, Git (sections 13-14) |
+| `docs/` | one-page IEEE paper and project report (section 15) |
+| `configs/fines.json` | fine amounts per offence and vehicle class (demo values, edit freely) |
+| `configs/sms.json` | SMS gateway login, written by the GUI (private: do not share) |
+| `data/ground_truth_auto.csv` | every restricted stay in the 8 test videos under the saved rules, from the annotations (format of `templates/ground_truth_template.csv`) |
 
 ### Folder tree
 
@@ -110,17 +144,19 @@ All paths are relative to the unzipped `wrong_lane_detection` folder.
 wrong_lane_detection/
 ├── README.md                 this file
 ├── GUI_README.md             GUI manual: lane marking, rules, automatic lanes, area rule
+├── setup_env.sh              Ubuntu / Linux: one-time setup (conda, or .venv without conda)
 ├── setup_env.bat             Windows: one-time setup with conda (environment "Lane_voilation")
 ├── setup_venv.bat            Windows: one-time setup without conda (.venv)
 ├── run_gui.bat / run_gui.sh  start the GUI (Windows / Linux)
 ├── environment.yml           conda environment (tested package versions)
 ├── requirements.txt          pip packages (tested versions)
-├── lane_gui.py               the GUI
+├── lane_gui.py               the GUI (entry point)
+├── gui/                      the GUI pages (Detect, Dashboard, E-challans, Register vehicle, SMS inbox, Evaluation)
 ├── .streamlit/config.toml    GUI server settings (port 8501, upload limit 4 GB, theme)
-├── models/                   best.pt, best_stage1.pt, train_summary.json
+├── models/                   best.pt, best_stage1.pt, train_summary.json, plates/ (plate detector + OCR)
 ├── yolov8s.pt                COCO baseline model
 ├── wld/                      the library used by the GUI and every script
-├── scripts/                  00-16, run with python scripts/<name>.py (--help lists the options)
+├── scripts/                  00-23, run with python scripts/<name>.py (--help lists the options)
 ├── configs/                  lane configs: auto/<video>.json (GUI), lanes_example.json
 ├── data/raw/test_videos/     test videos
 ├── data/dataset/, data/interim/*/groups.csv   training split lists (images not included)
@@ -189,22 +225,33 @@ conda activate Lane_voilation
 python -m streamlit run lane_gui.py
 ```
 
-The page has three steps (full manual with pictures of every option: [GUI_README.md](GUI_README.md)):
+The pages are in the bar at the top: **🚦 Detect**, **📊 Dashboard**, **🧾 E-challans**, **📝 Register vehicle**,
+**📱 SMS inbox**, **📈 Evaluation**. *Detect* has three steps (full manual: [GUI_README.md](GUI_README.md)):
 
-1. **Upload a video** (a test video from `data\raw\test_videos\` or your own, up to 4 GB).
+1. **Upload a video** (up to 4 GB) or **pick a sample video** from the list.
 2. **Mark the lanes and their rules.** *Manual lane marking* opens by itself: choose the number of lanes and click the
    **4 corners of each lane** (start with the kerb lane; bottom corners on the bottom edge, top corners as far up the
    road as the lane lines are visible), then **Use these lanes**. Or press **🤖 Automatic lane detection** (works on
    busy roads). In the **lane rules** table tick which classes may use each lane, rename lanes, or delete a wrong lane
    (🗑), then **💾 Save lane rules**. Lanes are saved per video in `configs\auto\<video>.json` and loaded again next
-   time. The test videos already have saved lanes - press **Cancel** in the marking box to keep them.
+   time. The test videos already have saved lanes - press **Cancel** in the marking box to keep them. The table also
+   sets each lane's **direction** (for wrong-way detection), and **📏 Speed calibration** takes the lane width and
+   the road length the lanes cover (for speeds).
 3. **Detect violations.** Set the grace period (a suggestion for the video is pre-filled) and press
    **▶ Detect violations**. You get the annotated video, the list of violations (CSV download), snapshots, and, if
    there are none, the *closest cases*.
 
 **Sidebar:** detection confidence (default 0.4), traffic direction for automatic lanes (one way coming / going, or
-both), show vehicles outside the lanes, and under *Advanced* the model file (`models/best.pt` or the `yolov8s.pt`
-baseline) and image size (default 960).
+both), show vehicles outside the lanes, **vehicle tracking** (Off by default; *BoT-SORT (recommended)*, ByteTrack or
+OC-SORT: each box shows its vehicle ID `#12`, each violation names its vehicle, and the result shows the vehicles
+counted per lane and class), the **smart features** (wrong-way detection, speed estimation + speed limit, number-plate
+reading, e-challan + SMS; all off by default, they switch BoT-SORT tracking on), and under *Advanced* the model file
+(`models/best.pt` or the `yolov8s.pt` baseline) and image size (default 960).
+
+**Real SMS:** on *Register vehicle* add your car's plate with your phone number. To send real messages, install the
+free Android app **SMS Gateway for Android** (sms-gate.app) on a phone with a SIM card, switch on its *Local Server*,
+and enter the address, username and password it shows under *SMS gateway* (or use Twilio). A challan for a
+registered plate then sends a real SMS; every other (made-up demo) owner only gets an inbox message.
 
 **How a vehicle's lane is decided:** the lane that covers the **largest part of the lower half of its box**. A
 vehicle that only touches the next lane stays in the lane holding most of it; less than half on marked lanes = no
@@ -226,6 +273,12 @@ python scripts\11_detect_violations.py --source data\raw\test_videos\MVI_40191.m
 :: show a live window while it runs (q stops), play a sound on each violation
 python scripts\11_detect_violations.py --source data\raw\test_videos\MVI_40191.mp4 --lanes configs\auto\MVI_40191.json --conf 0.4 --imgsz 960 --show --alarm
 
+:: with vehicle tracking: one violation per vehicle (with its ID) + vehicle counts per lane in summary.json
+python scripts\11_detect_violations.py --source data\raw\test_videos\MVI_40191.mp4 --lanes configs\auto\MVI_40191.json --conf 0.4 --imgsz 960 --grace 3.2 --tracker botsort
+
+:: every optional feature: wrong-way, speed (road length 40 m, limit 60 km/h), plates, e-challan + SMS
+python scripts\11_detect_violations.py --source data\raw\test_videos\MVI_63525.mp4 --lanes configs\auto\MVI_63525.json --conf 0.4 --imgsz 960 --grace 3 --tracker botsort --wrong-way --road-length 40 --speed-limit 60 --challans
+
 :: COCO baseline model for comparison
 python scripts\11_detect_violations.py --source data\raw\test_videos\MVI_40191.mp4 --lanes configs\auto\MVI_40191.json --weights yolov8s.pt --conf 0.4 --imgsz 960
 
@@ -234,8 +287,9 @@ python scripts\11_detect_violations.py --source 0 --lanes configs\lanes.json --s
 ```
 
 Results go to `outputs\<video>\`: `annotated.mp4`, `violations.csv` (event, lane, class, start / alarm / end time,
-duration, confidence, snapshot), `snapshots\event_###_laneN.jpg`, `summary.json` (settings, FPS, violations per lane,
-closest cases).
+duration, confidence, snapshot, vehicle ID when tracking), `snapshots\event_###_laneN.jpg`, `summary.json` (settings, FPS, violations per lane,
+closest cases). With the optional features also `wrong_way.csv`, `speeds.csv`, `speeding.csv`, `offences.csv` (every
+offence with its plate and challan number) and `challans\challan_EC-######.html` (printable).
 
 | Option | Meaning | Default |
 |---|---|---|
@@ -246,6 +300,11 @@ closest cases).
 | `--stride 2` | use every 2nd frame (faster, timing stays correct) | 1 |
 | `--no-video` | don't write `annotated.mp4` | off |
 | `--save-detections` | cache detections for `13_grace_ablation.py` | off |
+| `--tracker` | `none`, `botsort` (best in the evaluation), `bytetrack`, `ocsort` | `none` |
+| `--wrong-way` | wrong-way detection (lane directions from the lane config, else learnt from the traffic) | off |
+| `--speed`, `--road-length M`, `--lane-width M` | speed estimation; road length of the marked lanes in metres (or saved calibration) | off, 3.5 m |
+| `--speed-limit KMH` | speeding alarms above this speed (a lane's own limit, `speed_limit_kmh` in the lane config, wins) | off |
+| `--plates` / `--challans` | read the plates of offenders / also issue e-challans + SMS (`data/echallan.db`) | off |
 
 Lanes for a new camera without the GUI: `python scripts\10_draw_lanes.py --source <video> --out configs\lanes.json`
 (click the corners of lane 1, press `n` for the next lane, `s` to save) or automatically with
@@ -256,12 +315,18 @@ the lanes saved for that video).
 
 ## 5. Setup and run on Linux
 
+Open a terminal in the unzipped folder (Ubuntu: right-click → *Open in Terminal*):
 ```bash
-cd wrong_lane_detection
-conda env create -f environment.yml          # once
-conda activate Lane_voilation
-python tests/test_pipeline.py                # -> All self-tests passed.
-bash run_gui.sh                              # GUI at http://localhost:8501
+bash setup_env.sh                            # once: makes the environment, ends with "All self-tests passed."
+bash run_gui.sh                              # GUI at http://localhost:8501, Ctrl+C stops it
+```
+`setup_env.sh` uses Miniconda / Anaconda when it is installed (environment `Lane_voilation`), otherwise a plain Python
+environment in `.venv`, which needs Python 3.11 - 3.13 and `sudo apt install python3-venv` (Ubuntu 24.04 has 3.12;
+on Ubuntu 22.04, which has 3.10, install Miniconda). Environments cannot be copied between Windows and Ubuntu: run the
+setup once on each computer.
+
+Command line, with the environment active (`conda activate Lane_voilation` or `source .venv/bin/activate`):
+```bash
 python scripts/11_detect_violations.py --source data/raw/test_videos/MVI_40191.mp4 --lanes configs/auto/MVI_40191.json --conf 0.4 --imgsz 960
 ```
 
@@ -283,8 +348,9 @@ rules saved in `configs/auto/` and each video's suggested grace period:
 | MVI_40241 | 4, hand-marked: L1 all, L2-L4 LTV only | 1.8 s | 0 (closest: HTV 1.8 s in L3) | 160 FPS |
 | MVI_63525 | 3, hand-marked: L1/L2 LTV only, L3 all | 3.0 s | 1 (bus at the bus stop in L1, set to LTV only) | 158 FPS |
 
-Detector (**validation** set, not a test set; `models/train_summary.json`): precision 0.94, recall 0.90, mAP@0.5 0.94,
-mAP@0.5:0.95 0.71. All 100 UA-DETRAC sequences contributed frames (every 10th) to the training set, so none of these clips is fully unseen (mention this in the report). The grace period is short here because a camera sees only
+Detector (validation set, `models/train_summary.json`): precision 0.94, recall 0.90, mAP@0.5 0.94,
+mAP@0.5:0.95 0.71. MVI_20012, 20034, 39501 and 63525 were never trained on; MVI_20011, 20032, 40191 and 40241 had some
+frames in the training set (mention this in the report). The grace period is short here because a camera sees only
 a few seconds of road; the GUI suggests 40 % of the typical time a vehicle stays in one lane area (10 s fits long
 views of slow traffic).
 
@@ -312,8 +378,27 @@ run_video(source, layout, out_root, detector, grace, ...)          wld/engine.py
 └─ end: close open events, write summary.json (FPS, counts per lane, closest cases)
 ```
 
-There is no per-vehicle tracking: two not-allowed vehicles following each other in a lane without a gap count as
-one event (documented trade-off). `replay_detections()` re-runs only the rules on cached detections (used by the
+**With tracking** (`tracker="botsort"` etc., `wld/tracking.py`): the detector runs at confidence 0.1, the tracker
+starts and first matches tracks only from boxes >= the chosen confidence (0.4) and uses the weaker boxes to keep
+partly hidden vehicles (ByteTrack idea). Each track's class is the class with the highest summed confidence over its
+frames. `TrackDwellMonitor` keeps one timer per (vehicle, lane), so two not-allowed vehicles following each other are
+two violations - without tracking they count as one event (the per-lane timer cannot tell them apart; the evaluation
+shows this is the main source of missed violations in dense traffic).
+
+**Smart features** (all need tracking, all in the same frame loop):
+* **Wrong way** (`wld/wrongway.py`): each lane has a direction (coming toward / going away from the camera) from the
+  lane config, or learnt from the first 5 vehicles that drive through it (80 % must agree). Every vehicle's road
+  point (bottom-centre of its box) is projected on the lane's long axis; its speed along the lane is the Theil-Sen
+  slope over the last second, in **box heights per second** (so one threshold works near and far). Moving against
+  the lane for >= 0.5 s and >= 1.5 box heights = wrong way (thresholds chosen on the seen videos).
+* **Speed** (`wld/speed.py`): the 4 corners of each lane are a rectangle on the road (lane width x road length), so
+  they give a homography from the image to metres; speed = Theil-Sen slope of the road position over 1 s.
+* **Plates and challans** (`wld/plates.py`, `wld/offences.py`, `wld/challan.py`, `wld/sms.py`): the 6 largest views
+  of each vehicle are kept; when it has an offence and has left the picture, the plate detector + OCR read every
+  view and vote (confidence = weakest character); one challan per vehicle and offence type; plate not read
+  confidently -> *manual review*.
+
+`replay_detections()` re-runs only the rules on cached detections (used by the
 grace-period ablation). Automatic lanes (`wld/autolanes.py`) follow vehicles for a few frames, find the road's
 vanishing point, project every vehicle onto the bottom row and cluster the positions into lanes - see GUI_README.md,
 section 4.
@@ -384,6 +469,13 @@ row per Bike/HTV that enters a not-allowed lane (lane, enter/leave time in secon
 | 0 violations although an HTV drives in an LTV-only lane | see *Closest cases* in the GUI: mark the lanes further up the road or lower the grace period |
 | Lanes in the wrong place / extra lanes | GUI: ✏️ Manual lane marking, or 🗑 delete wrong lanes in the rules table |
 | Lane window of `10_draw_lanes.py` doesn't open | the PC has no display: use the GUI instead |
+| *Number-plate reading is not available* | run `setup_env.bat` again, or `pip install --no-deps -r requirements-plates.txt` in the environment |
+| *Speed estimation is on, but this camera has no speed calibration* | step 2 → 📏 Speed calibration: enter the road length the lanes cover, Save |
+| Every challan says *manual review* | the plates are too small to read (letters need about 10 px): film closer / with zoom, or type the plate on the E-challans page |
+| Real SMS: *could not reach the SMS service* | phone and PC on the same Wi-Fi? SMS Gateway app open with *Local Server* started? URL `http://<phone-ip>:8080/message`, username and password as shown in the app |
+| Real SMS not sent although a challan was issued | only vehicles registered on *Register vehicle* get a real SMS; check the plate there matches the plate read (letters and digits only) |
+| Wrong-way alarms on normal traffic | check each lane's **direction** in the lane table (traffic toward / away from the camera), or set *learn from traffic* |
+| Yellow note *The GPU is out of memory ... runs on the CPU* | another program holds the GPU memory (e.g. a local AI model server such as Ollama): close it and restart the GUI; until then detection runs on the CPU (about 12 FPS) |
 
 ---
 
@@ -427,23 +519,27 @@ Two ways to handle it:
 ```
 Other classes are still checked inside the zone. Zones are drawn as blue outlines. Example: `configs/auto/MVI_20012_busstop.json` (lane 1 = Bike+LTV, grace 3 s). With the zone: 0 events; without: 2 events (replay of cached detections).
 
+Zones also work with vehicle tracking, and they are kept when you save rules or mark new lanes in the GUI. They are added in the JSON file only.
+
 Run it (cmd):
 ```
 python scripts/11_detect_violations.py --source data/raw/test_videos/MVI_20012.mp4 --lanes configs/auto/MVI_20012_busstop.json --save-detections
 ```
 
-**"2 violations but only 1 detected" on MVI_20012.** First bus stays 18.4 s, second 16.6 s. With lane 1 restricted we measured: grace 3, 10 and 15 s -> 2 events; grace 20 s -> 0. A grace between 16.6 and 18.4 s flags only the first bus. Another cause is merging: there is no tracker, so two restricted vehicles one after another in the same lane without a gap form one event. Check `outputs/<video>/summary.json` (`longest_restricted_stay`) and `violations.csv` to see which case you had. Not covered: we could not see your own configuration.
+**"2 violations but only 1 detected" on MVI_20012.** First bus stays 18.4 s, second 16.6 s. With lane 1 restricted we measured: grace 3, 10 and 15 s -> 2 events; grace 20 s -> 0. A grace between 16.6 and 18.4 s flags only the first bus. Another cause is merging: without vehicle tracking, two restricted vehicles one after another in the same lane without a gap form one event (switch tracking on to count them separately). Check `outputs/<video>/summary.json` (`longest_restricted_stay`) and `violations.csv` to see which case you had.
 
 ## 12. Validation vs test (do you have to retrain?)
 
-What happened: training used a train and a validation split only. `data.yaml` points "test" at the validation list when the test list is empty, so `09_evaluate_detector.py` scored the validation images. The public data was split at random by image, so neighbouring frames of one sequence were in both sets.
+What happened: training used a train and a validation split only. `data.yaml` points "test" at the validation list when the test list is empty, so `09_evaluate_detector.py` scored the validation images. The split was 90/10 **by sequence**: 83 UA-DETRAC sequences for training and 17 others for validation, none in both (`data/dataset/train.txt`, `val.txt`).
 
-What changed: `07_build_dataset.py` now splits public data **80/10/10 by sequence** (`--public-split group`, default). The old behaviour is `--public-split image`. Your own data keeps the proposal's 70/20/10 split by video.
+What changed: `07_build_dataset.py` now makes a separate test part too: **80/10/10 by sequence** (`--public-split group`, default; `--public-test 0` gives the old 90/10 split). `--public-split image` is a random image split, for comparison only. Your own data keeps the proposal's 70/20/10 split by video.
 
 **Do you have to redo training?**
-* For a clean held-out test score: **yes**. Every sequence contributed frames to the current model, so no existing image is clean. About 2.5 hours on the RTX 5060 (first run: 2.4 h, 82 epochs).
-* If you cannot retrain before the deadline: call the current numbers **validation** scores (the slides and report do), and state the limitation.
+* **Not for the results in [reports/EVALUATION.md](reports/EVALUATION.md).** Its 17 held-out sequences were never trained on. They did help to pick the best epoch, so call the detector numbers **validation** scores.
+* For a strict test score on data used for nothing else: yes, about 2.5 hours on the RTX 5060 (first run: 2.4 h, 82 epochs).
 * Best test: your own footage, split by video, as in the proposal.
+
+**Keep the current lists first:** `data/dataset/train.txt` and `val.txt` record what `models/best.pt` was trained on, and steps 17-20 use them to tell seen from held-out videos. Copy the folder (`xcopy data\dataset data\dataset_v1 /E /I`) before you build a new split.
 
 Redo it (cmd, `.venv` active):
 ```
@@ -455,7 +551,7 @@ This overwrites `models/best.pt`: copy the old one first (`copy models\best.pt m
 
 ## 13. Git and GitHub
 
-The repository contains code, `models/best.pt` (22 MB), `models/best.onnx` (45 MB), lane configs, four sample videos (`data/samples`), reports and docs. It does **not** contain datasets, `data/raw/*` (your videos), training outputs, `yolov8s.pt` (downloaded automatically) or `.venv` (see `.gitignore`).
+The repository contains code, `models/best.pt` (22 MB), `models/plates` (11 MB), `models/best.onnx` (45 MB), lane configs, four sample videos (`data/samples`), reports and docs. It does **not** contain datasets, `data/raw/*` (your videos), training outputs, `yolov8s.pt` (downloaded automatically) or `.venv` (see `.gitignore`). `configs/sms.json` (SMS login) and `data/echallan.db` (registered phone numbers) are left out too - never add them.
 
 Create an empty repository on https://github.com (no README, no licence), then in cmd in the project folder:
 ```
@@ -470,18 +566,21 @@ Install Git first if needed: `winget install Git.Git`. Use Git, not the web uplo
 
 ## 14. Share it on the web (free)
 
+Anyone with the link can open the GUI, so both ways below run in **public mode** (`WLD_PUBLIC=1`): a separate demo database (`data/echallan_public.db`), no SMS gateway settings and no real SMS. Your registered vehicles and phone numbers stay hidden. Your own GUI (`run_gui.bat`) is not affected.
+
 | | Streamlit Community Cloud | ngrok from your laptop |
 |---|---|---|
 | Runs on | free shared CPU (ONNX model) | your PC (RTX GPU) |
 | Link | permanent `yourname.streamlit.app` | free dev domain `*.ngrok-free.dev` |
+| Features | wrong-lane check, lanes, rules, dashboard | everything (tracking, wrong way, speed, plates, e-challan demo) |
 | Laptop must be on | no | yes, and online |
 | Limits | sleeps after 12 h idle; about 116 ms per frame, so the demo checks the first 20 s, every 3rd frame | 1 GB/month, 20,000 requests/month, warning page ("Visit Site") |
 
 **Can the whole project run on free web hosting?** The demo (upload a video, mark lanes, detect): yes. Training and the datasets (tens of GB): no, they stay on your laptop or free Colab/Kaggle GPUs.
 
 **A. Streamlit Community Cloud**
-1. Make the light model once (cmd, `.venv` active): `python scripts/17_export_onnx.py` (must end with `PASS`). Skip this if `models/best.onnx` is already in the repo.
-2. Test locally: `pip install onnxruntime` then `streamlit run web/streamlit_app.py`. The sidebar must say "CPU (ONNX Runtime, web version)".
+1. Make the light model once (cmd, `.venv` active): `python scripts/23_export_onnx.py` (must end with `PASS`). Skip this if `models/best.onnx` is already in the repo.
+2. Test locally: `streamlit run web/streamlit_app.py`, then choose `models/best.onnx` under *Advanced → Model weights*. The sidebar must say "CPU (ONNX Runtime, web version)".
 3. Push to GitHub (section 13).
 4. https://share.streamlit.io -> sign in with GitHub -> Create app -> your repository, branch `main`, main file **`web/streamlit_app.py`** -> Advanced settings: Python 3.12 -> Deploy.
 5. Streamlit uses `web/requirements.txt` (light) because it sits next to the main file.
@@ -498,7 +597,11 @@ Backup for the presentation: record a screen video of a local run (`run_gui.bat`
 
 | File | What |
 |---|---|
-| `docs/IEEE_paper_1page.pdf` (+ `.tex`) | one-page IEEE-format paper, parameters, results, comparison with related papers, challenges, wrong-way add-on |
-| `docs/Project_Report.pdf` (+ `.tex`) | full report (8 pages) |
+| `docs/Final_Report.docx` | **the final report**: proposal, extensions, results, limits (in the zip; the original is next to the project folder) |
+| `docs/Presentation.pptx` | **the slides** (in the zip; the original is in the project folder) |
+| `docs/IEEE_paper_1page.tex` | one-page IEEE-format paper: parameters, results, comparison with related papers |
+| `docs/Project_Report.tex` | the earlier 8-page project report |
+
+The two `.tex` documents were written before tracking, wrong-way, speed and plates were added. Their old PDFs said that frames of all 100 sequences were trained on, which is a mistake (section 12): it is corrected in the `.tex` files, so make new PDFs from them (e.g. upload `docs/` to https://www.overleaf.com). The old PDFs are not in the zip.
 
 Related-paper numbers are as reported by their authors; tasks, data and splits differ, so they are context, not a ranking.

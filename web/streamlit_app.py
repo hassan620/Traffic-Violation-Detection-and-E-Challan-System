@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+os.environ["WLD_PUBLIC"] = "1"  # anyone can open the online version: demo database, no real SMS (see wld/sms.py)
 os.chdir(ROOT)
 sys.path.insert(0, str(ROOT))
 runpy.run_path(str(ROOT / "lane_gui.py"), run_name="__main__")

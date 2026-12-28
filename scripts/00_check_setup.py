@@ -17,7 +17,10 @@ from wld import hardware  # noqa: E402
 
 REQUIRED = ["numpy", "cv2", "torch", "ultralytics", "yaml", "pandas", "tqdm", "matplotlib", "PIL"]
 OPTIONAL = {"streamlit": "the GUI (lane_gui.py)", "streamlit_image_coordinates": "lane marking in the GUI",
-            "imageio_ffmpeg": "playing result videos in the GUI", "pygame": "alarm sound",
+            "imageio_ffmpeg": "playing result videos in the GUI", "lap": "vehicle tracking",
+            "onnxruntime": "number-plate reading", "fast_plate_ocr": "number-plate reading (plate OCR)",
+            "open_image_models": "number-plate reading (plate detector)",
+            "pygame": "alarm sound",
             "gdown": "Google Drive downloads"}
 
 

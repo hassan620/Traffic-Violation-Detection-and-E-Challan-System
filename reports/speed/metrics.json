@@ -1,0 +1,47 @@
+{
+  "synthetic": {
+    "noise 0 px": {
+      "vehicles": 24,
+      "mean_abs_error_pct": 0.27,
+      "max_abs_error_pct": 0.33,
+      "naive_mean_abs_error_pct": 37.65,
+      "naive_near_far_ratio": 4.86
+    },
+    "noise 1 px": {
+      "vehicles": 24,
+      "mean_abs_error_pct": 0.32,
+      "max_abs_error_pct": 1.0,
+      "naive_mean_abs_error_pct": 31.76,
+      "naive_near_far_ratio": 3.31
+    },
+    "noise 2 px": {
+      "vehicles": 23,
+      "mean_abs_error_pct": 0.43,
+      "max_abs_error_pct": 1.78,
+      "naive_mean_abs_error_pct": 25.25,
+      "naive_near_far_ratio": 3.77
+    }
+  },
+  "consistency": {
+    "annotated": {
+      "vehicles": 552,
+      "median_cv_homography": 0.136,
+      "median_cv_pixels": 0.57,
+      "share_steadier_with_homography": 0.806
+    },
+    "yolo_botsort": {
+      "vehicles": 585,
+      "median_cv_homography": 0.129,
+      "median_cv_pixels": 0.545,
+      "share_steadier_with_homography": 0.802
+    }
+  },
+  "camera": {
+    "height_m": 8.0,
+    "pitch_deg": 12.000000000000002,
+    "focal_px": 1400.0,
+    "lanes_from_m": 14.0,
+    "lanes_to_m": 64.0,
+    "fps": 25.0
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "video": "MVI_63525.mp4",
+  "source": "outputs_gui/uploads/MVI_63525.mp4",
+  "lanes_config": "MVI_63525_manual",
+  "fps": 25.0,
+  "frame_size": [
+    960,
+    540
+  ],
+  "frames_read": 985,
+  "frames_processed": 985,
+  "duration_s": 39.4,
+  "stride": 1,
+  "grace_seconds": 3.0,
+  "max_missed_frames": 5,
+  "lane_method": "area",
+  "avg_inference_ms": 6.52,
+  "inference_fps": 153.44,
+  "end_to_end_fps": 82.25,
+  "violations": 1,
+  "violations_per_lane": {
+    "1": 1
+  },
+  "longest_restricted_stay": {
+    "L1": {
+      "seconds": 36.52,
+      "classes": [
+        "HTV"
+      ],
+      "from_s": 0.96
+    },
+    "L2": {
+      "seconds": 0.92,
+      "classes": [
+        "HTV"
+      ],
+      "from_s": 0.0
+    }
+  },
+  "finished": "2026-12-28T00:42:42",
+  "tracker": "botsort",
+  "vehicle_counts": {
+    "Bike": 0,
+    "LTV": 32,
+    "HTV": 2,
+    "total": 34
+  },
+  "vehicle_counts_per_lane": {
+    "L1": {
+      "Bike": 0,
+      "LTV": 1,
+      "HTV": 1
+    },
+    "L2": {
+      "Bike": 0,
+      "LTV": 3,
+      "HTV": 0
+    },
+    "L3": {
+      "Bike": 0,
+      "LTV": 2,
+      "HTV": 0
+    }
+  },
+  "wrong_way": 1,
+  "lane_directions": {
+    "L1": {
+      "direction": "going",
+      "from": "config",
+      "votes": 0
+    },
+    "L2": {
+      "direction": null,
+      "from": "not learned",
+      "votes": 2
+    },
+    "L3": {
+      "direction": null,
+      "from": "not learned",
+      "votes": 3
+    }
+  },
+  "speed": {
+    "calibration": {
+      "lane_width_m": 3.5,
+      "road_length_m": 40.0
+    },
+    "vehicles_measured": 6,
+    "median_kmh": 46.6,
+    "per_lane_median_kmh": {
+      "L1": 25.0,
+      "L2": 34.9,
+      "L3": 52.8
+    },
+    "limit_kmh": {
+      "Bike": 40.0,
+      "LTV": 40.0,
+      "HTV": 40.0
+    },
+    "speeding": 5
+  },
+  "offences": {
+    "offences": 7,
+    "plates_read": 0,
+    "plates_manual_review": 7,
+    "challans_sent": 0,
+    "challans_manual_review": 7,
+    "fines_rs": 0
+  }
+}

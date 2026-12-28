@@ -1,0 +1,86 @@
+{
+  "per_char_height": {
+    "6": {
+      "plates": 120,
+      "found": 0.992,
+      "exact": 0.3,
+      "char_accuracy": 0.689,
+      "auto_sent": 0.333,
+      "wrong_when_auto_sent": 0.3,
+      "exact_with_header": 0.35,
+      "exact_without_header": 0.25
+    },
+    "8": {
+      "plates": 120,
+      "found": 1.0,
+      "exact": 0.842,
+      "char_accuracy": 0.976,
+      "auto_sent": 0.817,
+      "wrong_when_auto_sent": 0.071,
+      "exact_with_header": 0.767,
+      "exact_without_header": 0.917
+    },
+    "10": {
+      "plates": 120,
+      "found": 1.0,
+      "exact": 0.9,
+      "char_accuracy": 0.985,
+      "auto_sent": 0.9,
+      "wrong_when_auto_sent": 0.028,
+      "exact_with_header": 0.883,
+      "exact_without_header": 0.917
+    },
+    "12": {
+      "plates": 120,
+      "found": 1.0,
+      "exact": 0.925,
+      "char_accuracy": 0.989,
+      "auto_sent": 0.917,
+      "wrong_when_auto_sent": 0.009,
+      "exact_with_header": 0.883,
+      "exact_without_header": 0.967
+    },
+    "16": {
+      "plates": 120,
+      "found": 1.0,
+      "exact": 0.95,
+      "char_accuracy": 0.992,
+      "auto_sent": 0.942,
+      "wrong_when_auto_sent": 0.009,
+      "exact_with_header": 0.95,
+      "exact_without_header": 0.95
+    },
+    "20": {
+      "plates": 120,
+      "found": 0.992,
+      "exact": 0.892,
+      "char_accuracy": 0.977,
+      "auto_sent": 0.9,
+      "wrong_when_auto_sent": 0.009,
+      "exact_with_header": 0.967,
+      "exact_without_header": 0.817
+    },
+    "28": {
+      "plates": 120,
+      "found": 1.0,
+      "exact": 0.958,
+      "char_accuracy": 0.994,
+      "auto_sent": 0.958,
+      "wrong_when_auto_sent": 0.009,
+      "exact_with_header": 0.967,
+      "exact_without_header": 0.95
+    },
+    "40": {
+      "plates": 120,
+      "found": 1.0,
+      "exact": 0.925,
+      "char_accuracy": 0.989,
+      "auto_sent": 0.917,
+      "wrong_when_auto_sent": 0.009,
+      "exact_with_header": 0.917,
+      "exact_without_header": 0.933
+    }
+  },
+  "min_char_height_for_90pct_exact": 10,
+  "ms_per_vehicle_view": 17.7
+}

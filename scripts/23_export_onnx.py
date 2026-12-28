@@ -2,7 +2,7 @@
 
 Run this ONCE on your own PC with your normal project .venv, from the project root:
 
-    python scripts/17_export_onnx.py
+    python scripts/23_export_onnx.py
 
 It (1) exports the model to ONNX (a light format that runs without PyTorch, for free web hosting),
 (2) runs the .pt and the .onnx model on the same video frames and compares their detections,
@@ -48,6 +48,9 @@ def main():
     ap.add_argument("--imgsz", type=int, default=960, help="largest image size the ONNX model will be asked to use")
     ap.add_argument("--frames", type=int, default=10)
     a = ap.parse_args()
+
+    if not a.video.exists() and (ROOT / "data/raw/test_videos" / a.video.name).exists():
+        a.video = ROOT / "data/raw/test_videos" / a.video.name  # copies without data/samples
 
     from ultralytics import YOLO
 

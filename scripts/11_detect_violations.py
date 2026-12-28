@@ -9,7 +9,11 @@ grace period, red = violation (alarm, snapshot, CSV row).
     python scripts/11_detect_violations.py --source data/test_videos/          # every video in a folder
     python scripts/11_detect_violations.py --source 0 --show                   # webcam
     python scripts/11_detect_violations.py --source clip.mp4 --weights yolov8s.pt   # COCO baseline
+    python scripts/11_detect_violations.py --source clip.mp4 --tracker botsort      # with vehicle tracking
+    python scripts/11_detect_violations.py --source clip.mp4 --tracker botsort --wrong-way \
+        --road-length 40 --speed-limit 60 --challans                              # every optional feature
 Outputs per video in outputs/<video>/: annotated.mp4, violations.csv, snapshots/, summary.json
+(+ wrong_way.csv, speeds.csv, speeding.csv, offences.csv, challans/ with the optional features)
 """
 from __future__ import annotations
 
@@ -46,6 +50,18 @@ def main():
     ap.add_argument("--alarm", action="store_true", help="play a sound on each violation")
     ap.add_argument("--save-detections", action="store_true", help="cache raw detections (for 13_grace_ablation.py)")
     ap.add_argument("--max-frames", type=int, default=0, help="stop after N frames (0 = whole video)")
+    ap.add_argument("--tracker", default="none", choices=["none", "botsort", "bytetrack", "ocsort"],
+                    help="vehicle tracking: one ID per vehicle, one violation per vehicle, class vote, counting "
+                         "(default none = original per-lane timers; botsort = best in the evaluation)")
+    ap.add_argument("--wrong-way", action="store_true", help="alarm for vehicles driving against their lane (needs --tracker)")
+    ap.add_argument("--speed", action="store_true", help="estimate vehicle speeds (needs a road length: "
+                    "--road-length or a calibration saved with the lanes in the GUI)")
+    ap.add_argument("--road-length", type=float, default=None,
+                    help="metres of road the marked lanes cover (bottom to top edge); turns on --speed")
+    ap.add_argument("--lane-width", type=float, default=None, help="metres per lane for speed estimation (default 3.5)")
+    ap.add_argument("--speed-limit", type=float, default=None, help="km/h: speeding alarms (needs a road length)")
+    ap.add_argument("--plates", action="store_true", help="read the number plates of vehicles that broke a rule")
+    ap.add_argument("--challans", action="store_true", help="issue e-challans + SMS (data/echallan.db); reads plates")
     a = ap.parse_args()
 
     w = Path(a.weights)
@@ -55,6 +71,16 @@ def main():
         sys.exit(f"{a.lanes} not found - draw lanes first (step 10), or copy configs/lanes_example.json.")
 
     layout = LaneLayout.load(a.lanes)
+    if a.road_length:
+        layout.calibration.update(road_length_m=a.road_length)
+    if a.lane_width:
+        layout.calibration.update(lane_width_m=a.lane_width)
+    speed = bool(a.speed or a.road_length or a.speed_limit)
+    if speed and not layout.calibration.get("road_length_m"):
+        sys.exit("speed estimation needs --road-length (metres of road the marked lanes cover).")
+    if (a.wrong_way or speed or a.plates or a.challans) and a.tracker == "none":
+        print("Note: wrong-way / speed / plates / challans need tracking - using --tracker botsort.")
+        a.tracker = "botsort"
     det = VehicleDetector(a.weights, conf=a.conf, iou=a.iou, imgsz=a.imgsz, device=a.device)
     print(f"Model: {a.weights} ({'COCO baseline, classes mapped' if det.is_baseline else 'fine-tuned'}) | "
           f"lanes: {a.lanes.name} | grace: {a.grace if a.grace is not None else layout.grace_seconds}s")
@@ -73,11 +99,22 @@ def main():
 
         res = run_video(src, layout, a.out, det, grace=a.grace, max_missed=a.max_missed, stride=a.stride,
                         save_video=not a.no_video, show=a.show, alarm=a.alarm,
-                        save_detections=a.save_detections, progress=progress, max_frames=a.max_frames)
+                        save_detections=a.save_detections, progress=progress, max_frames=a.max_frames,
+                        tracker=a.tracker, wrong_way=a.wrong_way, speed=speed,
+                        speed_limit=a.speed_limit, plates=a.plates, challans=a.challans)
         bar.close()
         s = res.summary
         print(f"  {s['violations']} violation(s) {s['violations_per_lane']} | {s['duration_s']}s of video | "
               f"inference {s['avg_inference_ms']} ms/frame ({s['inference_fps']} FPS), end-to-end {s['end_to_end_fps']} FPS")
+        if "vehicle_counts" in s:
+            print(f"  vehicles counted ({a.tracker}): {s['vehicle_counts']} | per lane: {s['vehicle_counts_per_lane']}")
+        if "wrong_way" in s:
+            print(f"  wrong-way vehicles: {s['wrong_way']}")
+        if "speed" in s:
+            print(f"  speeds: {s['speed']['vehicles_measured']} vehicles, median {s['speed']['median_kmh']} km/h, "
+                  f"speeding: {s['speed']['speeding']}")
+        if "offences" in s:
+            print(f"  offences / plates / challans: {s['offences']}")
         print(f"  results: {res.out_dir}")
 
 
