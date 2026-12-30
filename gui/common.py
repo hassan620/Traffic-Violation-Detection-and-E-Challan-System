@@ -137,7 +137,7 @@ def step(num: int, title: str) -> None:
 
 @st.cache_resource(show_spinner="Loading the detection model ...")
 def get_detector(weights: str, conf: float, imgsz: int) -> VehicleDetector:
-    return VehicleDetector(weights, conf=conf, imgsz=imgsz)
+    return VehicleDetector(weights, conf=conf, imgsz=imgsz, bike_assist="yolov8s.pt", bike_conf=0.25)
 
 
 def device_text() -> str:

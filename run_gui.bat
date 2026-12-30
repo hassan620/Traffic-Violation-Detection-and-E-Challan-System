@@ -1,7 +1,7 @@
 @echo off
 setlocal
 REM ============================================================================
-REM  Start the Wrong-Lane Detection GUI on Windows: double-click this file.
+REM  Start the Traffic Violation Detection and E-Challan System GUI on Windows: double-click this file.
 REM  Your browser opens http://localhost:8501 . Close this window to stop.
 REM  Uses the conda environment "Lane_voilation" (setup_env.bat) or, if that
 REM  does not exist, the .venv folder (setup_venv.bat).
@@ -25,7 +25,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Starting the Wrong-Lane Detection GUI ...
+echo Starting the Traffic Violation Detection and E-Challan System GUI ...
 echo Your browser opens http://localhost:8501 in a few seconds. Keep this window open - close it to stop the GUI.
 start "" /min cmd /c "timeout /t 6 /nobreak >nul & start http://localhost:8501"
 python -m streamlit run lane_gui.py

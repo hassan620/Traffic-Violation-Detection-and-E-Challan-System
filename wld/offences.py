@@ -122,5 +122,7 @@ class OffenceDesk:
         if self.issue_challans:
             out["challans_sent"] = sum(r.get("challan_status") == "sent" for r in self.records)
             out["challans_manual_review"] = sum(r.get("challan_status") == "manual review" for r in self.records)
+            out["challans_awaiting_registration"] = sum(r.get("challan_status") == "awaiting registration"
+                                                        for r in self.records)
             out["fines_rs"] = sum(int(r.get("fine_rs") or 0) for r in self.records if r.get("challan_status") == "sent")
         return out

@@ -12,20 +12,20 @@
       "name": "L1",
       "polygon": [
         [
-          466,
-          123
+          212,
+          168
         ],
         [
-          516,
-          123
+          268,
+          178
         ],
         [
-          403,
-          539
+          4,
+          355
         ],
         [
-          218,
-          539
+          4,
+          282
         ]
       ],
       "allowed": [
@@ -37,20 +37,20 @@
       "name": "L2",
       "polygon": [
         [
-          413,
-          126
+          270,
+          181
         ],
         [
-          459,
-          125
+          327,
+          196
         ],
         [
-          213,
-          539
+          4,
+          495
         ],
         [
-          27,
-          500
+          4,
+          368
         ]
       ],
       "allowed": [
@@ -62,20 +62,20 @@
       "name": "L3",
       "polygon": [
         [
-          333,
-          139
+          341,
+          190
         ],
         [
-          401,
-          121
+          410,
+          192
         ],
         [
-          27,
-          477
+          190,
+          539
         ],
         [
-          7,
-          378
+          18,
+          507
         ]
       ],
       "allowed": [
@@ -87,20 +87,20 @@
       "name": "L4",
       "polygon": [
         [
-          271,
-          148
+          421,
+          195
         ],
         [
-          304,
-          150
+          498,
+          201
         ],
         [
-          29,
-          349
+          405,
+          539
         ],
         [
-          10,
-          307
+          210,
+          539
         ]
       ],
       "allowed": [
@@ -110,6 +110,10 @@
       ]
     }
   ],
+  "calibration": {
+    "lane_width_m": 3.5,
+    "road_length_m": 1.0
+  },
   "auto": {
     "typical_lane_time_s": {
       "median": 8.0,
@@ -129,28 +133,32 @@
         "direction": null,
         "vehicles_seen": null,
         "name": "L1",
-        "rule": "LTV only"
+        "rule": "LTV only",
+        "speed_limit_kmh": null
       },
       {
         "id": 2,
         "direction": null,
         "vehicles_seen": null,
         "name": "L2",
-        "rule": "LTV only"
+        "rule": "LTV only",
+        "speed_limit_kmh": null
       },
       {
         "id": 3,
         "direction": null,
         "vehicles_seen": null,
         "name": "L3",
-        "rule": "LTV only"
+        "rule": "LTV only",
+        "speed_limit_kmh": null
       },
       {
         "id": 4,
         "direction": null,
         "vehicles_seen": null,
         "name": "L4",
-        "rule": "all"
+        "rule": "all",
+        "speed_limit_kmh": null
       }
     ],
     "rules_edited": true

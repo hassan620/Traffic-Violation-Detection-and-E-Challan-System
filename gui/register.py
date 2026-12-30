@@ -21,6 +21,33 @@ else:
     st.info("📭 SMS gateway: **demo** - messages only appear in the 📱 SMS inbox. Set up a gateway at the bottom of "
             "this page to send real SMS.")
 
+waiting = challan.pending_vehicles(con)
+if waiting:
+    with st.container(border=True):
+        st.markdown(f"#### 🚨 Vehicles with challans waiting for registration ({len(waiting)})")
+        st.caption("The plate and vehicle type come from the e-challan. The owner name and phone number are "
+                   "**made-up suggestions** - change them if you like. Registering sends the challan SMS to the 📱 SMS "
+                   "inbox" + (" and as a real SMS (use a real number)." if real else "."))
+        for w in waiting:
+            with st.form(f"pend_{w['plate']}"):
+                st.markdown(f"**{pretty(w['plate'])}** · {w['vehicle_class']} · {w['challans']} challan(s) "
+                            f"({w['ids']}) · fine Rs {int(w['fine']):,}")
+                a, b = st.columns(2)
+                n = a.text_input("Owner name", w["name"], key=f"pn_{w['plate']}")
+                ph = b.text_input("Phone number", w["phone"], key=f"pp_{w['plate']}")
+                cty = a.text_input("City", w["city"] or "", key=f"pc_{w['plate']}")
+                b.write("")
+                if b.form_submit_button("✅ Register vehicle and send challan SMS", type="primary", width="stretch"):
+                    if not n.strip() or not sms.valid_phone(ph):
+                        st.error("Enter the owner's name and a valid phone number (e.g. 0300-1234567).")
+                    else:
+                        o = challan.register(con, w["plate"], n.strip(), ph.strip(), cty.strip(), w["vehicle_class"])
+                        st.session_state["reg_msg"] = (f"Registered {pretty(o['plate'])} → {o['name']}, {o['phone']}. "
+                                                       f"{o['released']} challan SMS now in the 📱 SMS inbox.")
+                        st.rerun()
+if m := st.session_state.pop("reg_msg", None):
+    st.success(m)
+
 with st.container(border=True):
     st.markdown("#### ➕ Register a vehicle")
     with st.form("register", clear_on_submit=True):
@@ -42,7 +69,8 @@ with st.container(border=True):
         else:
             o = challan.register(con, plate, name.strip(), phone.strip(), city.strip(), vclass)
             st.success(f"Registered **{pretty(o['plate'])}** → {o['name']}, {o['phone']} "
-                       f"({sms.to_e164(o['phone'], cfg.get('country_code', '+92'))}).")
+                       f"({sms.to_e164(o['phone'], cfg.get('country_code', '+92'))})."
+                       + (f" {o['released']} waiting challan SMS sent to the inbox." if o["released"] else ""))
     st.caption("The plate is stored without spaces or dashes (LEA-1234 → LEA1234), the same way the plate reader "
                "writes it, so a read plate matches its registration.")
 
@@ -56,7 +84,7 @@ with st.container(border=True):
                             "type": r["vehicle_class"], "registered": (r["created"] or "")[:16].replace("T", " ")}
                            for r in reg])
         pick = st.dataframe(df, hide_index=True, on_select="rerun", selection_mode="single-row", key="reg_table")
-        sel = pick.selection.rows if pick and pick.selection else []
+        sel = [i for i in (pick.selection.rows if pick and pick.selection else []) if i < len(reg)]
         if sel:
             r = reg[sel[0]]
             c1, c2, c3 = st.columns(3)

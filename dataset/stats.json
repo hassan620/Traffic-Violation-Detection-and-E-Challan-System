@@ -1,0 +1,31 @@
+{
+  "train": {
+    "images": 12600,
+    "instances": {
+      "LTV": 62211,
+      "HTV": 9688,
+      "Bike": 393
+    },
+    "sources": {
+      "miotcd": 7200,
+      "uadetrac": 5400
+    }
+  },
+  "val": {
+    "images": 1400,
+    "instances": {
+      "Bike": 48,
+      "LTV": 7997,
+      "HTV": 1189
+    },
+    "sources": {
+      "miotcd": 800,
+      "uadetrac": 600
+    }
+  },
+  "test": {
+    "images": 0,
+    "instances": {},
+    "sources": {}
+  }
+}

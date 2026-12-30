@@ -1,4 +1,4 @@
-# Wrong-Lane Detection GUI
+# Traffic Violation Detection and E-Challan System: GUI
 
 A small web app that runs on your own computer: you **upload a traffic video**, **mark the lanes** (by hand with 4
 clicks per lane, or let the program find them from the traffic), set **which vehicles may use each lane**, and the
@@ -23,7 +23,7 @@ The **smart features** (wrong-way detection, speed, number plates, e-challan + S
 
 ## 1. One-time setup
 
-Full step-by-step instructions (Windows and Linux) are in [README.md](README.md#2-setup-on-windows). In short:
+Full step-by-step instructions (Windows and Linux) are in [docs/GUIDE.md](docs/GUIDE.md#2-setup-on-windows). In short:
 
 | | Windows | Linux |
 |---|---|---|

@@ -40,8 +40,9 @@ def video_info(path) -> dict:
     return info
 
 
+@st.cache_data(show_spinner=False, max_entries=6)
 def video_frame(path, index):
-    """One real (sharp) frame of the video."""
+    """One real (sharp) frame of the video (cached: every click redraws the marking picture)."""
     cap = cv2.VideoCapture(str(path))
     cap.set(cv2.CAP_PROP_POS_FRAMES, int(index))
     ok, f = cap.read()
@@ -94,7 +95,7 @@ if getattr(det, "cpu_fallback", False):
                "use the GPU again.")
 
 # ------------------------------------------------------------------ header
-hero("🚦 Wrong-Lane Detection", "Detects Bikes, LTVs and HTVs and raises an alarm when a vehicle stays in a lane its "
+hero("🚦 Traffic Violation Detection & E-Challan System", "Detects Bikes, LTVs and HTVs and raises an alarm when a vehicle stays in a lane its "
      "class may not use - plus wrong-way driving, speeding, number plates and e-challans when switched on.")
 progress_box = st.empty()
 
@@ -111,9 +112,14 @@ def show_progress(video_ok: bool, lanes_ok: bool, result_ok: bool) -> None:
 step(1, "Upload a video")
 up = st.file_uploader("Traffic video from a fixed camera looking along the road", type=VIDEO_TYPES)
 sample = None
+last_video = st.session_state.get("last_video")  # survives page changes (widget values do not)
 if samples := {p.name: p for p in sample_videos()}:
-    sample = samples.get(st.selectbox("...or try a sample video", ["(none)", *samples], key="sample_video",
+    options = ["(none)", *samples]
+    start = options.index(Path(last_video).name) if last_video and Path(last_video).name in samples else 0
+    sample = samples.get(st.selectbox("...or try a sample video", options, index=start, key="sample_video",
                                       help="An uploaded video is used first."))
+if up is None and sample is None and last_video and Path(last_video).exists():
+    sample = Path(last_video)  # back from another page (e.g. E-challans): show the same video and its results
 if up is None and sample is None:
     show_progress(False, False, False)
     st.info("Upload a video or pick a sample to start.")
@@ -125,6 +131,7 @@ if up is not None:
         video.write_bytes(up.getbuffer())
 else:
     video, video_name = sample, sample.name
+st.session_state["last_video"] = str(video)
 vi = video_info(video)
 st.caption(f"🎞️ **{video_name}** · {vi['seconds']:.1f} s · {vi['fps']:g} fps · {vi['w']}×{vi['h']} · {vi['frames']} frames")
 
@@ -266,14 +273,18 @@ if st.session_state.get(mode_key) == "manual":
         for x, y in cur:
             cv2.circle(img, (int(x), int(y)), 6, (0, 255, 255), -1)
         # fit the column (a fixed width gets cut off in narrow windows); clicks come back in displayed pixels
-        val = streamlit_image_coordinates(img[:, :, ::-1], width="stretch",
-                                          key=f"img4_{stem}_{st.session_state.get(ver_key, 0)}")
-        if val and len(done) < n_lanes:
+        # fixed key: the picture stays on screen between clicks (a new key per click made it vanish and reappear).
+        # A click is told apart from the old one the widget still remembers by its time stamp.
+        val = streamlit_image_coordinates(img[:, :, ::-1], width="stretch", key=f"img5_{stem}")
+        click_id = (val.get("unix_time"), val["x"], val["y"]) if val else None
+        if val and click_id != st.session_state.get(f"lastclick_{stem}") and len(done) < n_lanes:
+            st.session_state[f"lastclick_{stem}"] = click_id
             if not polys or len(polys[-1]) == 4:
                 polys.append([])
             polys[-1].append((val["x"] * w / (val.get("width") or w), val["y"] * h / (val.get("height") or h)))
-            new_click_picture()
             st.rerun()
+        elif val:
+            st.session_state[f"lastclick_{stem}"] = click_id
         m1, m2, m3, m4 = st.columns(4)
         if m1.button("↶ Undo last point", width="stretch") and polys:
             polys[-1].pop()
@@ -300,6 +311,7 @@ if st.session_state.get(mode_key) == "manual":
             layout = LaneLayout(lanes, (w, h), grace_seconds=10.0, max_missed_frames=5, name=f"{stem}_manual")
             base = auto if cached is not None else (json.loads(geom_path.read_text(encoding="utf-8")) if geom_path.exists() else {})
             meta = {k: v for k, v in base.items() if k in ("typical_lane_time_s", "suggested_grace_s", "video", "fps", "weights")}
+            meta["mark_sec"] = round(int(st.session_state[frame_key]) / (vi["fps"] or 30.0), 3)  # for camera stabilization
             meta.update(lanes_from=MANUAL_4, confidence="user", driving_side=DRIVING_SIDE, open_lanes=OPEN_LANES,
                         lanes=[{"id": l.id, "direction": None, "vehicles_seen": None} for l in lanes])
             LANES_DIR.mkdir(parents=True, exist_ok=True)
@@ -368,7 +380,7 @@ with st.container(border=True):
     if lay.zones:
         st.caption("🟦 Exempt zones: " + "; ".join(f"**{z.name}** - {', '.join(c for c in CLASSES if c in z.allowed)} never "
                                                  "flagged inside it" for z in lay.zones)
-                   + ". Set in the lane file (`exempt_zones`, README section 11).")
+                   + ". Set in the lane file (`exempt_zones`, docs/GUIDE.md section 11).")
     if msg := st.session_state.pop(f"lane_msg_{stem}", None):
         st.success(msg)
     d1, d2, d3 = st.columns([2, 1, 2], vertical_alignment="bottom")
@@ -448,6 +460,18 @@ if S["web"]:  # free web hosting runs on a shared CPU: keep each run short
 g1.caption(f"Suggested for this video: {suggested:g} s" + (f" · saved for this camera on the Dashboard: {saved_grace:g} s"
                                                          if saved_grace else ""))
 
+s1, s2 = st.columns([3, 1])
+stabilize = s1.checkbox("🎥 The camera moves or shakes - keep the lanes on the road (slower)", key=f"stab_{stem}",
+                        help="Every frame is aligned to the frame the lanes were marked on, so the lane lines stay on "
+                             "the road. The output video is the steadied picture.")
+mark_sec = auto.get("mark_sec")  # second of the frame the lanes were marked on (saved by manual marking)
+stab_sec = s2.number_input("Lanes marked at (s)", 0.0, 3600.0, float(mark_sec or 0.0), 0.05,
+                           key=f"stabsec_{stem}_{mark_sec}", disabled=not stabilize,
+                           help="Filled in automatically from the frame you marked the lanes on.")
+if stabilize and mark_sec is None:
+    st.caption("These lanes were not marked on one picture here (automatic detection or an old file): mark them "
+               "manually once so the frame is remembered, or enter the second yourself.")
+
 if st.button("▶ Detect violations", type="primary", width="stretch"):
     layout = LaneLayout.load(cfg_path)
     if S["speed"] and not layout.calibration.get("road_length_m"):
@@ -469,7 +493,8 @@ if st.button("▶ Detect violations", type="primary", width="stretch"):
     res = run_video(video, layout, OUT, det, grace=grace, stride=stride, save_video=True, progress=det_progress,
                     show_outside=show_outside, tracker=tracker, wrong_way=S["wrongway"], speed=S["speed"],
                     speed_limit=(S["limit"] or None) if S["speed"] else None, plates=S["plates"],
-                    challans=S["challans"], max_frames=max_frames)
+                    challans=S["challans"], max_frames=max_frames,
+                    stabilize=stabilize, stabilize_ref_sec=float(stab_sec))
     bar.progress(1.0, text="Making a browser-playable video ...")
     h264_copy(res.out_dir / "annotated.mp4")
     bar.empty()
@@ -512,7 +537,9 @@ if has_result:
         if "offences" in s and "challans_sent" in s["offences"]:
             o = s["offences"]
             cards.append(("🧾 Challans", o["offences"], f"{o['challans_sent']} sent, {o['challans_manual_review']} "
-                                                       "waiting for manual review"))
+                                                       "waiting for manual review, "
+                                                       f"{o.get('challans_awaiting_registration', 0)} waiting for "
+                                                       "the vehicle to be registered"))
         m = st.columns(len(cards))
         for col, (label, value, helptext) in zip(m, cards):
             col.metric(label, value, help=helptext)

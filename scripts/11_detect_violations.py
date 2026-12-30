@@ -42,6 +42,14 @@ def main():
     ap.add_argument("--max-missed", type=int, default=None, help="override max_missed_frames")
     ap.add_argument("--conf", type=float, default=0.5)
     ap.add_argument("--iou", type=float, default=0.5)
+    ap.add_argument("--stabilize", action="store_true",
+                    help="camera moves/shakes: keep the lanes on the road by aligning every frame to the lane frame")
+    ap.add_argument("--ref-sec", type=float, default=1.0,
+                    help="with --stabilize: second of the video the lanes were drawn on (10_draw_lanes.py --at-sec, default 1.0)")
+    ap.add_argument("--bike-assist", default="yolov8s.pt",
+                    help="COCO model whose 'motorcycle' boxes are added as Bike (fixes missed bikes on new cameras)")
+    ap.add_argument("--no-bike-assist", action="store_true", help="switch the COCO motorcycle help off")
+    ap.add_argument("--bike-conf", type=float, default=0.25, help="min confidence of those motorcycle boxes")
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--device", default=None, help="'0', 'cpu', 'mps' (default: auto)")
     ap.add_argument("--stride", type=int, default=1, help="process every Nth frame (faster on slow machines)")
@@ -81,7 +89,10 @@ def main():
     if (a.wrong_way or speed or a.plates or a.challans) and a.tracker == "none":
         print("Note: wrong-way / speed / plates / challans need tracking - using --tracker botsort.")
         a.tracker = "botsort"
-    det = VehicleDetector(a.weights, conf=a.conf, iou=a.iou, imgsz=a.imgsz, device=a.device)
+    det = VehicleDetector(a.weights, conf=a.conf, iou=a.iou, imgsz=a.imgsz, device=a.device,
+                          bike_assist=None if a.no_bike_assist else a.bike_assist, bike_conf=a.bike_conf)
+    if det.assist is not None:
+        print(f"Bike assist ON: COCO motorcycle boxes (conf >= {a.bike_conf}) are added as Bike.")
     print(f"Model: {a.weights} ({'COCO baseline, classes mapped' if det.is_baseline else 'fine-tuned'}) | "
           f"lanes: {a.lanes.name} | grace: {a.grace if a.grace is not None else layout.grace_seconds}s")
 
@@ -101,7 +112,8 @@ def main():
                         save_video=not a.no_video, show=a.show, alarm=a.alarm,
                         save_detections=a.save_detections, progress=progress, max_frames=a.max_frames,
                         tracker=a.tracker, wrong_way=a.wrong_way, speed=speed,
-                        speed_limit=a.speed_limit, plates=a.plates, challans=a.challans)
+                        speed_limit=a.speed_limit, plates=a.plates, challans=a.challans,
+                        stabilize=a.stabilize, stabilize_ref_sec=a.ref_sec)
         bar.close()
         s = res.summary
         print(f"  {s['violations']} violation(s) {s['violations_per_lane']} | {s['duration_s']}s of video | "

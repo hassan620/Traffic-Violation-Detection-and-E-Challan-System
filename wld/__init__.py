@@ -1,4 +1,4 @@
-"""wld: vehicle-type-based wrong-lane detection.
+"""wld: Traffic Violation Detection and E-Challan System (vehicle-type-based wrong-lane and overspeeding detection, number-plate OCR, e-challans).
 
 Modules
 -------

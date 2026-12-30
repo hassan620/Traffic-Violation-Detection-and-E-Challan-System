@@ -1,0 +1,7 @@
+train: train.txt
+val: val.txt
+test: val.txt
+names:
+  0: Bike
+  1: LTV
+  2: HTV

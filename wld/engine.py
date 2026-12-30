@@ -210,7 +210,7 @@ def run_video(source, layout: LaneLayout, out_root, detector, grace=None, max_mi
               save_video=True, show=False, alarm=False, save_detections=False, progress=None,
               max_frames=0, run_name=None, show_outside=True, lane_method="area", tracker=None,
               wrong_way=False, speed=False, speed_limit=None, plates=False, challans=False,
-              db_path=None) -> RunResult:
+              db_path=None, stabilize=False, stabilize_ref_sec=1.0) -> RunResult:
     """Process one video file, webcam index or stream URL.
 
     tracker: None (default, tracking-free lane timers) or "bytetrack" / "botsort" / "ocsort": every vehicle gets
@@ -251,6 +251,13 @@ def run_video(source, layout: LaneLayout, out_root, detector, grace=None, max_mi
     total = 0 if live else int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     layout = layout.scaled(w, h)
+    stab = None
+    if stabilize and not live:  # moving camera: warp every frame onto the frame the lanes were marked on
+        from .stabilize import Stabilizer, reference_frame, to_original
+        ref = reference_frame(source, stabilize_ref_sec)
+        if ref is None:
+            raise RuntimeError(f"cannot read the reference frame at {stabilize_ref_sec} s for stabilization")
+        stab = Stabilizer(ref)
     grace = layout.grace_seconds if grace is None else float(grace)
     max_missed = layout.max_missed_frames if max_missed is None else int(max_missed)
     stride = max(1, int(stride))
@@ -335,6 +342,9 @@ def run_video(source, layout: LaneLayout, out_root, detector, grace=None, max_mi
             if frame_idx % stride:
                 continue
             t = time.monotonic() - t_start if live else frame_idx / fps
+            orig = frame
+            if stab is not None:
+                frame = stab.update(frame)  # detection works on the steadied view; drawing is on the original
 
             t0 = time.perf_counter()
             dets = detector(frame, conf=det_conf) if tracker else detector(frame)
@@ -361,7 +371,9 @@ def run_video(source, layout: LaneLayout, out_root, detector, grace=None, max_mi
 
             annotated = None
             if writer or show or new_events or ww_new or sp_new:
-                annotated = draw_frame(frame, layout, items, monitor, grace, len(monitor.events), fps_now,
+                d_layout, d_items = (to_original(stab, layout, items) if stab is not None else (layout, items))
+                annotated = draw_frame(orig if stab is not None else frame, d_layout, d_items, monitor, grace,
+                                       len(monitor.events), fps_now,
                                        show_outside=show_outside, lane_method=lane_method, wrongway=ww, speed=sp,
                                        plates=desk.plate_labels if desk else None)
             for ev in new_events:
@@ -397,7 +409,7 @@ def run_video(source, layout: LaneLayout, out_root, detector, grace=None, max_mi
             if writer:
                 writer.write(annotated)
             if show:
-                cv2.imshow("Wrong-lane detection (q = quit)", annotated)
+                cv2.imshow("Traffic Violation Detection & E-Challan System (q = quit)", annotated)
                 if cv2.waitKey(1) & 0xFF == ord("q"):
                     break
             if progress:

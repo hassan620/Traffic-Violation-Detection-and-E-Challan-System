@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the wrong-lane detection GUI on Ubuntu / Linux:   bash run_gui.sh   then open http://localhost:8501
+# Start the Traffic Violation Detection and E-Challan System GUI on Ubuntu / Linux:   bash run_gui.sh   then open http://localhost:8501
 # Uses the conda environment "Lane_voilation", else the .venv folder (both made by setup_env.sh).
 cd "$(dirname "$0")" || exit 1
 CONDA=$(command -v conda)

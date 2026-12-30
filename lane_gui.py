@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 
 from gui.common import CSS, HAS_ULTRALYTICS, TRACKERS, device_text, is_web, keep_settings, page, settings  # noqa: E402
 
-st.set_page_config(page_title="Wrong-Lane Detection", page_icon="🚦", layout="wide")
+st.set_page_config(page_title="Traffic Violation Detection & E-Challan System", page_icon="🚦", layout="wide")
 st.markdown(CSS, unsafe_allow_html=True)
 keep_settings()
 
@@ -92,7 +92,7 @@ with st.sidebar:
         st.caption(f"Running on: {'CPU (ONNX Runtime, web version)' if web else device_text()}")
     else:
         s = settings()
-        st.header("🚦 Wrong-Lane Detection")
+        st.header("🚦 Traffic Violation Detection & E-Challan System")
         st.caption("Settings are on the **Detect** page. Currently on:")
         on = [t for t, v in (("Tracking", s["tracker"]), ("Wrong way", s["wrongway"]), ("Speed", s["speed"]),
                              ("Plates", s["plates"]), ("E-challan", s["challans"])) if v]

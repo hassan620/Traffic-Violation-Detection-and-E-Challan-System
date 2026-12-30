@@ -71,8 +71,18 @@ class OnnxYolo:
         return xyxy[idx], cls[idx], sc[idx]
 
 
+def _iou(a, b) -> float:
+    iw = min(a.x2, b.x2) - max(a.x1, b.x1)
+    ih = min(a.y2, b.y2) - max(a.y1, b.y1)
+    if iw <= 0 or ih <= 0:
+        return 0.0
+    inter = iw * ih
+    return inter / ((a.x2 - a.x1) * (a.y2 - a.y1) + (b.x2 - b.x1) * (b.y2 - b.y1) - inter)
+
+
 class VehicleDetector:
-    def __init__(self, weights, conf=0.5, iou=0.5, imgsz=640, device=None, agnostic_nms=True):
+    def __init__(self, weights, conf=0.5, iou=0.5, imgsz=640, device=None, agnostic_nms=True,
+                 bike_assist=None, bike_conf=0.25):
         self.onnx = str(weights).lower().endswith(".onnx")
         if self.onnx:
             self.model = OnnxYolo(weights)
@@ -89,6 +99,13 @@ class VehicleDetector:
         # one box per vehicle even if two classes both fire (e.g. LTV vs HTV on a pickup)
         self.agnostic_nms = agnostic_nms
         self._classes = sorted(self.lookup)
+        # Bike assist: the stock COCO model (class 3 = motorcycle) adds Bike boxes the fine-tuned model misses
+        # on new cameras (Bike has few training examples). Only for .pt models that are not the COCO baseline.
+        self.assist, self.bike_conf = None, bike_conf
+        if bike_assist and not self.onnx and not self.is_baseline:
+            from ultralytics import YOLO
+
+            self.assist = YOLO(str(bike_assist))
 
     cpu_fallback = False  # True once the GPU ran out of memory and detection moved to the CPU
 
@@ -119,13 +136,29 @@ class VehicleDetector:
                 if int(c) in self.lookup
             ]
         boxes = self.predict_raw(frame, conf).boxes
-        if boxes is None or len(boxes) == 0:
-            return []
-        xyxy = boxes.xyxy.cpu().numpy()
-        cls = boxes.cls.cpu().numpy().astype(int)
-        confs = boxes.conf.cpu().numpy()
-        return [
-            Detection(float(b[0]), float(b[1]), float(b[2]), float(b[3]), self.lookup[c], float(p))
-            for b, c, p in zip(xyxy, cls, confs)
-            if c in self.lookup
-        ]
+        dets = []
+        if boxes is not None and len(boxes):
+            xyxy = boxes.xyxy.cpu().numpy()
+            cls = boxes.cls.cpu().numpy().astype(int)
+            confs = boxes.conf.cpu().numpy()
+            dets = [
+                Detection(float(b[0]), float(b[1]), float(b[2]), float(b[3]), self.lookup[c], float(p))
+                for b, c, p in zip(xyxy, cls, confs)
+                if c in self.lookup
+            ]
+        return self._add_bikes(frame, dets) if self.assist is not None else dets
+
+    def _add_bikes(self, frame, dets):
+        """Add COCO motorcycle boxes as Bike; they replace any overlapping box of our own model (IoU > 0.5)."""
+        r = self.assist.predict(frame, conf=self.bike_conf, iou=self.iou, imgsz=max(self.imgsz, 1600), classes=[3],
+                                device=self.device, verbose=False)[0].boxes
+        if r is None or len(r) == 0:
+            return dets
+        out = list(dets)
+        for b, p in zip(r.xyxy.cpu().numpy(), r.conf.cpu().numpy()):
+            m = Detection(float(b[0]), float(b[1]), float(b[2]), float(b[3]), "Bike", float(p))
+            same = [d for d in out if _iou(d, m) > 0.5]
+            if any(d.cls == "Bike" and d.conf >= m.conf for d in same):
+                continue  # our model already has this Bike
+            out = [d for d in out if d not in same] + [m]
+        return out

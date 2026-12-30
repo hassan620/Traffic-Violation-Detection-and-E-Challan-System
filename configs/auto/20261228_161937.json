@@ -1,5 +1,5 @@
 {
-  "name": "20261228_161806_manual",
+  "name": "20261228_161937_manual",
   "frame_size": [
     1920,
     1080
@@ -12,20 +12,20 @@
       "name": "L1",
       "polygon": [
         [
-          583,
-          430
+          638,
+          710
         ],
         [
-          670,
-          457
-        ],
-        [
-          282,
+          768,
           716
         ],
         [
-          164,
-          642
+          625,
+          1079
+        ],
+        [
+          356,
+          1079
         ]
       ],
       "allowed": [
@@ -37,20 +37,20 @@
       "name": "L2",
       "polygon": [
         [
-          680,
-          461
+          773,
+          716
         ],
         [
-          796,
-          486
-        ],
-        [
-          592,
-          798
-        ],
-        [
-          303,
+          884,
           720
+        ],
+        [
+          830,
+          1079
+        ],
+        [
+          642,
+          1079
         ]
       ],
       "allowed": [
@@ -62,20 +62,20 @@
       "name": "L3",
       "polygon": [
         [
-          810,
-          490
+          890,
+          720
         ],
         [
-          949,
-          501
+          1015,
+          726
         ],
         [
-          897,
-          846
+          1112,
+          1079
         ],
         [
-          617,
-          804
+          846,
+          1079
         ]
       ],
       "allowed": [
@@ -87,20 +87,47 @@
       "name": "L4",
       "polygon": [
         [
-          960,
-          505
+          1048,
+          728
         ],
         [
-          1095,
-          509
+          1166,
+          731
         ],
         [
-          1171,
-          830
+          1438,
+          1079
         ],
         [
-          918,
-          834
+          1175,
+          1079
+        ]
+      ],
+      "allowed": [
+        "Bike",
+        "LTV",
+        "HTV"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "L5",
+      "polygon": [
+        [
+          1189,
+          733
+        ],
+        [
+          1347,
+          730
+        ],
+        [
+          1752,
+          1079
+        ],
+        [
+          1451,
+          1079
         ]
       ],
       "allowed": [
@@ -111,10 +138,11 @@
     }
   ],
   "calibration": {
-    "lane_width_m": 3.35,
-    "road_length_m": 8.0
+    "lane_width_m": 2.5,
+    "road_length_m": 9.0
   },
   "auto": {
+    "mark_sec": 25.672,
     "lanes_from": "manual lane marking (4 corners per lane)",
     "confidence": "user",
     "driving_side": "right",
@@ -149,6 +177,14 @@
         "direction": null,
         "vehicles_seen": null,
         "name": "L4",
+        "rule": "all",
+        "speed_limit_kmh": null
+      },
+      {
+        "id": 5,
+        "direction": null,
+        "vehicles_seen": null,
+        "name": "L5",
         "rule": "all",
         "speed_limit_kmh": null
       }
